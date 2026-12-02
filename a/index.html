@@ -1,0 +1,1186 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Rob Morley Shade Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..500&family=Instrument+Sans:wght@400..600&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --paper:#FEFDFB;
+  --ink:#2A1B14;
+  --ink-2:#5E4A3F;
+  --ink-deep:#1F130D;
+  --line:#EADFD6;
+  --field:#9A8374;
+  --on-dark:#FBF1E9;
+  --on-dark-2:#E3CDBB;
+  --err:#9E2B1E;
+  --s1:#F5E6DA; --s2:#EED6C2; --s3:#E2C0A2; --s4:#D4AA86; --s5:#C69462;
+  --s6:#AD7A4B; --s7:#8F5F3B; --s8:#5A3522; --s9:#3A2218;
+  --display:"Bodoni Moda","Bodoni 72","Didot","Bodoni MT",Georgia,serif;
+  --sans:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --gl:max(16px, env(safe-area-inset-left, 0px));
+  --gr:max(16px, env(safe-area-inset-right, 0px));
+  --head:112px;
+}
+@media (min-width:720px){ :root{ --gl:max(clamp(16px,4vw,48px), env(safe-area-inset-left, 0px)); --gr:max(clamp(16px,4vw,48px), env(safe-area-inset-right, 0px)); } }
+@media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+::selection{background:var(--s3);color:var(--ink-deep)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+img,video{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,textarea,select{font:inherit;color:inherit}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{max-width:1240px;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
+.code{font:600 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums lining-nums}
+[id]{scroll-margin-top:calc(var(--head) + env(safe-area-inset-top,0px) + 8px)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;padding:12px 22px;border:0;border-radius:2px;background:var(--s9);color:var(--on-dark);font:600 15px/1.2 var(--sans);letter-spacing:.02em;text-decoration:none;cursor:pointer;transition:background-color .25s var(--ease),transform .25s var(--ease)}
+.btn:hover{background:var(--s8)}
+.btn:active{transform:translateY(1px)}
+.btn-sm{min-height:40px;padding:9px 16px;font-size:14px}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn-line:hover{background:var(--s1)}
+.link-arrow{display:inline-flex;align-items:center;gap:.5em;font-weight:600;font-size:15px;text-decoration:underline;min-height:48px}
+.link-arrow svg{width:16px;height:16px;transition:transform .3s var(--ease)}
+.link-arrow:hover svg{transform:translateX(3px)}
+
+/* header + shade strip navigation */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.top-row{display:flex;align-items:center;gap:16px;min-height:60px}
+.mark{font:500 24px/1 var(--display);letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.mark em{font-style:italic}
+.mark-sub{color:var(--ink-2);font-size:14px;white-space:nowrap}
+.top-row .btn{margin-left:auto}
+.strip ol{display:flex;overflow-x:auto;scrollbar-width:none;position:relative;scroll-snap-type:x proximity}
+.strip ol::-webkit-scrollbar{display:none}
+.strip li{flex:1 0 auto;scroll-snap-align:start;display:flex}
+.strip a{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:100px;min-height:48px;padding:6px 12px;background:var(--c);color:var(--t);text-decoration:none;position:relative;transition:flex-grow .45s var(--ease)}
+.strip li:first-child a{padding-left:max(12px, env(safe-area-inset-left,0px))}
+.strip li:last-child a{padding-right:max(12px, env(safe-area-inset-right,0px))}
+.strip .nm{font-size:13.5px;font-weight:600;line-height:1.15;white-space:nowrap}
+.strip .code{font-size:10px;opacity:.85}
+.strip a::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.strip a[aria-current="true"]::after,.strip a:hover::after{transform:scaleX(1)}
+.strip a:focus-visible{outline-offset:-4px;outline-color:currentColor}
+@media (min-width:1000px){ .strip li:hover{flex-grow:1.7} .strip li{transition:flex-grow .45s var(--ease)} .strip a{min-width:0} }
+@media (max-width:719px){ .mark-sub{display:none} .top-row{min-height:56px} :root{--head:104px} .strip{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)} }
+
+/* shade ink per chip */
+.c1{--c:var(--s1);--t:var(--ink)} .c2{--c:var(--s2);--t:var(--ink)} .c3{--c:var(--s3);--t:var(--ink)}
+.c4{--c:var(--s4);--t:var(--ink)} .c5{--c:var(--s5);--t:var(--ink-deep)} .c6{--c:var(--s6);--t:var(--ink-deep)}
+.c7{--c:var(--s7);--t:var(--on-dark)} .c8{--c:var(--s8);--t:var(--on-dark)} .c9{--c:var(--s9);--t:var(--on-dark)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center;padding-block:clamp(40px,7vw,96px) clamp(56px,8vw,112px)}
+.hero h1{font:400 clamp(60px,9.4vw,96px)/.95 var(--display);letter-spacing:-.025em;text-wrap:balance}
+.hero h1 em{font-style:italic;display:block}
+.hero-line{margin-top:20px;font-size:clamp(19px,2vw,22px);font-weight:500;letter-spacing:.005em}
+.hero-intro{margin-top:16px;max-width:34em;color:var(--ink-2)}
+.hero-cta{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.hero-facts{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;border-top:1px solid var(--line);padding-top:20px}
+.hero-facts div{min-width:0}
+.hero-facts dt{font-weight:600;font-size:14px;line-height:1.3}
+.hero-facts dd{color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:4px}
+.hero-card{background:#fff;padding:14px;box-shadow:0 1px 2px rgba(42,27,20,.06),0 18px 40px -18px rgba(42,27,20,.28);border:1px solid var(--line)}
+.hero-card-inner{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px}
+.card-shades{display:flex;flex-direction:column}
+.card-shades i{flex:1;display:flex;align-items:flex-end;padding:4px 5px}
+.card-shades span{font:600 9.5px/1 var(--sans);letter-spacing:.08em;color:var(--t)}
+.card-shades i:nth-child(1){background:var(--s1);--t:var(--ink)} .card-shades i:nth-child(2){background:var(--s2);--t:var(--ink)}
+.card-shades i:nth-child(3){background:var(--s3);--t:var(--ink)} .card-shades i:nth-child(4){background:var(--s4);--t:var(--ink)}
+.card-shades i:nth-child(5){background:var(--s5);--t:var(--ink-deep)} .card-shades i:nth-child(6){background:var(--s6);--t:var(--ink-deep)}
+.card-shades i:nth-child(7){background:var(--s7);--t:var(--on-dark)} .card-shades i:nth-child(8){background:var(--s8);--t:var(--on-dark)}
+.card-shades i:nth-child(9){background:var(--s9);--t:var(--on-dark)}
+.hero-card .vid-media{aspect-ratio:3/4}
+.hero-card figcaption{display:flex;gap:12px;align-items:baseline;justify-content:space-between;margin-top:12px;font-size:14px;line-height:1.4;color:var(--ink-2)}
+.hero-card figcaption strong{color:var(--ink);font-weight:600}
+
+/* video blocks */
+.vid-media{position:relative;overflow:hidden;background:var(--s2)}
+.vid-media video{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+.vt{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:6px 10px;border:0;border-radius:2px;background:rgba(31,19,13,.72);color:var(--on-dark);font:600 12px/1 var(--sans);letter-spacing:.04em;cursor:pointer}
+.vt:hover{background:rgba(31,19,13,.9)}
+.vt:focus-visible{outline-color:var(--on-dark);outline-offset:2px}
+.vt svg{width:12px;height:12px}
+
+/* section bands */
+.sec{padding-bottom:clamp(64px,9vw,128px)}
+.band{display:flex;height:56px}
+.band i{flex:1;display:flex;align-items:center;min-width:0;overflow:hidden}
+.band i.on{flex:7}
+.band span{font:600 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;padding-inline:14px}
+.band i:nth-child(1){background:var(--s1);color:var(--ink)} .band i:nth-child(2){background:var(--s2);color:var(--ink)}
+.band i:nth-child(3){background:var(--s3);color:var(--ink)} .band i:nth-child(4){background:var(--s4);color:var(--ink)}
+.band i:nth-child(5){background:var(--s5);color:var(--ink-deep)} .band i:nth-child(6){background:var(--s6);color:var(--ink-deep)}
+.band i:nth-child(7){background:var(--s7);color:var(--on-dark)} .band i:nth-child(8){background:var(--s8);color:var(--on-dark)}
+.band i:nth-child(9){background:var(--s9);color:var(--on-dark)}
+.band .bn{font-weight:inherit}
+.band i:first-child span{padding-left:max(14px, env(safe-area-inset-left,0px))}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end;padding-block:clamp(48px,6vw,80px) clamp(28px,4vw,48px)}
+.sec-head h2{font:400 clamp(40px,5.4vw,68px)/1 var(--display);letter-spacing:-.02em;text-wrap:balance}
+.sec-head p{color:var(--ink-2);max-width:32em;font-size:18px}
+
+/* services */
+.svc{display:grid;grid-template-columns:150px minmax(0,1.1fr) minmax(0,1fr) 200px;grid-template-areas:"chip main inc img";gap:0 clamp(20px,3vw,44px);padding-block:28px;border-top:1px solid var(--line)}
+.svc:last-child{border-bottom:1px solid var(--line)}
+.svc-chip{grid-area:chip;background:var(--c);color:var(--t);display:flex;flex-direction:column;justify-content:space-between;min-height:220px;padding:14px}
+.svc-chip .shade{font:italic 400 22px/1.1 var(--display)}
+.svc-main{grid-area:main;min-width:0}
+.svc-main h3{font:400 clamp(30px,3.2vw,42px)/1.05 var(--display);letter-spacing:-.015em}
+.svc-main>p{margin-top:12px;color:var(--ink-2);max-width:30em}
+.svc-meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin:18px 0 20px;font-size:15px}
+.svc-meta span{display:flex;flex-direction:column}
+.svc-meta small{font-size:12.5px;color:var(--ink-2)}
+.svc-meta b{font-weight:600}
+.svc-inc{grid-area:inc;min-width:0}
+.svc-inc h4{font:600 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-bottom:10px;padding-top:6px}
+.svc-inc li{position:relative;padding:9px 0 9px 22px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.45}
+.svc-inc li::before{content:"";position:absolute;left:0;top:15px;width:10px;height:10px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(42,27,20,.18)}
+.svc-img{grid-area:img}
+.svc-img img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;background:var(--s1)}
+.svc-img figcaption{margin-top:8px;font-size:13px;line-height:1.4;color:var(--ink-2)}
+.svc-lesson{grid-template-columns:150px minmax(0,1.1fr) minmax(0,1fr) 280px}
+.svc-lesson .vid-media{aspect-ratio:4/5}
+.svc-lesson .steps-tip{margin-top:20px;padding:14px 16px;background:var(--s1);font-size:14.5px;line-height:1.5}
+.svc-lesson .steps-tip ol{list-style:decimal;padding-left:20px;margin-top:6px}
+.svc-lesson .steps-tip li{padding:2px 0}
+@media (max-width:1060px){
+  .svc,.svc-lesson{grid-template-columns:120px minmax(0,1fr) 210px;grid-template-areas:"chip main img" "chip inc img"}
+  .svc-inc{margin-top:8px}
+}
+@media (max-width:719px){
+  .svc,.svc-lesson{grid-template-columns:118px minmax(0,1fr);grid-template-areas:"chip chip" "img main" "inc inc";gap:16px 16px;padding-block:24px}
+  .svc-chip{min-height:0;flex-direction:row;align-items:baseline;justify-content:space-between;padding:12px 14px}
+  .svc-chip .shade{font-size:19px}
+  .svc-main h3{font-size:30px}
+  .svc-main>p{font-size:16px;margin-top:8px}
+  .svc-meta{margin:12px 0 14px}
+  .svc-img figcaption{font-size:12px}
+  .svc-lesson{grid-template-areas:"chip chip" "main main" "img img" "inc inc"}
+  .svc-lesson .svc-img{max-width:420px}
+}
+
+/* process */
+.proc{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);gap:28px 24px}
+.compare{grid-row:span 2;display:flex;flex-direction:column;min-width:0}
+.cmp-media{position:relative;flex:1;min-height:440px;overflow:hidden;background:var(--s1);touch-action:pan-y}
+.cmp-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.cmp-after{clip-path:inset(0 0 0 calc(var(--pos,50) * 1%))}
+.cmp-line{position:absolute;top:0;bottom:0;left:calc(var(--pos,50) * 1%);width:2px;margin-left:-1px;background:var(--paper);pointer-events:none}
+.cmp-knob{position:absolute;top:50%;left:calc(var(--pos,50) * 1%);width:44px;height:44px;margin:-22px 0 0 -22px;background:var(--paper);display:grid;place-items:center;box-shadow:0 2px 10px rgba(31,19,13,.3);pointer-events:none}
+.cmp-knob svg{width:22px;height:22px;color:var(--ink)}
+.cmp-tag{position:absolute;top:12px;padding:5px 9px;background:rgba(254,253,251,.92);font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;pointer-events:none}
+.cmp-tag.l{left:12px}.cmp-tag.r{right:12px}
+.cmp-media input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none}
+.cmp-media:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.proc figcaption{margin-top:12px;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.proc figcaption strong{display:block;color:var(--ink);font:400 22px/1.15 var(--display);margin-bottom:3px}
+.proc .vid .vid-media{aspect-ratio:4/5}
+.proc .vid{min-width:0}
+@media (max-width:860px){
+  .proc{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 12px}
+  .compare{grid-column:1/-1;grid-row:auto}
+  .cmp-media{flex:none;aspect-ratio:4/5;min-height:0;max-height:640px}
+  .proc figcaption strong{font-size:19px}
+  .proc figcaption{font-size:13.5px}
+}
+
+/* portfolio */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 16px 8px 12px;border:1px solid var(--field);border-radius:2px;background:transparent;font-size:15px;font-weight:500;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.filters button i{width:14px;height:14px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(42,27,20,.2)}
+.filters button:hover{background:var(--s1)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.work-count{font-size:14px;color:var(--ink-2);margin:-12px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 18px}
+.grid figure img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;background:var(--s1)}
+.grid figcaption{display:flex;gap:10px;align-items:baseline;margin-top:9px;font-size:14px;color:var(--ink-2);line-height:1.35}
+.grid figcaption .code{color:var(--ink)}
+@media (max-width:719px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px} .grid figcaption{font-size:12.5px;flex-direction:column;gap:2px} }
+
+/* credits */
+.lfw{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.75fr) minmax(0,.75fr);gap:24px;align-items:start;padding-bottom:48px}
+.lfw-text .date{color:var(--ink-2);font-size:14px;font-weight:600;letter-spacing:.04em}
+.lfw-text h3{font:400 clamp(34px,4vw,52px)/1.02 var(--display);letter-spacing:-.02em;margin-top:8px;text-wrap:balance}
+.lfw-text p{margin-top:16px;color:var(--ink-2);max-width:30em}
+.lfw-text blockquote{margin:24px 0 0;padding:16px 0 0;border-top:1px solid var(--line);font:italic 400 22px/1.3 var(--display);color:var(--ink)}
+.lfw-text blockquote cite{display:block;margin-top:8px;font:400 13px/1.4 var(--sans);font-style:normal;color:var(--ink-2)}
+.lfw figure .vid-media,.lfw figure img{aspect-ratio:3/4;width:100%;object-fit:cover}
+.lfw figure img{object-position:50% 20%}
+.lfw figcaption{margin-top:8px;font-size:13px;color:var(--ink-2);line-height:1.4}
+.ledger li{display:grid;grid-template-columns:150px minmax(0,1fr) 112px;gap:24px;align-items:center;padding-block:20px;border-top:1px solid var(--line)}
+.ledger li:last-child{border-bottom:1px solid var(--line)}
+.ledger time{font-size:14px;font-weight:600;letter-spacing:.04em;color:var(--ink-2)}
+.ledger h3{font:400 26px/1.15 var(--display);letter-spacing:-.01em}
+.ledger p{color:var(--ink-2);font-size:15.5px;margin-top:4px}
+.ledger img{width:112px;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%}
+.also{margin-top:28px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;font-size:15.5px;color:var(--ink-2)}
+.also h3{font:600 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);padding-top:4px}
+.also ul{display:flex;flex-wrap:wrap;gap:6px 26px}
+@media (max-width:860px){
+  .lfw{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 12px}
+  .lfw-text{grid-column:1/-1}
+  .ledger li{grid-template-columns:minmax(0,1fr) 84px;grid-template-areas:"t img" "b img";gap:4px 16px}
+  .ledger time{grid-area:t}.ledger .ld-body{grid-area:b}.ledger img{grid-area:img;width:84px}
+  .ledger h3{font-size:22px}
+  .also{grid-template-columns:1fr;gap:10px}
+}
+
+/* booking */
+.sec-book{background:var(--s1);padding-bottom:clamp(64px,8vw,112px)}
+.book{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start;padding-top:clamp(48px,6vw,80px)}
+.book-intro h2{font:400 clamp(40px,5.4vw,68px)/1 var(--display);letter-spacing:-.02em}
+.book-intro>p{margin-top:16px;color:var(--ink-2);font-size:18px;max-width:28em}
+.next-list{margin-top:28px;border-top:1px solid rgba(42,27,20,.14)}
+.next-list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid rgba(42,27,20,.14);font-size:15.5px}
+.next-list b{font:400 20px/1.2 var(--display)}
+.quiet{margin-top:20px;font-size:13px;color:var(--ink-2);max-width:30em}
+.panel{background:#fff;padding:clamp(18px,3vw,36px);box-shadow:0 1px 2px rgba(42,27,20,.06),0 24px 48px -28px rgba(42,27,20,.35)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:28px}
+.steps button{width:100%;display:flex;flex-direction:column;gap:7px;padding:0 0 4px;border:0;background:none;text-align:left;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink)}
+.steps button:disabled{cursor:default;color:var(--ink-2);font-weight:500}
+.steps .bar{height:10px;width:100%;background:var(--c);transition:opacity .3s var(--ease)}
+.steps button:disabled .bar{background:transparent;box-shadow:inset 0 0 0 1px var(--field)}
+.steps button[aria-current="step"] .bar{height:10px;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--ink)}
+.steps .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.steps .n{font-variant-numeric:tabular-nums}
+.step h3{font:400 clamp(26px,3vw,34px)/1.1 var(--display);letter-spacing:-.01em;margin-bottom:6px}
+.step h3:focus{outline:none}
+.step .hint{color:var(--ink-2);font-size:15px;margin-bottom:20px}
+.step fieldset{border:0;margin:0;padding:0;min-width:0}
+.step legend{padding:0;font-weight:600;font-size:15px;margin-bottom:10px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{position:relative}
+.tile input{position:absolute;opacity:0;width:1px;height:1px}
+.tile label{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px 10px 10px;border:1px solid var(--field);border-radius:2px;cursor:pointer;transition:background-color .2s var(--ease),box-shadow .2s var(--ease)}
+.tile label:hover{background:var(--s1)}
+.tile input:checked+label{box-shadow:inset 0 0 0 2px var(--ink);border-color:var(--ink);background:var(--s1)}
+.tile input:focus-visible+label{outline:2px solid var(--ink);outline-offset:3px}
+.tile .sw{flex:none;width:36px;height:40px;background:var(--c);box-shadow:inset 0 0 0 1px rgba(42,27,20,.15)}
+.tile .tx{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.tile .tx b{font-weight:600;font-size:15.5px}
+.tile .tx small{font-size:12.5px;color:var(--ink-2)}
+.tiles-time label{min-height:56px;padding-left:14px}
+.field{margin-bottom:20px}
+.field>label,.field .lab{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.field .opt{font-weight:400;color:var(--ink-2)}
+.field .help{font-size:13.5px;color:var(--ink-2);margin-top:6px}
+.inp{width:100%;min-height:48px;padding:11px 12px;border:1px solid var(--field);border-radius:2px;background:#fff;font-size:16px;line-height:1.4}
+.inp:focus{outline:2px solid var(--ink);outline-offset:1px;border-color:var(--ink)}
+.inp[aria-invalid="true"]{border-color:var(--err);box-shadow:inset 0 0 0 1px var(--err)}
+textarea.inp{min-height:110px;resize:vertical}
+.inp::placeholder{color:#8A7466}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+.stepper{display:flex;align-items:stretch;width:max-content}
+.stepper button{width:48px;min-height:48px;border:1px solid var(--field);background:#fff;font-size:22px;line-height:1;cursor:pointer}
+.stepper button:hover{background:var(--s1)}
+.stepper button:first-child{border-radius:2px 0 0 2px}
+.stepper button:last-child{border-radius:0 2px 2px 0}
+.stepper .inp{width:72px;text-align:center;border-radius:0;border-inline:0;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.stepper .inp::-webkit-inner-spin-button,.stepper .inp::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.err{color:var(--err);font-size:14.5px;font-weight:500;min-height:0}
+.err:not(:empty){margin:4px 0 14px;padding:10px 12px;background:#FBEDEA}
+.bk-nav{display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.bk-nav .btn:last-child{margin-left:auto}
+.summary{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin-bottom:18px;font-size:15px}
+.summary dt{color:var(--ink-2)}
+.summary dd{font-weight:500;overflow-wrap:anywhere}
+.msg{font:400 14.5px/1.55 var(--sans);min-height:200px;background:var(--s1);border-color:transparent}
+.send{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.send .btn svg{width:18px;height:18px}
+.status{margin-top:12px;font-size:14.5px;font-weight:500;color:var(--ink)}
+.status:empty{display:none}
+.send-note{margin-top:16px;font-size:13px;color:var(--ink-2)}
+@media (max-width:860px){ .book{grid-template-columns:1fr} }
+@media (max-width:520px){
+  .tiles{grid-template-columns:1fr}
+  .tiles-time{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+  .steps .lb{font-size:11.5px}
+  .steps .n{display:none}
+  .send .btn{flex:1 1 100%}
+}
+
+/* footer */
+.foot{background:var(--s9);color:var(--on-dark)}
+.foot-in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:32px;padding-block:clamp(48px,6vw,80px)}
+.foot .mark{font-size:40px;color:var(--on-dark)}
+.foot p{color:var(--on-dark-2);font-size:15px;margin-top:10px;max-width:24em}
+.foot h3{font:600 12px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;color:var(--on-dark)}
+.foot li a{display:inline-block;padding:5px 0;color:var(--on-dark-2);font-size:15px}
+.foot li a:hover{color:var(--on-dark)}
+.foot :focus-visible{outline-color:var(--on-dark)}
+.ig{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--on-dark);font-size:16px;min-height:44px}
+.ig svg{width:22px;height:22px}
+.foot-strip{display:flex;height:40px}
+.foot-strip i{flex:1;display:flex;align-items:center;padding-inline:10px;min-width:0;overflow:hidden}
+.foot-strip span{font:600 10px/1 var(--sans);letter-spacing:.12em}
+.foot-strip i:nth-child(1){background:var(--s1);color:var(--ink)} .foot-strip i:nth-child(2){background:var(--s2);color:var(--ink)}
+.foot-strip i:nth-child(3){background:var(--s3);color:var(--ink)} .foot-strip i:nth-child(4){background:var(--s4);color:var(--ink)}
+.foot-strip i:nth-child(5){background:var(--s5);color:var(--ink-deep)} .foot-strip i:nth-child(6){background:var(--s6);color:var(--ink-deep)}
+.foot-strip i:nth-child(7){background:var(--s7);color:var(--on-dark)} .foot-strip i:nth-child(8){background:var(--s8);color:var(--on-dark)}
+.foot-strip i:nth-child(9){background:#2B1810;color:var(--on-dark)}
+.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-block:18px;font-size:13px;color:var(--on-dark-2);border-top:1px solid rgba(251,241,233,.14)}
+@media (max-width:860px){ .foot-in{grid-template-columns:1fr 1fr} .foot-brand{grid-column:1/-1} }
+@media (max-width:520px){ .foot-strip span{display:none} }
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:36px;padding-top:32px}
+  .hero-card{max-width:520px}
+  .sec-head{grid-template-columns:1fr;align-items:start}
+}
+@media (max-width:719px){
+  .hero-facts{grid-template-columns:1fr;gap:12px}
+  .hero-facts div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px}
+  .hero-facts dd{margin-top:0}
+  .band{height:44px}
+  .band span{font-size:10px;padding-inline:10px;letter-spacing:.12em}
+  .band.multi .bn{display:none}
+  .sec-head p{font-size:16.5px}
+  .hero-card-inner{grid-template-columns:40px minmax(0,1fr)}
+  .card-shades span{font-size:8.5px;letter-spacing:.04em;padding:0}
+}
+@media (prefers-reduced-motion:reduce){ *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important} }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-row wrap">
+    <a class="mark" href="#top">Rob <em>Morley</em></a>
+    <span class="mark-sub">Freelance makeup artist, Cork</span>
+    <a class="btn btn-sm" href="#book">Book a face</a>
+  </div>
+  <nav class="strip" aria-label="Sections">
+    <ol>
+      <li><a class="c1" href="#bridal"><span class="code">N05</span><span class="nm">Bridal</span></a></li>
+      <li><a class="c2" href="#guest"><span class="code">N10</span><span class="nm">Wedding guest</span></a></li>
+      <li><a class="c3" href="#night"><span class="code">W20</span><span class="nm">Night out</span></a></li>
+      <li><a class="c4" href="#makeover"><span class="code">N30</span><span class="nm">Makeover</span></a></li>
+      <li><a class="c5" href="#lessons"><span class="code">W40</span><span class="nm">Lessons</span></a></li>
+      <li><a class="c6" href="#process"><span class="code">W45</span><span class="nm">Process</span></a></li>
+      <li><a class="c7" href="#work"><span class="code">N55</span><span class="nm">The work</span></a></li>
+      <li><a class="c8" href="#credits"><span class="code">N70</span><span class="nm">Credits</span></a></li>
+      <li><a class="c9" href="#book"><span class="code">N80</span><span class="nm">Book</span></a></li>
+    </ol>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap" id="top" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title">Rob <em>Morley</em></h1>
+      <p class="hero-line">Freelance makeup artist, Cork</p>
+      <p class="hero-intro">Skin-first makeup for brides, wedding guests and big nights out, plus 1-to-1 makeovers and lessons. Every shade, matched to you.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#book">Book a face</a>
+        <a class="link-arrow" href="#process">Watch Rob work <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+      <dl class="hero-facts">
+        <div><dt>London Fashion Week</dt><dd>Bobbi Brown x Erdem SS24 makeup team</dd></div>
+        <div><dt>Brown Thomas Cork</dt><dd>A/W show and a Bobbi Brown masterclass</dd></div>
+        <div><dt>Kaltblut Magazine</dt><dd>Alienation editorial, 2026</dd></div>
+      </dl>
+    </div>
+    <figure class="hero-card">
+      <div class="hero-card-inner">
+        <div class="card-shades" aria-hidden="true"><i><span>N05</span></i><i><span>N10</span></i><i><span>W20</span></i><i><span>N30</span></i><i><span>W40</span></i><i><span>W45</span></i><i><span>N55</span></i><i><span>N70</span></i><i><span>N80</span></i></div>
+        <div class="vid-media">
+          <video data-name="lady's lunch glam clip" muted playsinline loop autoplay preload="metadata" poster="../media/v/DP8wm8EDC3Z_poster.jpg" aria-label="Rob doing a lady's lunch glam, from bare skin to finished makeup">
+            <source src="../media/v/DP8wm8EDC3Z.mp4" type="video/mp4">
+          </video>
+          <button class="vt" type="button">Pause</button>
+        </div>
+      </div>
+      <figcaption><span><strong>Lady's lunch glam.</strong> Bare skin to finished face.</span><span class="code">15 sec</span></figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="services" aria-labelledby="svc-title">
+    <div class="band multi" aria-hidden="true"><i class="on"><span>N05<b class="bn"> Porcelain</b></span></i><i class="on"><span>N10<b class="bn"> Ivory</b></span></i><i class="on"><span>W20<b class="bn"> Sand</b></span></i><i class="on"><span>N30<b class="bn"> Beige</b></span></i><i class="on"><span>W40<b class="bn"> Honey</b></span></i><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="svc-title">Five ways to book Rob</h2>
+        <p>Each service sits on its own shade. Times are a guide only, and every price is confirmed when Rob replies.</p>
+      </div>
+      <div class="svc-list">
+        <article class="svc c1" id="bridal" aria-labelledby="t-bridal">
+          <div class="svc-chip"><span class="code">N05</span><span class="shade">Porcelain</span></div>
+          <div class="svc-main">
+            <h3 id="t-bridal">Bridal</h3>
+            <p>Skin that looks like skin, and stays put from the first photo to the last dance. Book your bridal party in the same enquiry.</p>
+            <p class="svc-meta"><span><b>About 90 min for the bride</b><small>Guide only, Rob will confirm</small></span><span><b>Price on enquiry</b><small>Ask about a trial</small></span></p>
+            <a class="btn btn-sm" href="#book" data-book="Bridal">Book bridal</a>
+          </div>
+          <div class="svc-inc">
+            <h4>What's included</h4>
+            <ul>
+              <li>Skin prep chosen for your skin type</li>
+              <li>A full face built to last the whole day</li>
+              <li>Lashes, if you want them</li>
+              <li>Mums, bridesmaids and guests on the same booking</li>
+            </ul>
+          </div>
+          <figure class="svc-img"><img src="../media/img/C-5ShMNNh82.jpg" alt="Soft glam with glowing skin, loose blonde curls and a pink lip" loading="lazy" decoding="async" width="720" height="1280"><figcaption>Soft glam skin. The finish you get on the day.</figcaption></figure>
+        </article>
+
+        <article class="svc c2" id="guest" aria-labelledby="t-guest">
+          <div class="svc-chip"><span class="code">N10</span><span class="shade">Ivory</span></div>
+          <div class="svc-main">
+            <h3 id="t-guest">Wedding guest</h3>
+            <p>Polished and photo-ready, and comfortable through a long day and a longer night.</p>
+            <p class="svc-meta"><span><b>About 60 min</b><small>Guide only, Rob will confirm</small></span><span><b>Price on enquiry</b><small>Groups welcome</small></span></p>
+            <a class="btn btn-sm" href="#book" data-book="Wedding guest">Book wedding guest</a>
+          </div>
+          <div class="svc-inc">
+            <h4>What's included</h4>
+            <ul>
+              <li>Skin prep and a base matched to your shade</li>
+              <li>Eyes and lips chosen around your outfit</li>
+              <li>Lashes, if you want them</li>
+              <li>Tips to keep it fresh after the meal</li>
+            </ul>
+          </div>
+          <figure class="svc-img"><img src="../media/img/DEmkMZSuYaN_1.jpg" alt="Polished glam with sculpted brows, soft blush and a dark blow-dry" loading="lazy" decoding="async" width="1100" height="1376"><figcaption>Polished glam, 2025.</figcaption></figure>
+        </article>
+
+        <article class="svc c3" id="night" aria-labelledby="t-night">
+          <div class="svc-chip"><span class="code">W20</span><span class="shade">Sand</span></div>
+          <div class="svc-main">
+            <h3 id="t-night">Night-out glam</h3>
+            <p>Full glam for the big night. Debs, birthdays, parties, or a Saturday that deserves it.</p>
+            <p class="svc-meta"><span><b>About 60 min</b><small>Guide only, Rob will confirm</small></span><span><b>Price on enquiry</b></span></p>
+            <a class="btn btn-sm" href="#book" data-book="Night-out glam">Book night-out glam</a>
+          </div>
+          <div class="svc-inc">
+            <h4>What's included</h4>
+            <ul>
+              <li>A full glam base that holds up under the lights</li>
+              <li>Smoky, sculpted or sunset eyes, your call</li>
+              <li>Lashes, if you want them</li>
+              <li>A lip you can top up later</li>
+            </ul>
+          </div>
+          <figure class="svc-img"><img src="../media/img/DPBi6IvjOoP.jpg" alt="Birthday glam with a bronzed eye, sculpted cheek and glossy nude lip" loading="lazy" decoding="async" width="1100" height="1956"><figcaption>Birthday glam, 2025.</figcaption></figure>
+        </article>
+
+        <article class="svc c4" id="makeover" aria-labelledby="t-makeover">
+          <div class="svc-chip"><span class="code">N30</span><span class="shade">Beige</span></div>
+          <div class="svc-main">
+            <h3 id="t-makeover">1-to-1 makeover</h3>
+            <p>A fresh take on your face. Try a new look with someone who will tell you honestly what suits you.</p>
+            <p class="svc-meta"><span><b>About 75 min</b><small>Guide only, Rob will confirm</small></span><span><b>Price on enquiry</b></span></p>
+            <a class="btn btn-sm" href="#book" data-book="1-to-1 makeover">Book a makeover</a>
+          </div>
+          <div class="svc-inc">
+            <h4>What's included</h4>
+            <ul>
+              <li>A chat about how you wear makeup now</li>
+              <li>Shade matching for base and concealer</li>
+              <li>A full new look, start to finish</li>
+              <li>A list of what was used on you</li>
+            </ul>
+          </div>
+          <figure class="svc-img"><img src="../media/img/DEzVLJjN81l.jpg" alt="Glam makeover with a bronzed base, soft smoky eye and blonde waves" loading="lazy" decoding="async" width="720" height="1280"><figcaption>Bronzed glam, 2025.</figcaption></figure>
+        </article>
+
+        <article class="svc svc-lesson c5" id="lessons" aria-labelledby="t-lessons">
+          <div class="svc-chip"><span class="code">W40</span><span class="shade">Honey</span></div>
+          <div class="svc-main">
+            <h3 id="t-lessons">1-to-1 makeup lesson</h3>
+            <p>Learn your own face. Bring your makeup bag and Rob shows you how to get more out of it, step by step, on you.</p>
+            <p class="svc-meta"><span><b>About 90 min</b><small>Guide only, Rob will confirm</small></span><span><b>Price on enquiry</b><small>Bring a friend if you like</small></span></p>
+            <a class="btn btn-sm" href="#book" data-book="1-to-1 makeup lesson">Book a lesson</a>
+            <div class="steps-tip">
+              <b>A taste of a lesson: cherry cola lips</b>
+              <ol>
+                <li>Line and define.</li>
+                <li>Blend the inner edge of the lip pencil with a finger.</li>
+                <li>Clean up the edges with a flat concealer brush and concealer.</li>
+                <li>Finish with a hydrating, plumping tinted gloss.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="svc-inc">
+            <h4>What's included</h4>
+            <ul>
+              <li>Going through your own makeup bag together</li>
+              <li>Hands-on practice on your face, not a demo head</li>
+              <li>Skin prep, base and an easy eye you can repeat</li>
+              <li>Notes on what to keep and what to swap</li>
+            </ul>
+            <p class="help" style="margin-top:14px;font-size:14px;color:var(--ink-2)">Rob hosted Bobbi Brown's "Feel Put Together In 5" masterclass at Brown Thomas Cork in May 2026.</p>
+          </div>
+          <figure class="svc-img vid">
+            <div class="vid-media">
+              <video data-name="cherry cola lips tutorial" muted playsinline loop autoplay preload="metadata" poster="../media/v/DFXsEIhtjC7_poster.jpg" aria-label="Tutorial clip: cherry cola lips being lined, blended and glossed">
+                <source src="../media/v/DFXsEIhtjC7.mp4" type="video/mp4">
+              </video>
+              <button class="vt" type="button">Pause</button>
+            </div>
+            <figcaption>How to: cherry cola lips. A tutorial from Rob's Instagram.</figcaption>
+          </figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="process" aria-labelledby="proc-title">
+    <div class="band" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="on"><span>W45<b class="bn"> Caramel</b></span></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="proc-title">Watch it go on</h2>
+        <p>Real sessions, start to finish. Bare skin in, finished face out. Drag the photo to compare.</p>
+      </div>
+      <div class="proc">
+        <figure class="compare" style="--pos:50">
+          <div class="cmp-media">
+            <img src="../media/ba/DP8wm8EDC3Z_before.jpg" alt="Before: bare skin, no makeup" width="720" height="1280">
+            <img class="cmp-after" src="../media/ba/DP8wm8EDC3Z_after.jpg" alt="After: the finished lady's lunch glam" width="720" height="1280">
+            <span class="cmp-line" aria-hidden="true"></span>
+            <span class="cmp-knob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+            <span class="cmp-tag l" aria-hidden="true">Before</span>
+            <span class="cmp-tag r" aria-hidden="true">After</span>
+            <label for="cmp-range" class="vh">Compare before and after. Lower shows more of the finished look.</label>
+            <input type="range" id="cmp-range" min="0" max="100" value="50" step="1">
+          </div>
+          <figcaption><strong>Lady's lunch glam</strong>Same face, same light. Before on the left, after on the right.</figcaption>
+        </figure>
+        <figure class="vid">
+          <div class="vid-media">
+            <video data-name="sunset eyes clip" muted playsinline loop autoplay preload="metadata" poster="../media/v/DFtFnPqONaI_poster.jpg" aria-label="Sunset eyes, the full process">
+              <source src="../media/v/DFtFnPqONaI.mp4" type="video/mp4">
+            </video>
+            <button class="vt" type="button">Pause</button>
+          </div>
+          <figcaption><strong>Sunset eyes</strong>Rob's most-liked look on Instagram.</figcaption>
+        </figure>
+        <figure class="vid">
+          <div class="vid-media">
+            <video data-name="Sobe Brown shoot clip" muted playsinline loop autoplay preload="metadata" poster="../media/v/CyRiSlEsUkj_poster.jpg" aria-label="Sobe Brown shoot, from hair in rollers to the finished look">
+              <source src="../media/v/CyRiSlEsUkj.mp4" type="video/mp4">
+            </video>
+            <button class="vt" type="button">Pause</button>
+          </div>
+          <figcaption><strong>Sobe Brown shoot</strong>Rollers in to finished look, October 2023.</figcaption>
+        </figure>
+        <figure class="vid">
+          <div class="vid-media">
+            <video data-name="dreamy dewy skin clip" muted playsinline loop autoplay preload="metadata" poster="../media/v/DGBDgAyNLt5_poster.jpg" aria-label="Dreamy dewy skin, the process">
+              <source src="../media/v/DGBDgAyNLt5.mp4" type="video/mp4">
+            </video>
+            <button class="vt" type="button">Pause</button>
+          </div>
+          <figcaption><strong>Dreamy dewy skin</strong>A glow that reads as skin.</figcaption>
+        </figure>
+        <figure class="vid">
+          <div class="vid-media">
+            <video data-name="90s Kate Moss inspired clip" muted playsinline loop autoplay preload="metadata" poster="../media/v/DG0dsG0NZL3_poster.jpg" aria-label="90s Kate Moss inspired look with a blue smoky eye">
+              <source src="../media/v/DG0dsG0NZL3.mp4" type="video/mp4">
+            </video>
+            <button class="vt" type="button">Pause</button>
+          </div>
+          <figcaption><strong>90s Kate Moss inspired</strong>Blue smoky eyes, soft skin.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="work" aria-labelledby="work-title">
+    <div class="band" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"><span>N55<b class="bn"> Toffee</b></span></i><i></i><i></i></div>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="work-title">The work</h2>
+        <p>Soft glam, full glam and editorial. Pick a shade to filter.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filter looks">
+        <button type="button" data-filter="all" aria-pressed="true" ><i style="background:linear-gradient(90deg,var(--s1),var(--s5),var(--s9))"></i>All looks</button>
+        <button type="button" data-filter="soft" aria-pressed="false" class="c2"><i></i>Bridal-style soft glam</button>
+        <button type="button" data-filter="glam" aria-pressed="false" class="c3"><i></i>Glam</button>
+        <button type="button" data-filter="edit" aria-pressed="false" class="c7"><i></i>Editorial</button>
+      </div>
+      <p class="work-count" id="work-count" aria-live="polite">Showing all 18 looks</p>
+      <ul class="grid" id="grid">
+<li data-cat="soft"><figure><img src="../media/img/C-5ShMNNh82.jpg" alt="Soft glam with loose blonde curls and a pink lip" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">N10</span>Soft glam, 2024</figcaption></figure></li>
+<li data-cat="glam"><figure><img src="../media/img/DEmkMZSuYaN_1.jpg" alt="Full glam with sculpted brows and blush, dark blow-dry" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">W20</span>Glam, 2025</figcaption></figure></li>
+<li data-cat="edit"><figure><img src="../media/img/DYaQ_LzDOWc_3.jpg" alt="Two models in theatrical blue headpieces and painted faces" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">N55</span>Kaltblut, Alienation, 2026</figcaption></figure></li>
+<li data-cat="soft"><figure><img src="../media/img/C_QXAJPN0l4.jpg" alt="Soft glam with a fresh base and soft brown eye" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">N10</span>Soft glam, 2024</figcaption></figure></li>
+<li data-cat="glam"><figure><img src="../media/img/DPBi6IvjOoP.jpg" alt="Birthday glam with a bronzed eye and glossy nude lip" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">W20</span>Birthday glam, 2025</figcaption></figure></li>
+<li data-cat="edit"><figure><img src="../media/img/CztIjTeKO0A_1.jpg" alt="Backstage profile with glassy, high-shine skin" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">N55</span>Bobbi Brown x Erdem, LFW 2023</figcaption></figure></li>
+<li data-cat="soft"><figure><img src="../media/img/CyRgQA5sAfF_1.jpg" alt="Soft glam with a pink lip and flushed cheek" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">N10</span>Soft glam, 2023</figcaption></figure></li>
+<li data-cat="glam"><figure><img src="../media/img/C8uooJtN4tC_1.jpg" alt="Glam with defined brows and a winged eye" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">W20</span>Glam, 2024</figcaption></figure></li>
+<li data-cat="edit"><figure><img src="../media/img/CzYSr9kK9xD.jpg" alt="Clean skin with a dramatic graphic liner" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">N55</span>Brown Thomas A/W show, 2023</figcaption></figure></li>
+<li data-cat="soft"><figure><img src="../media/img/DGBDgAyNLt5.jpg" alt="Dreamy dewy skin with a soft bronze eye" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">N10</span>Dreamy dewy skin, 2025</figcaption></figure></li>
+<li data-cat="glam"><figure><img src="../media/img/DGLKYOSNtJR.jpg" alt="Warm glam with a smoked brown eye" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">W20</span>Glam, 2025</figcaption></figure></li>
+<li data-cat="edit"><figure><img src="../media/img/CzYS1OjqQtG_1.jpg" alt="Slicked hair, sculpted skin and a sharp liner" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">N55</span>Brown Thomas A/W show, 2023</figcaption></figure></li>
+<li data-cat="soft"><figure><img src="../media/img/C_SuJcet-nV.jpg" alt="Soft glam with bouncy curls and a natural lip" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">N10</span>Soft glam, 2024</figcaption></figure></li>
+<li data-cat="glam"><figure><img src="../media/img/DEzVLJjN81l.jpg" alt="Glam with a bronzed base and soft smoky eye" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">W20</span>Glam, 2025</figcaption></figure></li>
+<li data-cat="edit"><figure><img src="../media/img/CztIRApqBKS_1.jpg" alt="Backstage look with dewy bare skin and brushed-up brows" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">N55</span>Bobbi Brown x Erdem, LFW 2023</figcaption></figure></li>
+<li data-cat="soft"><figure><img src="../media/img/C_agrOQtzNK.jpg" alt="Fresh soft glam with a bright smile" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">N10</span>Soft glam, 2024</figcaption></figure></li>
+<li data-cat="glam"><figure><img src="../media/img/DFTM0o5ukl0.jpg" alt="Glam with a soft liner and berry-toned lip" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">W20</span>Glam, 2025</figcaption></figure></li>
+<li data-cat="edit"><figure><img src="../media/img/CzYSf_bqgvo_1.jpg" alt="Eyes closed to show a long graphic liner" loading="lazy" decoding="async" width="1100" height="1376"><figcaption><span class="code">N55</span>Brown Thomas A/W show, 2023</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="credits" aria-labelledby="cred-title">
+    <div class="band" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"><span>N70<b class="bn"> Mocha</b></span></i><i></i></div>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="cred-title">Credits</h2>
+        <p>Fashion week, the Brown Thomas runway, a magazine editorial and a masterclass of his own.</p>
+      </div>
+      <div class="lfw">
+        <div class="lfw-text">
+          <p class="date">September 2023</p>
+          <h3>London Fashion Week: Bobbi Brown x Erdem SS24</h3>
+          <p>Rob worked on the makeup team for the Erdem show. He was picked with a look that reimagined one from the Veronica Beard AW show. The brief was each model's perfect nude.</p>
+          <blockquote>"The look that got me to London Fashion Week."<cite>Rob, on Instagram</cite></blockquote>
+        </div>
+        <figure class="vid">
+          <div class="vid-media">
+            <video data-name="London Fashion Week audition look clip" muted playsinline loop autoplay preload="metadata" poster="../media/v/CyVzo35MWOj_poster.jpg" aria-label="The no-makeup makeup look that got Rob to London Fashion Week">
+              <source src="../media/v/CyVzo35MWOj.mp4" type="video/mp4">
+            </video>
+            <button class="vt" type="button">Pause</button>
+          </div>
+          <figcaption>The audition look: no-makeup makeup.</figcaption>
+        </figure>
+        <figure>
+          <img src="../media/img/CztIzZhKxUJ.jpg" alt="A model on the Erdem SS24 runway in London" loading="lazy" decoding="async" width="1029" height="1280">
+          <figcaption>Erdem SS24 runway, London.</figcaption>
+        </figure>
+      </div>
+      <ol class="ledger">
+        <li>
+          <time datetime="2023-11">November 2023</time>
+          <div class="ld-body"><h3>Brown Thomas Cork A/W fashion show</h3><p>The brief: clean skin and a dramatic liner, all in Bobbi Brown.</p></div>
+          <img src="../media/img/CzYSr9kK9xD.jpg" alt="Show model with clean skin and a sharp graphic liner" loading="lazy" decoding="async" width="1049" height="1312">
+        </li>
+        <li>
+          <time datetime="2026-05">May 2026</time>
+          <div class="ld-body"><h3>Kaltblut Magazine: "Alienation"</h3><p>An editorial shoot with theatrical headpieces and painted faces.</p></div>
+          <img src="../media/img/DYaQ_LzDOWc_2.jpg" alt="Two models in blue headpieces and green and lilac fur from the Alienation editorial" loading="lazy" decoding="async" width="1100" height="1466">
+        </li>
+        <li>
+          <time datetime="2026-05-30">30 May 2026</time>
+          <div class="ld-body"><h3>Bobbi Brown masterclass, Brown Thomas Cork</h3><p>Rob hosted "Feel Put Together In 5" on Floor 1.</p></div>
+          <img src="../media/img/DYM1gVcjASf.jpg" alt="Poster for the Bobbi Brown masterclass Feel Put Together In 5, with Rob's photo" loading="lazy" decoding="async" width="1100" height="1466">
+        </li>
+      </ol>
+      <div class="also">
+        <h3>Also</h3>
+        <ul>
+          <li>Sobe Brown shoot, October 2023</li>
+          <li>Brown Thomas Cork Sunday Social, Flow &amp; Glow, January 2024</li>
+          <li>Debs seasons 2023 and 2024</li>
+          <li>Bridal parties, including Kinsale, September 2026</li>
+          <li>VTCT qualified makeup artist</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-book" id="book" aria-labelledby="book-title">
+    <div class="band" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"><span>N80<b class="bn"> Espresso</b></span></i></div>
+    <div class="wrap book">
+      <div class="book-intro">
+        <h2 id="book-title">Book a face</h2>
+        <p>Five short steps. Your enquiry goes straight to Rob on Instagram, and he replies to confirm the date, time and price.</p>
+        <ol class="next-list">
+          <li><b>1</b><span>Pick a service, a date and a time of day.</span></li>
+          <li><b>2</b><span>Copy your enquiry and send it to Rob in an Instagram message.</span></li>
+          <li><b>3</b><span>Rob replies to confirm. Nothing is booked until he does.</span></li>
+        </ol>
+        <p class="quiet">Live online booking, with real availability, can be switched on later. For now every enquiry goes to Rob by DM.</p>
+      </div>
+
+      <form class="panel" id="bk" novalidate aria-labelledby="book-title">
+        <ol class="steps" id="bk-steps" aria-label="Booking steps">
+          <li><button type="button" class="c1" data-go="1"><span class="bar"></span><span class="lb"><span class="n">1 </span>Service</span></button></li>
+          <li><button type="button" class="c3" data-go="2" disabled><span class="bar"></span><span class="lb"><span class="n">2 </span>Date</span></button></li>
+          <li><button type="button" class="c5" data-go="3" disabled><span class="bar"></span><span class="lb"><span class="n">3 </span>Faces</span></button></li>
+          <li><button type="button" class="c7" data-go="4" disabled><span class="bar"></span><span class="lb"><span class="n">4 </span>Details</span></button></li>
+          <li><button type="button" class="c9" data-go="5" disabled><span class="bar"></span><span class="lb"><span class="n">5 </span>Send</span></button></li>
+        </ol>
+
+        <div class="step" data-step="1" role="group" aria-labelledby="st1">
+          <h3 id="st1" tabindex="-1">Which service?</h3>
+          <p class="hint">Pick one. You can mention extras in your notes.</p>
+          <fieldset>
+            <legend class="vh">Service</legend>
+            <div class="tiles">
+              <div class="tile c1"><input type="radio" name="service" id="sv-bridal" value="Bridal"><label for="sv-bridal"><span class="sw"></span><span class="tx"><b>Bridal</b><small>N05 Porcelain</small></span></label></div>
+              <div class="tile c2"><input type="radio" name="service" id="sv-guest" value="Wedding guest"><label for="sv-guest"><span class="sw"></span><span class="tx"><b>Wedding guest</b><small>N10 Ivory</small></span></label></div>
+              <div class="tile c3"><input type="radio" name="service" id="sv-night" value="Night-out glam"><label for="sv-night"><span class="sw"></span><span class="tx"><b>Night-out glam</b><small>W20 Sand</small></span></label></div>
+              <div class="tile c4"><input type="radio" name="service" id="sv-makeover" value="1-to-1 makeover"><label for="sv-makeover"><span class="sw"></span><span class="tx"><b>1-to-1 makeover</b><small>N30 Beige</small></span></label></div>
+              <div class="tile c5"><input type="radio" name="service" id="sv-lesson" value="1-to-1 makeup lesson"><label for="sv-lesson"><span class="sw"></span><span class="tx"><b>1-to-1 makeup lesson</b><small>W40 Honey</small></span></label></div>
+            </div>
+          </fieldset>
+          <p class="err" id="err1" role="alert"></p>
+        </div>
+
+        <div class="step" data-step="2" role="group" aria-labelledby="st2" hidden>
+          <h3 id="st2" tabindex="-1">When is it?</h3>
+          <p class="hint">Pick the day and a rough time. Rob confirms the exact time when he replies.</p>
+          <div class="field">
+            <label for="bk-date">Date</label>
+            <input class="inp" type="date" id="bk-date" name="date" autocomplete="off" aria-describedby="err2">
+          </div>
+          <fieldset>
+            <legend>Time of day</legend>
+            <div class="tiles tiles-time">
+              <div class="tile"><input type="radio" name="time" id="tw-early" value="Early morning (before 9am)"><label for="tw-early"><span class="tx"><b>Early morning</b><small>Before 9am</small></span></label></div>
+              <div class="tile"><input type="radio" name="time" id="tw-morning" value="Morning (9am to 12pm)"><label for="tw-morning"><span class="tx"><b>Morning</b><small>9am to 12pm</small></span></label></div>
+              <div class="tile"><input type="radio" name="time" id="tw-afternoon" value="Afternoon (12pm to 5pm)"><label for="tw-afternoon"><span class="tx"><b>Afternoon</b><small>12pm to 5pm</small></span></label></div>
+              <div class="tile"><input type="radio" name="time" id="tw-evening" value="Evening (after 5pm)"><label for="tw-evening"><span class="tx"><b>Evening</b><small>After 5pm</small></span></label></div>
+            </div>
+          </fieldset>
+          <p class="err" id="err2" role="alert"></p>
+        </div>
+
+        <div class="step" data-step="3" role="group" aria-labelledby="st3" hidden>
+          <h3 id="st3" tabindex="-1">How many faces?</h3>
+          <p class="hint" id="faces-hint">Count everyone getting their makeup done.</p>
+          <div class="field">
+            <label for="bk-faces">Number of faces</label>
+            <div class="stepper">
+              <button type="button" id="faces-minus" aria-label="One fewer face">&minus;</button>
+              <input class="inp" type="number" id="bk-faces" name="faces" min="1" max="20" step="1" value="1" inputmode="numeric" aria-describedby="err3">
+              <button type="button" id="faces-plus" aria-label="One more face">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="bk-where">Where are you getting ready? <span class="opt">(optional)</span></label>
+            <input class="inp" type="text" id="bk-where" name="where" autocomplete="address-level2" placeholder="Town or area, for example Kinsale">
+            <p class="help">Rob will let you know what works for your location.</p>
+          </div>
+          <p class="err" id="err3" role="alert"></p>
+        </div>
+
+        <div class="step" data-step="4" role="group" aria-labelledby="st4" hidden>
+          <h3 id="st4" tabindex="-1">Your details</h3>
+          <p class="hint">So Rob knows who you are and how to reply.</p>
+          <div class="field">
+            <label for="bk-name">Your name</label>
+            <input class="inp" type="text" id="bk-name" name="name" autocomplete="name">
+          </div>
+          <div class="two">
+            <div class="field">
+              <label for="bk-ig">Instagram handle</label>
+              <input class="inp" type="text" id="bk-ig" name="ig" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="@yourname">
+            </div>
+            <div class="field">
+              <label for="bk-contact">Or phone or email</label>
+              <input class="inp" type="text" id="bk-contact" name="contact" autocomplete="email" autocapitalize="none" spellcheck="false">
+            </div>
+          </div>
+          <div class="field">
+            <label for="bk-notes">Anything Rob should know? <span class="opt">(optional)</span></label>
+            <textarea class="inp" id="bk-notes" name="notes" rows="4" placeholder="The occasion, your outfit, your skin, a look you love"></textarea>
+          </div>
+          <p class="err" id="err4" role="alert"></p>
+        </div>
+
+        <div class="step" data-step="5" role="group" aria-labelledby="st5" hidden>
+          <h3 id="st5" tabindex="-1">Send it to Rob</h3>
+          <p class="hint">Check the details, copy your enquiry, then paste it into a message to Rob on Instagram.</p>
+          <dl class="summary" id="bk-summary"></dl>
+          <div class="field">
+            <label for="bk-msg">Your enquiry</label>
+            <textarea class="inp msg" id="bk-msg" rows="10" readonly></textarea>
+          </div>
+          <div class="send">
+            <button type="button" class="btn" id="bk-copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Copy enquiry</span></button>
+            <a class="btn btn-line" id="bk-dm" href="https://ig.me/m/makeupartist__robmorley" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Open Instagram DMs</a>
+          </div>
+          <p class="status" id="bk-status" role="status" aria-live="polite"></p>
+          <p class="send-note">Your enquiry is not stored on this site. Nothing is booked until Rob confirms.</p>
+        </div>
+
+        <div class="bk-nav">
+          <button type="button" class="btn btn-line btn-sm" id="bk-back" hidden>Back</button>
+          <button type="button" class="btn btn-line btn-sm" id="bk-reset" hidden>Start a new enquiry</button>
+          <button type="submit" class="btn" id="bk-next">Next</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <a class="mark" href="#top">Rob <em>Morley</em></a>
+      <p>Freelance makeup artist in Cork, Ireland. VTCT qualified. DM for booking enquiries.</p>
+    </div>
+    <div>
+      <h3>Find Rob</h3>
+      <a class="ig" href="https://www.instagram.com/makeupartist__robmorley/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@makeupartist__robmorley</a>
+    </div>
+    <div>
+      <h3>On this page</h3>
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#work">The work</a></li>
+        <li><a href="#book">Book a face</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-strip" aria-hidden="true"><i><span>N05</span></i><i><span>N10</span></i><i><span>W20</span></i><i><span>N30</span></i><i><span>W40</span></i><i><span>W45</span></i><i><span>N55</span></i><i><span>N70</span></i><i><span>N80</span></i></div>
+  <div class="wrap foot-base"><span>&copy; <span id="yr">2026</span> Rob Morley</span><span>Cork, Ireland</span></div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  var yr = $('#yr'); if (yr) yr.textContent = String(new Date().getFullYear());
+
+  /* ---------- videos: play in view, pause button, reduced motion ---------- */
+  var vids = $$('video');
+  vids.forEach(function (v) {
+    var btn = v.parentElement.querySelector('.vt');
+    var name = v.getAttribute('data-name') || 'video';
+    function sync() {
+      if (!btn) return;
+      var p = v.paused;
+      btn.textContent = p ? 'Play' : 'Pause';
+      btn.setAttribute('aria-label', (p ? 'Play ' : 'Pause ') + name);
+    }
+    v.addEventListener('play', sync);
+    v.addEventListener('pause', sync);
+    if (reduce.matches) {
+      v.removeAttribute('autoplay');
+      v.pause();
+      v.setAttribute('data-user', 'paused');
+    }
+    if (btn) {
+      btn.addEventListener('click', function () {
+        if (v.paused) {
+          v.removeAttribute('data-user');
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+        } else {
+          v.setAttribute('data-user', 'paused');
+          v.pause();
+        }
+      });
+    }
+    sync();
+  });
+  if ('IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          if (!v.hasAttribute('data-user') && !reduce.matches) {
+            var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+          }
+        } else if (!v.paused) {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.2 });
+    vids.forEach(function (v) { vio.observe(v); });
+  }
+
+  /* ---------- before / after compare ---------- */
+  var cmp = $('.compare'), rng = $('#cmp-range');
+  if (cmp && rng) {
+    var upd = function () {
+      cmp.style.setProperty('--pos', rng.value);
+      rng.setAttribute('aria-valuetext', rng.value + '% before, ' + (100 - rng.value) + '% after');
+    };
+    rng.addEventListener('input', upd);
+    upd();
+  }
+
+  /* ---------- portfolio filter ---------- */
+  var fBtns = $$('.filters button');
+  var items = $$('#grid li');
+  var labels = { all: 'all', soft: 'bridal-style soft glam', glam: 'glam', edit: 'editorial' };
+  fBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter');
+      fBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var n = 0;
+      items.forEach(function (li) {
+        var show = f === 'all' || li.getAttribute('data-cat') === f;
+        li.hidden = !show;
+        if (show) n++;
+      });
+      $('#work-count').textContent = f === 'all' ? 'Showing all ' + n + ' looks' : 'Showing ' + n + ' ' + labels[f] + ' looks';
+    });
+  });
+
+  /* ---------- shade strip: mark the section in view ---------- */
+  var navLinks = $$('.strip a');
+  var stripList = $('.strip ol');
+  var byId = {};
+  navLinks.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  function setActive(id) {
+    var a = byId[id];
+    if (!a) return;
+    navLinks.forEach(function (x) { if (x === a) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+    if (stripList && stripList.scrollWidth > stripList.clientWidth + 2) {
+      var left = a.parentElement.offsetLeft - (stripList.clientWidth - a.offsetWidth) / 2;
+      stripList.scrollTo({ left: Math.max(0, left), behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) setActive(e.target.id); });
+    }, { rootMargin: '-35% 0px -60% 0px', threshold: 0 });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) sio.observe(el); });
+  }
+
+  /* ---------- booking flow ---------- */
+  var form = $('#bk');
+  if (!form) return;
+  var TOTAL = 5, KEY = 'robmorley-booking-draft';
+  var steps = $$('.step', form);
+  var stepBtns = $$('#bk-steps button');
+  var back = $('#bk-back'), next = $('#bk-next'), reset = $('#bk-reset');
+  var date = $('#bk-date'), faces = $('#bk-faces'), where = $('#bk-where');
+  var nameEl = $('#bk-name'), ig = $('#bk-ig'), contact = $('#bk-contact'), notes = $('#bk-notes');
+  var msg = $('#bk-msg'), status = $('#bk-status'), summary = $('#bk-summary');
+  var cur = 1, maxStep = 1;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var now = new Date();
+  var today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  date.min = today;
+
+  function radioVal(name) {
+    var r = form.querySelector('input[name="' + name + '"]:checked');
+    return r ? r.value : '';
+  }
+  function setRadio(name, val) {
+    $$('input[name="' + name + '"]', form).forEach(function (r) { r.checked = (r.value === val); });
+  }
+  function read() {
+    return {
+      service: radioVal('service'), date: date.value, time: radioVal('time'),
+      faces: faces.value, where: where.value.trim(), name: nameEl.value.trim(),
+      ig: ig.value.trim(), contact: contact.value.trim(), notes: notes.value.trim()
+    };
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(read())); } catch (e) { /* storage unavailable */ }
+  }
+  function restore() {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object') return;
+    if (d.service) setRadio('service', d.service);
+    if (d.date && d.date >= today) date.value = d.date;
+    if (d.time) setRadio('time', d.time);
+    if (d.faces) faces.value = d.faces;
+    where.value = d.where || '';
+    nameEl.value = d.name || '';
+    ig.value = d.ig || '';
+    contact.value = d.contact || '';
+    notes.value = d.notes || '';
+  }
+
+  function check(n) {
+    var d = read();
+    if (n === 1 && !d.service) return { msg: 'Pick a service to carry on.', el: $('#sv-bridal') };
+    if (n === 2) {
+      if (!d.date) return { msg: 'Choose a date.', el: date };
+      if (d.date < today) return { msg: 'That date has passed. Pick a date from today on.', el: date };
+      if (!d.time) return { msg: 'Pick a time of day. Rob confirms the exact time.', el: $('#tw-early') };
+    }
+    if (n === 3) {
+      var f = Number(d.faces);
+      if (!(f >= 1 && f <= 20 && Math.floor(f) === f)) return { msg: 'Enter a number of faces from 1 to 20. For a bigger group, say so in your notes.', el: faces };
+    }
+    if (n === 4) {
+      if (!d.name) return { msg: 'Add your name.', el: nameEl };
+      if (!d.ig && !d.contact) return { msg: 'Add your Instagram handle, or a phone number or email, so Rob can reply.', el: ig };
+    }
+    return null;
+  }
+  function clearErrors() {
+    $$('.err', form).forEach(function (p) { p.textContent = ''; });
+    $$('[aria-invalid]', form).forEach(function (el) { el.removeAttribute('aria-invalid'); });
+  }
+  function showError(n, res) {
+    var p = $('#err' + n);
+    if (p) p.textContent = res.msg;
+    if (res.el) {
+      if (res.el.type !== 'radio') res.el.setAttribute('aria-invalid', 'true');
+      res.el.focus();
+    }
+  }
+
+  function fmtDate(v) {
+    if (!v) return '';
+    var dt = new Date(v + 'T12:00:00');
+    if (isNaN(dt.getTime())) return v;
+    try { return dt.toLocaleDateString('en-IE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (e) { return v; }
+  }
+  function handle(v) { return '@' + v.replace(/^@+/, '').trim(); }
+
+  function build() {
+    var d = read();
+    var rows = [
+      ['Service', d.service], ['Date', fmtDate(d.date)], ['Time of day', d.time],
+      ['Faces', d.faces], ['Getting ready in', d.where], ['Name', d.name],
+      ['Instagram', d.ig ? handle(d.ig) : ''], ['Phone or email', d.contact], ['Notes', d.notes]
+    ].filter(function (r) { return r[1]; });
+    summary.innerHTML = '';
+    rows.forEach(function (r) {
+      if (r[0] === 'Notes') return;
+      var dt = document.createElement('dt'); dt.textContent = r[0];
+      var dd = document.createElement('dd'); dd.textContent = r[1];
+      summary.appendChild(dt); summary.appendChild(dd);
+    });
+    var lines = ['Hi Rob, I\'d like to book a face.', ''];
+    rows.forEach(function (r) { lines.push(r[0] + ': ' + r[1]); });
+    lines.push('', 'Sent from your website booking form.');
+    msg.value = lines.join('\n');
+    status.textContent = '';
+  }
+
+  function updateFacesHint() {
+    var s = radioVal('service'), h = $('#faces-hint');
+    if (s === 'Bridal') h.textContent = 'Count the bride and everyone in the bridal party getting makeup done.';
+    else if (s === '1-to-1 makeup lesson' || s === '1-to-1 makeover') h.textContent = 'Usually just you. Bringing a friend? Add them here.';
+    else h.textContent = 'Count everyone getting their makeup done.';
+  }
+
+  function show(n, focus) {
+    cur = n;
+    if (n > maxStep) maxStep = n;
+    steps.forEach(function (s) { s.hidden = Number(s.getAttribute('data-step')) !== n; });
+    stepBtns.forEach(function (b) {
+      var k = Number(b.getAttribute('data-go'));
+      b.disabled = k > maxStep;
+      if (k === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+    });
+    back.hidden = n === 1;
+    next.hidden = n === TOTAL;
+    reset.hidden = n !== TOTAL;
+    next.textContent = n === 4 ? 'Review enquiry' : 'Next';
+    if (n === 3) updateFacesHint();
+    if (n === TOTAL) build();
+    if (focus) {
+      var h = $('#st' + n);
+      if (h) h.focus({ preventScroll: true });
+      var top = form.getBoundingClientRect().top;
+      if (top < 0) form.scrollIntoView({ block: 'start', behavior: reduce.matches ? 'auto' : 'smooth' });
+    }
+  }
+
+  function goTo(n) {
+    clearErrors();
+    if (n > cur) {
+      for (var s = cur; s < n; s++) {
+        var res = check(s);
+        if (res) { show(s, false); showError(s, res); return; }
+      }
+    }
+    show(n, true);
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (cur < TOTAL) goTo(cur + 1);
+  });
+  back.addEventListener('click', function () { clearErrors(); show(Math.max(1, cur - 1), true); });
+  stepBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = Number(b.getAttribute('data-go'));
+      if (k <= maxStep && k !== cur) goTo(k);
+    });
+  });
+  reset.addEventListener('click', function () {
+    form.reset();
+    faces.value = '1';
+    try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+    maxStep = 1;
+    clearErrors();
+    show(1, true);
+  });
+  form.addEventListener('input', function (e) {
+    save();
+    if (e.target && e.target.hasAttribute('aria-invalid')) e.target.removeAttribute('aria-invalid');
+  });
+  form.addEventListener('change', save);
+
+  function bump(delta) {
+    var f = Math.round(Number(faces.value) || 0) + delta;
+    faces.value = String(Math.min(20, Math.max(1, f)));
+    save();
+  }
+  $('#faces-minus').addEventListener('click', function () { bump(-1); });
+  $('#faces-plus').addEventListener('click', function () { bump(1); });
+
+  /* "Book this" buttons on each service preselect it and skip to the date step */
+  $$('[data-book]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      setRadio('service', a.getAttribute('data-book'));
+      save();
+      clearErrors();
+      if (maxStep < 2) maxStep = 2;
+      show(2, false);
+      setTimeout(function () { var h = $('#st2'); if (h) h.focus({ preventScroll: true }); }, 450);
+    });
+  });
+
+  /* copy + send */
+  function copied() {
+    status.textContent = 'Copied. Now open Instagram and paste it into a message to Rob.';
+    var sp = $('#bk-copy span'); if (sp) { sp.textContent = 'Copied'; setTimeout(function () { sp.textContent = 'Copy enquiry'; }, 2400); }
+  }
+  function fallbackCopy() {
+    msg.focus();
+    msg.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    if (ok) copied();
+    else status.textContent = 'Your enquiry is selected. Copy it, then open Instagram and paste it to Rob.';
+  }
+  $('#bk-copy').addEventListener('click', function () {
+    var text = msg.value;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(copied, fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+  });
+  $('#bk-dm').addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(msg.value).then(function () {
+        status.textContent = 'Your enquiry is copied. Paste it into the message to Rob.';
+      }, function () {});
+    }
+  });
+
+  restore();
+  show(1, false);
+})();
+</script>
+
+</body>
+</html>

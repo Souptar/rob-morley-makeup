@@ -1,0 +1,1054 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Rob Morley Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,400..700;1,400..600&family=Manrope:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF7F4;
+  --porcelain:#F3E4DA;
+  --ivory:#ECD8C6;
+  --sand:#DDBC9C;
+  --honey:#C8986A;
+  --caramel:#A87349;
+  --toffee:#86573A;
+  --mocha:#5C3C2B;
+  --espresso:#2D1E18;
+  --espresso-deep:#22160F;
+  --ink:#2D1E18;
+  --ink-2:#5E4A40;
+  --on-dark:#F7EDE5;
+  --on-dark-2:#DCC7B8;
+  --cherry:#7A2232;
+  --cherry-ink:#FBF7F4;
+  --rule:rgba(45,30,24,.16);
+  --rule-strong:rgba(45,30,24,.34);
+  --field:#FFFFFF;
+  --select:#EAD3C1;
+  --scrim:rgba(34,22,15,.42);
+  --serif:"Cormorant","Cormorant Garamond",Garamond,Georgia,serif;
+  --sans:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --panel-w:clamp(340px,30vw,420px);
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+::selection{background:var(--cherry);color:var(--cherry-ink)}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--cherry);outline-offset:3px;border-radius:2px}
+.dark :focus-visible{outline-color:var(--on-dark)}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.04;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0}
+html{scrollbar-color:var(--rule-strong) transparent}
+
+/* ---------- layout ---------- */
+.studio{display:block}
+@media (min-width:960px){
+  .studio{display:grid;grid-template-columns:var(--panel-w) minmax(0,1fr);align-items:start}
+}
+
+/* ---------- booking panel ---------- */
+.book-panel{background:var(--paper);color:var(--ink);z-index:40}
+.panel-in{display:flex;flex-direction:column;min-height:100%}
+.now{display:flex;align-items:center;gap:10px;padding:10px 28px;font-size:12.5px;color:var(--ink-2);border-bottom:1px solid var(--rule);background:linear-gradient(var(--now,var(--paper)),var(--now,var(--paper))) left bottom/100% 4px no-repeat;transition:background-color .6s var(--ease)}
+.now-sw{width:14px;height:14px;border-radius:50%;background:var(--now,var(--paper));box-shadow:inset 0 0 0 1px var(--rule-strong);transition:background-color .6s var(--ease);flex:none}
+.now b{font-weight:600;color:var(--ink)}
+.panel-head{padding:26px 28px 6px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.panel-head h2{font-size:34px;font-weight:500}
+.panel-head p{margin-top:8px;color:var(--ink-2);font-size:14.5px;max-width:30ch}
+.sheet-close{display:none}
+.progress{list-style:none;margin:18px 28px 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;counter-reset:p}
+.progress li{min-width:0}
+.progress button{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 0 0;border-top:2px solid var(--rule);font-size:12.5px;color:var(--ink-2);cursor:pointer;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.progress button:disabled{cursor:default;opacity:.55}
+.progress button[aria-current="step"]{border-top-color:var(--ink);color:var(--ink);font-weight:600}
+.progress button.done{border-top-color:var(--caramel);color:var(--ink)}
+.progress button:focus-visible{outline:2px solid var(--cherry);outline-offset:3px}
+form#bk{padding:22px 28px 8px;flex:1}
+.step{border:0;margin:0;padding:0;min-width:0}
+.step-title{float:left;width:100%;padding:0;font-family:var(--serif);font-size:24px;font-weight:500;line-height:1.15;margin-bottom:14px}
+.step-title+*{clear:both}
+.step-title:focus{outline:none}
+.svc-list{display:grid;gap:0;border-top:1px solid var(--rule)}
+.svc-radio{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.svc{display:grid;grid-template-columns:18px minmax(0,1fr) auto;column-gap:12px;align-items:center;padding:13px 10px 13px 4px;border-bottom:1px solid var(--rule);cursor:pointer;transition:background-color .2s}
+.svc:hover{background:rgba(221,188,156,.22)}
+.svc .sw{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule-strong)}
+.svc-name{font-weight:600;font-size:15.5px}
+.svc-note{grid-column:2;font-size:13px;color:var(--ink-2)}
+.svc-price{grid-column:3;grid-row:1/span 2;font-size:12px;color:var(--ink-2);text-align:right;line-height:1.3}
+.svc-check{display:none}
+.svc-radio:checked+.svc{background:var(--select)}
+.svc-radio:checked+.svc .svc-price{color:var(--ink)}
+.svc-radio:focus-visible+.svc{outline:2px solid var(--cherry);outline-offset:-2px}
+.sw.s-porcelain{background:var(--porcelain)}.sw.s-sand{background:var(--sand)}.sw.s-honey{background:var(--honey)}.sw.s-toffee{background:var(--toffee)}.sw.s-mocha{background:var(--mocha)}.sw.s-espresso{background:var(--espresso)}.sw.s-ivory{background:var(--ivory)}.sw.s-caramel{background:var(--caramel)}
+.field{margin-top:18px;display:grid;gap:6px;min-width:0}
+.field>label,.field>.label{font-size:13.5px;font-weight:600}
+.field .opt{font-weight:400;color:var(--ink-2)}
+.hint{font-size:12.5px;color:var(--ink-2)}
+input[type=date],input[type=text],input[type=number],textarea{width:100%;min-width:0;background:var(--field);border:1px solid var(--rule-strong);border-radius:6px;padding:11px 12px;font-size:16px;line-height:1.3;transition:border-color .2s,box-shadow .2s}
+input:hover,textarea:hover{border-color:var(--ink-2)}
+input:focus-visible,textarea:focus-visible{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(122,34,50,.22)}
+input[aria-invalid="true"]{border-color:var(--cherry)}
+textarea{resize:vertical;min-height:84px}
+::placeholder{color:#8A776C;opacity:1}
+input[type=date]{font-variant-numeric:tabular-nums;accent-color:var(--cherry)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip-radio{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.chip{display:block;padding:10px 12px;border:1px solid var(--rule-strong);border-radius:6px;cursor:pointer;font-size:14px;line-height:1.25;transition:background-color .2s,border-color .2s}
+.chip small{display:block;color:var(--ink-2);font-size:12px;font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--ink-2)}
+.chip-radio:checked+.chip{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chip-radio:checked+.chip small{color:var(--on-dark-2)}
+.chip-radio:focus-visible+.chip{outline:2px solid var(--cherry);outline-offset:2px}
+.stepper{display:inline-grid;grid-template-columns:44px 64px 44px;border:1px solid var(--rule-strong);border-radius:6px;overflow:hidden;width:max-content;background:var(--field)}
+.stepper button{border:0;background:transparent;cursor:pointer;display:grid;place-items:center;height:44px}
+.stepper button:hover:not(:disabled){background:var(--porcelain)}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper button:focus-visible{outline-offset:-3px}
+.stepper input{border:0;border-left:1px solid var(--rule);border-right:1px solid var(--rule);border-radius:0;text-align:center;font-variant-numeric:tabular-nums;padding:0;height:44px;-moz-appearance:textfield;appearance:textfield}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper input:disabled{background:var(--paper);color:var(--ink-2)}
+.err{margin-top:14px;font-size:13.5px;color:var(--cherry);font-weight:500}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;transition:background-color .2s,color .2s,transform .2s var(--ease)}
+.btn:hover{background:#000;border-color:#000}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--porcelain);color:var(--ink)}
+.btn.cherry{background:var(--cherry);border-color:var(--cherry);color:var(--cherry-ink)}
+.btn.cherry:hover{background:#5E1826;border-color:#5E1826}
+.btn svg{flex:none}
+.link-btn{all:unset;cursor:pointer;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:.22em}
+.link-btn:hover{color:var(--ink)}
+.link-btn:focus-visible{outline:2px solid var(--cherry);outline-offset:3px}
+.ticket{margin-top:4px;border:1px solid var(--rule-strong);border-radius:8px;background:var(--field);position:relative}
+.ticket::before{content:"";position:absolute;inset:0 0 auto;height:6px;border-radius:8px 8px 0 0;background:linear-gradient(90deg,var(--porcelain),var(--sand),var(--honey),var(--toffee),var(--mocha),var(--espresso))}
+.ticket textarea{border:0;background:transparent;min-height:230px;overflow:hidden;padding:20px 16px 14px;font-size:14px;line-height:1.6;font-variant-numeric:tabular-nums;resize:none;border-radius:8px}
+.ticket textarea:focus-visible{box-shadow:none;outline:2px solid var(--cherry);outline-offset:-2px}
+.send-steps{margin:14px 0 0;padding:0 0 0 18px;font-size:14px;color:var(--ink-2)}
+.send-steps li+li{margin-top:2px}
+.send-row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:16px}
+.send-row .btn{white-space:nowrap;padding:0 18px}
+.status{min-height:20px;margin-top:10px;font-size:13.5px;color:var(--ink)}
+.quiet{padding:16px 28px 26px;font-size:12px;color:var(--ink-2);border-top:1px solid var(--rule);margin-top:18px}
+.quiet a{color:var(--ink)}
+
+@media (min-width:960px){
+  .book-panel{position:sticky;top:env(safe-area-inset-top,0px);height:100vh;height:100dvh;overflow-y:auto;border-right:1px solid var(--rule);overscroll-behavior:contain}
+  .book-bar,.scrim{display:none!important}
+  .book-panel.flash .panel-head h2{animation:flash 1.2s var(--ease)}
+}
+@keyframes flash{0%{color:var(--cherry)}100%{color:var(--ink)}}
+
+/* mobile sheet */
+@media (max-width:959.98px){
+  .book-panel{position:fixed;left:0;right:0;bottom:0;max-height:92vh;max-height:92dvh;overflow-y:auto;border-radius:16px 16px 0 0;box-shadow:0 -12px 40px rgba(34,22,15,.22);transform:translateY(104%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s linear .45s;padding-bottom:env(safe-area-inset-bottom,0px);overscroll-behavior:contain}
+  .book-panel.open{transform:none;visibility:visible;transition:transform .45s var(--ease),visibility 0s}
+  .now{padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px));border-radius:16px 16px 0 0}
+  .panel-head,.progress,form#bk,.quiet{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+  .progress{margin-inline:0}
+  .now{display:none}
+  .panel-head h2{font-size:30px}
+  .sheet-close{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule-strong);background:var(--field);cursor:pointer;flex:none}
+  .scrim{position:fixed;inset:0;background:var(--scrim);z-index:39;opacity:0;transition:opacity .35s var(--ease)}
+  .scrim.on{opacity:1}
+  .book-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--espresso);color:var(--on-dark);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px;box-shadow:0 -6px 24px rgba(34,22,15,.18)}
+  .book-bar .bar-txt{min-width:0;flex:1;font-size:13px;color:var(--on-dark-2);line-height:1.3}
+  .book-bar .bar-txt b{display:block;color:var(--on-dark);font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .book-bar .btn{background:var(--on-dark);color:var(--espresso);border-color:var(--on-dark);flex:none}
+  .book-bar .btn:focus-visible{outline-color:var(--on-dark)}
+  .work{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ---------- right column: the work ---------- */
+.work{min-width:0}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (min-width:720px){.wrap{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
+@media (min-width:960px){.wrap{padding-left:56px;padding-right:max(56px,env(safe-area-inset-right,0px))}}
+
+.intro{background:var(--paper)}
+.intro .wrap{padding-block:22px 56px}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.mark{font-family:var(--serif);font-size:22px;font-weight:600;letter-spacing:.01em;text-decoration:none}
+.mark span{font-family:var(--sans);font-size:12.5px;font-weight:400;color:var(--ink-2);letter-spacing:0;margin-left:10px}
+.ig{display:inline-flex;align-items:center;gap:8px;font-size:14px;text-decoration:none;min-height:44px}
+.ig:hover span{text-decoration:underline}
+.ig .short{display:none}
+@media (max-width:559.98px){.mark{display:grid;font-size:21px;line-height:1.1}.mark span{margin:4px 0 0}.ig .long{display:none}.ig .short{display:inline}}
+.intro-grid{display:grid;gap:32px;margin-top:40px}
+@media (min-width:720px){.intro-grid{grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:48px;align-items:end}}
+.intro h1{font-size:clamp(40px,6.2vw,76px);font-weight:400;letter-spacing:-.02em;line-height:1}
+.intro h1 em{font-style:italic;font-weight:400}
+.intro .lede{margin-top:22px;font-size:17.5px;max-width:46ch;color:var(--ink)}
+.intro .lede+.lede{margin-top:10px;color:var(--ink-2);font-size:15.5px}
+.intro-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.creds{margin-top:30px;display:grid;gap:0;border-top:1px solid var(--rule);font-size:14px}
+.creds li{list-style:none;display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--rule)}
+.creds time{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.creds{padding:0;margin-bottom:0}
+
+.compare{position:relative;margin:0;aspect-ratio:9/16;max-height:520px;border-radius:4px;overflow:hidden;background:var(--porcelain);--pos:50%;touch-action:pan-y;justify-self:start;width:100%}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.compare .after{clip-path:inset(0 0 0 var(--pos))}
+.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.compare .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:1px;background:var(--paper);pointer-events:none;transform:translateX(-.5px)}
+.compare .handle::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--paper);box-shadow:0 4px 14px rgba(34,22,15,.3);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232D1E18' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E");background-size:22px;background-repeat:no-repeat;background-position:center}
+.compare:has(input:focus-visible) .handle::after{outline:2px solid var(--cherry);outline-offset:3px}
+.compare .tag{position:absolute;top:12px;font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:rgba(251,247,244,.92);color:var(--ink);pointer-events:none}
+.compare .tag.l{left:12px}.compare .tag.r{right:12px}
+.compare figcaption{position:absolute;left:12px;right:12px;bottom:12px;font-size:12.5px;padding:7px 10px;border-radius:4px;background:rgba(251,247,244,.94);color:var(--ink);pointer-events:none}
+
+.ruler{margin-top:52px}
+.ruler h2{font-size:22px;font-weight:500;margin-bottom:14px}
+.ruler ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.ruler a{display:block;text-decoration:none;min-width:0}
+.ruler .bar{display:block;height:64px;border-radius:3px;box-shadow:inset 0 0 0 1px rgba(45,30,24,.08);transition:transform .35s var(--ease)}
+.ruler a:hover .bar{transform:translateY(-4px)}
+.ruler .nm{display:block;margin-top:9px;font-size:14px;font-weight:600;line-height:1.2}
+.ruler .sh{display:block;font-size:12px;color:var(--ink-2);margin-top:2px}
+@media (max-width:719.98px){
+  .ruler ol{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}
+  .ruler .bar{height:40px}
+}
+
+/* occasion blocks */
+.occ{background:var(--bg);color:var(--fg)}
+.occ .wrap{padding-block:72px 64px}
+.s-porcelain-b{--bg:var(--porcelain);--fg:var(--ink);--fg2:#5A4439;--tag:var(--paper)}
+.s-sand-b{--bg:var(--sand);--fg:var(--ink);--fg2:#4A3328;--tag:var(--porcelain)}
+.s-honey-b{--bg:var(--honey);--fg:var(--ink);--fg2:#3A271E;--tag:var(--ivory)}
+.s-toffee-b{--bg:var(--toffee);--fg:var(--on-dark);--fg2:#EEDFD3;--tag:var(--espresso)}
+.s-mocha-b{--bg:var(--mocha);--fg:var(--on-dark);--fg2:var(--on-dark-2);--tag:var(--espresso)}
+.s-espresso-b{--bg:var(--espresso);--fg:var(--on-dark);--fg2:#C9B3A4;--tag:var(--espresso-deep)}
+.occ-head{display:grid;gap:18px;margin-bottom:34px}
+@media (min-width:1100px){.occ-head{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:end}}
+.occ h2{font-size:clamp(40px,5.4vw,68px);font-weight:400;letter-spacing:-.02em}
+.occ h2 em{font-style:italic}
+.occ-copy{min-width:0;display:grid;gap:12px;max-width:52ch}
+.occ-copy p{font-size:16.5px}
+.occ-copy .aside{font-size:14.5px;color:var(--fg2)}
+.occ-copy .btn{justify-self:start;margin-top:6px}
+.dark .btn{background:var(--on-dark);color:var(--espresso);border-color:var(--on-dark)}
+.dark .btn:hover{background:#fff;border-color:#fff}
+.dark .btn.ghost{background:transparent;color:var(--on-dark)}
+.dark .btn.ghost:hover{background:rgba(247,237,229,.1)}
+.steps{margin:2px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:6px;font-size:14.5px;color:var(--fg2)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:26px minmax(0,1fr)}
+.steps li::before{content:counter(s);font-family:var(--serif);font-style:italic;font-size:17px;color:var(--fg);line-height:1.3}
+.steps-h{font-weight:600;font-size:14.5px}
+
+.media{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,52vw,300px);grid-auto-flow:dense}
+.media figure{position:relative;margin:0;overflow:hidden;border-radius:3px;background:rgba(0,0,0,.06);min-width:0}
+.media img,.media video{width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.media .vid{grid-row:span 2;grid-column:1}
+.media.flip .vid{grid-column:2}
+.media.two figure:not(.vid){grid-row:span 1}
+@media (min-width:720px){
+  .media{grid-template-columns:1.12fr 1fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));grid-auto-rows:auto;height:clamp(440px,46vw,580px)}
+  .media .vid{grid-column:1;grid-row:1/span 2}
+  .media.flip .vid{grid-column:3}
+  .media.flip{grid-template-columns:1fr 1fr 1.12fr}
+  .media.two figure:not(.vid){grid-row:1/span 2}
+}
+.media figcaption{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);font-size:12px;line-height:1.3;padding:5px 8px;border-radius:3px;background:var(--tag);color:var(--fg);pointer-events:none}
+.s-porcelain-b .media figcaption,.s-sand-b .media figcaption,.s-honey-b .media figcaption{color:var(--ink)}
+.vid figcaption b{font-weight:600}
+.vt{position:absolute;top:8px;right:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(251,247,244,.9);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 10px rgba(34,22,15,.2)}
+.vt:hover{background:var(--paper)}
+.vt .i-play{display:none}
+.vt[aria-pressed="false"] .i-play{display:block}
+.vt[aria-pressed="false"] .i-pause{display:none}
+.vt:focus-visible{outline:2px solid var(--cherry);outline-offset:2px}
+.shade-tag{display:flex;align-items:center;gap:8px;margin-top:22px;font-size:12.5px;color:var(--fg2)}
+.shade-tag .sw{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px currentColor;opacity:.9}
+
+.ledger{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid rgba(247,237,229,.2)}
+.ledger li{display:grid;grid-template-columns:minmax(80px,120px) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(247,237,229,.2)}
+.ledger time{font-variant-numeric:tabular-nums;color:var(--fg2);font-size:14px;padding-top:3px}
+.ledger b{display:block;font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.2}
+.ledger span{display:block;color:var(--fg2);font-size:14.5px;margin-top:2px}
+
+.foot{background:var(--espresso-deep);color:var(--on-dark)}
+.foot .wrap{padding-block:48px 56px;display:grid;gap:24px}
+@media (min-width:720px){.foot .wrap{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end}}
+.foot h2{font-size:clamp(32px,4vw,46px);font-weight:400}
+.foot p{color:var(--on-dark-2);font-size:14.5px;margin-top:10px;max-width:44ch}
+.foot .small{font-size:12.5px;color:#B9A394}
+.foot a{color:var(--on-dark)}
+</style>
+</head>
+<body>
+
+<div class="studio">
+
+<aside class="book-panel" id="book" aria-labelledby="book-title" tabindex="-1">
+  <div class="panel-in">
+    <div class="now" aria-hidden="true"><span class="now-sw"></span><span>On the page: <b id="now-occ">Welcome</b> <span id="now-shade"></span></span></div>
+    <div class="panel-head">
+      <div>
+        <h2 id="book-title">Book with Rob</h2>
+        <p>Four short steps. Rob replies on Instagram to confirm.</p>
+      </div>
+      <button type="button" class="sheet-close" id="sheet-close" aria-label="Close booking">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <ol class="progress" aria-label="Booking steps">
+      <li><button type="button" data-go="0" aria-current="step">1 Occasion</button></li>
+      <li><button type="button" data-go="1" disabled>2 When</button></li>
+      <li><button type="button" data-go="2" disabled>3 You</button></li>
+      <li><button type="button" data-go="3" disabled>4 Send</button></li>
+    </ol>
+
+    <form id="bk" novalidate>
+      <!-- step 1 -->
+      <fieldset class="step" data-step="0">
+        <legend class="step-title" tabindex="-1">What's the occasion?</legend>
+        <div class="svc-list">
+          <input class="svc-radio" type="radio" name="service" id="svc-bridal" value="bridal">
+          <label class="svc" for="svc-bridal"><span class="sw s-porcelain" aria-hidden="true"></span><span class="svc-name">Bridal</span><span class="svc-price">Price on<br>enquiry</span><span class="svc-note">You, and your party if you like</span></label>
+          <input class="svc-radio" type="radio" name="service" id="svc-guest" value="guest">
+          <label class="svc" for="svc-guest"><span class="sw s-sand" aria-hidden="true"></span><span class="svc-name">Wedding guest</span><span class="svc-price">Price on<br>enquiry</span><span class="svc-note">Polished glam for the big day</span></label>
+          <input class="svc-radio" type="radio" name="service" id="svc-night" value="night">
+          <label class="svc" for="svc-night"><span class="sw s-honey" aria-hidden="true"></span><span class="svc-name">Night-out glam</span><span class="svc-price">Price on<br>enquiry</span><span class="svc-note">Birthdays, debs, date night</span></label>
+          <input class="svc-radio" type="radio" name="service" id="svc-makeover" value="makeover">
+          <label class="svc" for="svc-makeover"><span class="sw s-toffee" aria-hidden="true"></span><span class="svc-name">1-to-1 makeover</span><span class="svc-price">Price on<br>enquiry</span><span class="svc-note">Time in the chair, just you</span></label>
+          <input class="svc-radio" type="radio" name="service" id="svc-lesson" value="lesson">
+          <label class="svc" for="svc-lesson"><span class="sw s-mocha" aria-hidden="true"></span><span class="svc-name">1-to-1 makeup lesson</span><span class="svc-price">Price on<br>enquiry</span><span class="svc-note">Learn to do it yourself</span></label>
+        </div>
+        <p class="err" id="err-0" role="alert" hidden></p>
+        <div class="actions">
+          <span></span>
+          <button type="submit" class="btn">Choose a date <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </fieldset>
+
+      <!-- step 2 -->
+      <fieldset class="step" data-step="1" hidden>
+        <legend class="step-title" tabindex="-1">When, and for how many?</legend>
+        <div class="field">
+          <label for="bk-date">Date</label>
+          <input type="date" id="bk-date" name="date" required>
+        </div>
+        <div class="field" role="radiogroup" aria-labelledby="win-label">
+          <span class="label" id="win-label">Time of day</span>
+          <div class="chips">
+            <input class="chip-radio" type="radio" name="window" id="win-early" value="Early, before 9am"><label class="chip" for="win-early">Early<small>before 9am</small></label>
+            <input class="chip-radio" type="radio" name="window" id="win-morning" value="Morning, 9am to 12pm"><label class="chip" for="win-morning">Morning<small>9am–12pm</small></label>
+            <input class="chip-radio" type="radio" name="window" id="win-afternoon" value="Afternoon, 12pm to 5pm"><label class="chip" for="win-afternoon">Afternoon<small>12pm–5pm</small></label>
+            <input class="chip-radio" type="radio" name="window" id="win-evening" value="Evening, after 5pm"><label class="chip" for="win-evening">Evening<small>after 5pm</small></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="bk-faces" id="faces-label">Number of faces</label>
+          <div class="stepper">
+            <button type="button" id="faces-minus" aria-label="One fewer face"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            <input type="number" id="bk-faces" name="faces" inputmode="numeric" min="1" max="15" value="1">
+            <button type="button" id="faces-plus" aria-label="One more face"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+          </div>
+          <p class="hint" id="faces-hint">Including yourself.</p>
+        </div>
+        <p class="err" id="err-1" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" class="link-btn" data-back>Back</button>
+          <button type="submit" class="btn">Your details <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </fieldset>
+
+      <!-- step 3 -->
+      <fieldset class="step" data-step="2" hidden>
+        <legend class="step-title" tabindex="-1">A little about you</legend>
+        <div class="field">
+          <label for="bk-name">Your name</label>
+          <input type="text" id="bk-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="bk-contact">Best way to reach you</label>
+          <input type="text" id="bk-contact" name="contact" autocomplete="off" placeholder="Instagram handle, phone or email" required>
+        </div>
+        <div class="field">
+          <label for="bk-where">Where you'll be getting ready <span class="opt">(optional)</span></label>
+          <input type="text" id="bk-where" name="where" placeholder="Town, venue or hotel">
+        </div>
+        <div class="field">
+          <label for="bk-notes">Anything else <span class="opt">(optional)</span></label>
+          <textarea id="bk-notes" name="notes" rows="3" placeholder="The look you're after, your skin, allergies, inspiration"></textarea>
+        </div>
+        <p class="err" id="err-2" role="alert" hidden></p>
+        <div class="actions">
+          <button type="button" class="link-btn" data-back>Back</button>
+          <button type="submit" class="btn">Build my enquiry <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </fieldset>
+
+      <!-- step 4 -->
+      <fieldset class="step" data-step="3" hidden>
+        <legend class="step-title" tabindex="-1">Your enquiry is ready</legend>
+        <div class="field" style="margin-top:0">
+          <label for="bk-summary" class="vh">Enquiry text</label>
+          <div class="ticket"><textarea id="bk-summary" readonly></textarea></div>
+        </div>
+        <ol class="send-steps">
+          <li>Copy your enquiry.</li>
+          <li>Open Instagram and paste it into a message to Rob.</li>
+        </ol>
+        <div class="send-row">
+          <button type="button" class="btn ghost" id="copy-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy</button>
+          <a class="btn cherry" id="ig-send" href="https://ig.me/m/makeupartist__robmorley" target="_blank" rel="noopener">Send on Instagram</a>
+        </div>
+        <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+        <div class="actions" style="margin-top:8px">
+          <button type="button" class="link-btn" data-back>Edit details</button>
+          <button type="button" class="link-btn" id="start-over">Start a new enquiry</button>
+        </div>
+      </fieldset>
+    </form>
+
+    <p class="quiet">Nothing is booked until Rob confirms on Instagram. Live online booking, with real-time availability, can be switched on here later.</p>
+  </div>
+</aside>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<main class="work" id="work">
+
+  <section class="intro" id="top" aria-labelledby="intro-title">
+    <div class="wrap">
+      <header class="mast">
+        <a class="mark" href="#top">Rob Morley<span>Makeup artist, Cork</span></a>
+        <a class="ig" href="https://www.instagram.com/makeupartist__robmorley/" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          <span class="long">@makeupartist__robmorley</span><span class="short">Instagram</span>
+        </a>
+      </header>
+
+      <div class="intro-grid">
+        <div>
+          <h1 id="intro-title">Skin first. Then the <em>glam</em> you came for.</h1>
+          <p class="lede">I'm Rob, a freelance makeup artist in Cork. Brides, wedding guests, nights out, one-to-one makeovers and lessons.</p>
+          <p class="lede">VTCT qualified, skin first, backstage at London Fashion Week. Choose your occasion and send me your date; I'll come back to you on Instagram.</p>
+          <div class="intro-cta">
+            <button type="button" class="btn" data-open-book>Book an appointment</button>
+            <a class="btn ghost" href="#guest">Watch a full face</a>
+          </div>
+        </div>
+        <figure class="compare" id="compare">
+          <img src="../media/ba/DP8wm8EDC3Z_before.jpg" alt="Before: a client with bare skin" width="720" height="1280">
+          <img class="after" src="../media/ba/DP8wm8EDC3Z_after.jpg" alt="After: the same client in soft lunch glam" width="720" height="1280">
+          <label for="cmp-range" class="vh">Drag to compare before and after</label>
+          <input type="range" id="cmp-range" min="0" max="100" value="50">
+          <span class="handle" aria-hidden="true"></span>
+          <span class="tag l" aria-hidden="true">Before</span><span class="tag r" aria-hidden="true">After</span>
+          <figcaption>Bare skin to lunch glam, one sitting. Drag to compare.</figcaption>
+        </figure>
+      </div>
+
+      <ul class="creds" aria-label="Credits">
+        <li><time datetime="2023-09">Sep 2023</time><span>London Fashion Week, Bobbi Brown x Erdem SS24 makeup team</span></li>
+        <li><time datetime="2023-11">Nov 2023</time><span>Brown Thomas Cork A/W fashion show</span></li>
+        <li><time datetime="2026-05">May 2026</time><span>Kaltblut Magazine editorial, and a Bobbi Brown masterclass at Brown Thomas Cork</span></li>
+      </ul>
+
+      <nav class="ruler" aria-labelledby="ruler-title">
+        <h2 id="ruler-title">Browse by occasion</h2>
+        <ol>
+          <li><a href="#wedding"><span class="bar" style="background:var(--porcelain)"></span><span class="nm">Your wedding</span><span class="sh">Porcelain</span></a></li>
+          <li><a href="#guest"><span class="bar" style="background:var(--sand)"></span><span class="nm">Wedding guest</span><span class="sh">Sand</span></a></li>
+          <li><a href="#night"><span class="bar" style="background:var(--honey)"></span><span class="nm">Night out</span><span class="sh">Honey</span></a></li>
+          <li><a href="#makeover"><span class="bar" style="background:var(--toffee)"></span><span class="nm">1-to-1 makeover</span><span class="sh">Toffee</span></a></li>
+          <li><a href="#lessons"><span class="bar" style="background:var(--mocha)"></span><span class="nm">Learn it yourself</span><span class="sh">Mocha</span></a></li>
+          <li><a href="#runway"><span class="bar" style="background:var(--espresso)"></span><span class="nm">Runway</span><span class="sh">Espresso</span></a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Your wedding -->
+  <section class="occ s-porcelain-b" id="wedding" data-occ="Your wedding" data-shade="Porcelain" data-color="#F3E4DA" aria-labelledby="h-wedding">
+    <div class="wrap">
+      <div class="occ-head">
+        <h2 id="h-wedding">Your <em>wedding</em></h2>
+        <div class="occ-copy">
+          <p>Fresh, glowing skin that lasts from the first photo to the last dance. Soft glam that still looks like you.</p>
+          <p class="aside">To be honest with you: the faces here are soft glam and debs clients, not brides. It's the same skin you'll get on the day. Booking the whole party? Add everyone in the faces count.</p>
+          <button type="button" class="btn" data-book="bridal">Book your wedding</button>
+        </div>
+      </div>
+      <div class="media">
+        <figure class="vid">
+          <video muted playsinline loop autoplay preload="metadata" poster="../media/v/DGBDgAyNLt5_poster.jpg" aria-label="Process video: dewy skin from start to finish">
+            <source src="../media/v/DGBDgAyNLt5.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="vt" aria-pressed="true" aria-label="Pause video"><svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+          <figcaption><b>Process:</b> dreamy dewy skin</figcaption>
+        </figure>
+        <figure><img src="../media/img/C_QXAJPN0l4.jpg" alt="Soft glam with a fresh, glowing base" loading="lazy" width="720" height="1280"><figcaption>Soft glam</figcaption></figure>
+        <figure><img src="../media/img/CyRgQA5sAfF_1.jpg" alt="Soft bronzed eye and a rosy lip" loading="lazy" width="1100" height="1376"><figcaption>Rosy and bronzed</figcaption></figure>
+        <figure><img src="../media/img/C-5ShMNNh82.jpg" alt="Bright soft glam with lashes, smiling" loading="lazy" width="720" height="1280"><figcaption>Debs 2024</figcaption></figure>
+        <figure><img src="../media/img/C_SuJcet-nV.jpg" alt="Natural soft glam with a nude lip" loading="lazy" width="720" height="1280"><figcaption>Natural glam</figcaption></figure>
+      </div>
+      <p class="shade-tag"><span class="sw" style="background:var(--porcelain)"></span>Shade: Porcelain</p>
+    </div>
+  </section>
+
+  <!-- Wedding guest -->
+  <section class="occ s-sand-b" id="guest" data-occ="Wedding guest" data-shade="Sand" data-color="#DDBC9C" aria-labelledby="h-guest">
+    <div class="wrap">
+      <div class="occ-head">
+        <h2 id="h-guest">Wedding <em>guest</em></h2>
+        <div class="occ-copy">
+          <p>Polished glam that holds through the speeches, the meal and the dancing. Fresh enough for a daytime ceremony.</p>
+          <p class="aside">The video is a full face, from bare skin to lunch glam, in one sitting.</p>
+          <button type="button" class="btn" data-book="guest">Book wedding guest makeup</button>
+        </div>
+      </div>
+      <div class="media flip two">
+        <figure class="vid">
+          <video muted playsinline loop autoplay preload="metadata" poster="../media/v/DP8wm8EDC3Z_poster.jpg" aria-label="Process video: bare skin to lunch glam">
+            <source src="../media/v/DP8wm8EDC3Z.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="vt" aria-pressed="true" aria-label="Pause video"><svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+          <figcaption><b>Process:</b> bare skin to lunch glam</figcaption>
+        </figure>
+        <figure><img src="../media/img/DEzVLJjN81l.jpg" alt="Beachy bronzed glam on blonde hair" loading="lazy" width="720" height="1280"><figcaption>Beachy bronzed glam</figcaption></figure>
+        <figure><img src="../media/img/C8uooJtN4tC_1.jpg" alt="Party-ready glam with a defined brow and soft nude lip" loading="lazy" width="1100" height="1376"><figcaption>Get party ready, all Bobbi Brown</figcaption></figure>
+      </div>
+      <p class="shade-tag"><span class="sw" style="background:var(--sand)"></span>Shade: Sand</p>
+    </div>
+  </section>
+
+  <!-- Night out -->
+  <section class="occ s-honey-b" id="night" data-occ="Night out" data-shade="Honey" data-color="#C8986A" aria-labelledby="h-night">
+    <div class="wrap">
+      <div class="occ-head">
+        <h2 id="h-night">Night <em>out</em></h2>
+        <div class="occ-copy">
+          <p>Lashes, liner, a sculpted eye and a lip that lasts the night. Birthdays, debs, date night. Tell me the mood and I'll match it.</p>
+          <p class="aside">Sunset eyes is the most-liked look on my page. Watch it come together.</p>
+          <button type="button" class="btn" data-book="night">Book night-out glam</button>
+        </div>
+      </div>
+      <div class="media">
+        <figure class="vid">
+          <video muted playsinline loop autoplay preload="metadata" poster="../media/v/DFtFnPqONaI_poster.jpg" aria-label="Process video: sunset eyes, the full look">
+            <source src="../media/v/DFtFnPqONaI.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="vt" aria-pressed="true" aria-label="Pause video"><svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+          <figcaption><b>Process:</b> sunset eyes</figcaption>
+        </figure>
+        <figure><img src="../media/img/DPBi6IvjOoP.jpg" alt="Birthday glam with winged liner and sculpted cheeks" loading="lazy" width="1100" height="1956"><figcaption>Birthday glam</figcaption></figure>
+        <figure><img src="../media/img/DH5vynMNmAS.jpg" alt="Smoky grunge eye with a glossy berry lip" loading="lazy" width="1100" height="1956"><figcaption>Smoky grunge</figcaption></figure>
+        <figure><img src="../media/img/DG0dsG0NZL3.jpg" alt="Blue smoky eye inspired by 90s Kate Moss" loading="lazy" width="640" height="1136"><figcaption>90s blue smoky eye</figcaption></figure>
+        <figure><img src="../media/img/DFTM0o5ukl0.jpg" alt="Date night glam with a soft wing" loading="lazy" width="1100" height="1960"><figcaption>Date night glam</figcaption></figure>
+      </div>
+      <p class="shade-tag"><span class="sw" style="background:var(--honey)"></span>Shade: Honey</p>
+    </div>
+  </section>
+
+  <!-- 1-to-1 makeover -->
+  <section class="occ s-toffee-b dark" id="makeover" data-occ="1-to-1 makeover" data-shade="Toffee" data-color="#86573A" aria-labelledby="h-makeover">
+    <div class="wrap">
+      <div class="occ-head">
+        <h2 id="h-makeover">1-to-1 <em>makeover</em></h2>
+        <div class="occ-copy">
+          <p>Time in the chair, just you. Try a look you'd never do yourself, or have the one you love done properly.</p>
+          <p class="aside">From a shoot for Sobe Brown: hair still in rollers to the finished face.</p>
+          <button type="button" class="btn" data-book="makeover">Book a makeover</button>
+        </div>
+      </div>
+      <div class="media flip two">
+        <figure class="vid">
+          <video muted playsinline loop autoplay preload="metadata" poster="../media/v/CyRiSlEsUkj_poster.jpg" aria-label="Process video: Rob at work on a shoot, from rollers to finished look">
+            <source src="../media/v/CyRiSlEsUkj.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="vt" aria-pressed="true" aria-label="Pause video"><svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+          <figcaption><b>Process:</b> rollers to finished look</figcaption>
+        </figure>
+        <figure><img src="../media/img/DEmkMZSuYaN_1.jpg" alt="Smoky neutral eyes and flushed cheeks" loading="lazy" width="1100" height="1376"><figcaption>Smoky neutrals</figcaption></figure>
+        <figure><img src="../media/img/DGLKYOSNtJR.jpg" alt="Golden eyes with a glossy nude lip" loading="lazy" width="640" height="1136"><figcaption>Golden goddess eyes</figcaption></figure>
+      </div>
+      <p class="shade-tag"><span class="sw" style="background:var(--toffee)"></span>Shade: Toffee</p>
+    </div>
+  </section>
+
+  <!-- Learn it yourself -->
+  <section class="occ s-mocha-b dark" id="lessons" data-occ="Learn it yourself" data-shade="Mocha" data-color="#5C3C2B" aria-labelledby="h-lessons">
+    <div class="wrap">
+      <div class="occ-head">
+        <h2 id="h-lessons">Learn it <em>yourself</em></h2>
+        <div class="occ-copy">
+          <p>A one-to-one lesson on your own face. Bring your makeup bag and we'll work out what suits you and how to do it fast.</p>
+          <p class="aside">In May 2026 I hosted the Bobbi Brown masterclass "Feel Put Together In 5" at Brown Thomas Cork. A lesson is that, just for you.</p>
+          <p class="steps-h">Cherry cola lips, in four steps</p>
+          <ol class="steps">
+            <li>Line and define.</li>
+            <li>Blend the inner edge of the pencil with your finger.</li>
+            <li>Clean up the edges with a flat brush and concealer.</li>
+            <li>Finish with a hydrating, plumping tinted gloss.</li>
+          </ol>
+          <button type="button" class="btn" data-book="lesson">Book a lesson</button>
+        </div>
+      </div>
+      <div class="media two">
+        <figure class="vid">
+          <video muted playsinline loop autoplay preload="metadata" poster="../media/v/DFXsEIhtjC7_poster.jpg" aria-label="Tutorial video: how to do cherry cola lips">
+            <source src="../media/v/DFXsEIhtjC7.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="vt" aria-pressed="true" aria-label="Pause video"><svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+          <figcaption><b>Tutorial:</b> cherry cola lips</figcaption>
+        </figure>
+        <figure><img src="../media/img/DF3RUjoO7kE.jpg" alt="Colour correction tutorial: an orange corrector being chosen for a deeper skin tone" loading="lazy" width="720" height="1280"><figcaption>Colour correction, fair to deep</figcaption></figure>
+        <figure><img src="../media/img/C1zBN_xNMuQ.jpg" alt="Rob demonstrating his skin prep routine" loading="lazy" width="1080" height="1920"><figcaption>Skin prep, step by step</figcaption></figure>
+      </div>
+      <p class="shade-tag"><span class="sw" style="background:var(--mocha)"></span>Shade: Mocha</p>
+    </div>
+  </section>
+
+  <!-- Runway and editorial -->
+  <section class="occ s-espresso-b dark" id="runway" data-occ="Runway and editorial" data-shade="Espresso" data-color="#2D1E18" aria-labelledby="h-runway">
+    <div class="wrap">
+      <div class="occ-head">
+        <h2 id="h-runway">Runway and <em>editorial</em></h2>
+        <div class="occ-copy">
+          <p>The same hands, backstage. The video is the look that got me to London Fashion Week: a reimagined Veronica Beard AW look, to the brief "each model's perfect nude".</p>
+          <button type="button" class="btn" data-open-book>Book any occasion</button>
+        </div>
+      </div>
+      <div class="media flip">
+        <figure class="vid">
+          <video muted playsinline loop autoplay preload="metadata" poster="../media/v/CyVzo35MWOj_poster.jpg" aria-label="Video: the no-makeup makeup look that got Rob to London Fashion Week">
+            <source src="../media/v/CyVzo35MWOj.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="vt" aria-pressed="true" aria-label="Pause video"><svg class="i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+          <figcaption><b>The look</b> that got me to LFW</figcaption>
+        </figure>
+        <figure><img src="../media/img/CztIjTeKO0A_2.jpg" alt="Backstage at Bobbi Brown x Erdem: glowing, bare-looking skin" loading="lazy" width="1100" height="1372"><figcaption>Erdem SS24, backstage</figcaption></figure>
+        <figure><img src="../media/img/CztIzZhKxUJ.jpg" alt="A model on the Erdem SS24 runway at London Fashion Week" loading="lazy" width="1029" height="1280"><figcaption>Erdem SS24 runway</figcaption></figure>
+        <figure><img src="../media/img/CzYSf_bqgvo_1.jpg" alt="Clean skin and a dramatic black liner for the Brown Thomas show" loading="lazy" width="1100" height="1376"><figcaption>Brown Thomas Cork show</figcaption></figure>
+        <figure><img src="../media/img/DYaQ_LzDOWc_2.jpg" alt="Two models in theatrical headpieces for the Kaltblut Alienation editorial" loading="lazy" width="1100" height="1466"><figcaption>Kaltblut, "Alienation"</figcaption></figure>
+      </div>
+      <ol class="ledger" aria-label="Credits">
+        <li><time datetime="2023-09">Sep 2023</time><div><b>London Fashion Week</b><span>Bobbi Brown x Erdem SS24, on the makeup team</span></div></li>
+        <li><time datetime="2023-10">Oct 2023</time><div><b>Sobe Brown</b><span>Shoot, two looks</span></div></li>
+        <li><time datetime="2023-11">Nov 2023</time><div><b>Brown Thomas Cork A/W show</b><span>Brief: clean skin, dramatic liner</span></div></li>
+        <li><time datetime="2024-01">Jan 2024</time><div><b>Brown Thomas Cork, Sunday Social</b><span>Flow &amp; Glow event with Bobbi Brown</span></div></li>
+        <li><time datetime="2026-05">May 2026</time><div><b>Kaltblut Magazine</b><span>"Alienation" editorial</span></div></li>
+        <li><time datetime="2026-05-30">30 May 2026</time><div><b>Bobbi Brown masterclass</b><span>"Feel Put Together In 5", Brown Thomas Cork, Floor 1</span></div></li>
+      </ol>
+      <p class="shade-tag"><span class="sw" style="background:var(--espresso)"></span>Shade: Espresso</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div>
+        <h2>Got a date in mind?</h2>
+        <p>Use the booking panel, or message me directly on Instagram. Based in Cork.</p>
+      </div>
+      <div>
+        <p><a href="https://www.instagram.com/makeupartist__robmorley/" target="_blank" rel="noopener">Instagram: @makeupartist__robmorley</a></p>
+        <p class="small">Rob Morley, freelance makeup artist, Cork, Ireland. VTCT qualified.</p>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div class="book-bar" id="book-bar">
+  <div class="bar-txt"><b id="bar-main">Book an appointment</b><span id="bar-sub">Five services, price on enquiry</span></div>
+  <button type="button" class="btn" id="bar-open" aria-controls="book" aria-expanded="false">Book</button>
+</div>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var SERVICES = {
+    bridal:   { label: "Bridal", facesLabel: "Number of faces", hint: "You plus anyone in your party.", fixed: false },
+    guest:    { label: "Wedding guest", facesLabel: "Number of faces", hint: "Including yourself.", fixed: false },
+    night:    { label: "Night-out glam", facesLabel: "Number of faces", hint: "Including yourself.", fixed: false },
+    makeover: { label: "1-to-1 makeover", facesLabel: "Number of faces", hint: "One-to-one, so just you.", fixed: true },
+    lesson:   { label: "1-to-1 makeup lesson", facesLabel: "Number of people", hint: "One-to-one, so just you.", fixed: true }
+  };
+  var STORE = "rm-studio-booking-v1";
+  var IG = "https://ig.me/m/makeupartist__robmorley";
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var form = $("#bk");
+  var panel = $("#book");
+  var steps = $$(".step", form);
+  var progressBtns = $$(".progress button");
+  var dateIn = $("#bk-date");
+  var facesIn = $("#bk-faces");
+  var minus = $("#faces-minus");
+  var plus = $("#faces-plus");
+  var summary = $("#bk-summary");
+  var status = $("#copy-status");
+  var scrim = $("#scrim");
+  var bar = $("#book-bar");
+  var barOpen = $("#bar-open");
+  var work = $("#work");
+  var mqDesk = window.matchMedia("(min-width: 960px)");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  var current = 0;
+  var reached = 0;
+
+  /* ---------- helpers ---------- */
+  function todayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, "0");
+    var day = String(d.getDate()).padStart(2, "0");
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+  function niceDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso + "T12:00:00");
+    if (isNaN(d)) return iso;
+    return d.toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+  function shortDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso + "T12:00:00");
+    if (isNaN(d)) return iso;
+    return d.toLocaleDateString("en-IE", { weekday: "short", day: "numeric", month: "short" });
+  }
+  function val(name) {
+    var el = form.elements[name];
+    if (!el) return "";
+    if (el instanceof RadioNodeList) return el.value || "";
+    return (el.value || "").trim();
+  }
+  function setRadio(name, v) {
+    $$('input[name="' + name + '"]', form).forEach(function (r) { r.checked = (r.value === v); });
+  }
+
+  dateIn.min = todayISO();
+
+  /* ---------- persistence (convenience only) ---------- */
+  function save() {
+    try {
+      localStorage.setItem(STORE, JSON.stringify({
+        service: val("service"), date: val("date"), window: val("window"), faces: facesIn.value,
+        name: val("name"), contact: val("contact"), where: val("where"), notes: val("notes")
+      }));
+    } catch (e) { /* storage unavailable */ }
+  }
+  function restore() {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { d = null; }
+    if (!d) return;
+    if (d.service && SERVICES[d.service]) setRadio("service", d.service);
+    if (d.date && d.date >= dateIn.min) dateIn.value = d.date;
+    if (d.window) setRadio("window", d.window);
+    if (d.faces) facesIn.value = d.faces;
+    ["name", "contact", "where", "notes"].forEach(function (k) { if (d[k]) form.elements[k].value = d[k]; });
+  }
+  function clearStore() { try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ } }
+
+  /* ---------- faces ---------- */
+  function clampFaces() {
+    var n = parseInt(facesIn.value, 10);
+    if (isNaN(n) || n < 1) n = 1;
+    if (n > 15) n = 15;
+    facesIn.value = n;
+    return n;
+  }
+  function syncFaces() {
+    var s = SERVICES[val("service")];
+    var fixed = !!(s && s.fixed);
+    $("#faces-label").textContent = s ? s.facesLabel : "Number of faces";
+    $("#faces-hint").textContent = s ? s.hint : "Including yourself.";
+    if (fixed) facesIn.value = 1;
+    facesIn.disabled = fixed;
+    var n = clampFaces();
+    minus.disabled = fixed || n <= 1;
+    plus.disabled = fixed || n >= 15;
+  }
+  minus.addEventListener("click", function () { facesIn.value = clampFaces() - 1; syncFaces(); save(); });
+  plus.addEventListener("click", function () { facesIn.value = clampFaces() + 1; syncFaces(); save(); });
+  facesIn.addEventListener("change", function () { syncFaces(); save(); });
+
+  /* ---------- steps ---------- */
+  function showErr(i, msg, field) {
+    var e = $("#err-" + i);
+    if (!e) return;
+    $$("[aria-invalid]", steps[i]).forEach(function (f) { f.removeAttribute("aria-invalid"); });
+    if (msg) {
+      e.textContent = msg; e.hidden = false;
+      if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); }
+    } else { e.textContent = ""; e.hidden = true; }
+  }
+  function validate(i) {
+    if (i === 0) {
+      if (!val("service")) { showErr(0, "Choose an occasion to continue.", $("#svc-bridal")); return false; }
+    } else if (i === 1) {
+      var d = val("date");
+      if (!d) { showErr(1, "Pick the date you need makeup.", dateIn); return false; }
+      if (d < dateIn.min) { showErr(1, "That date has passed. Pick today or later.", dateIn); return false; }
+      if (!val("window")) { showErr(1, "Pick a time of day. Rob will confirm the exact time.", $("#win-early")); return false; }
+      clampFaces();
+    } else if (i === 2) {
+      if (!val("name")) { showErr(2, "Add your name so Rob knows who's asking.", $("#bk-name")); return false; }
+      if (!val("contact")) { showErr(2, "Add an Instagram handle, phone or email so Rob can reply.", $("#bk-contact")); return false; }
+    }
+    showErr(i, "");
+    return true;
+  }
+  function buildText() {
+    var s = SERVICES[val("service")];
+    var lines = [
+      "Hi Rob, I'd like to book makeup.",
+      "",
+      "Occasion: " + (s ? s.label : ""),
+      "Date: " + niceDate(val("date")),
+      "Time of day: " + val("window"),
+      (s && s.facesLabel === "Number of people" ? "People: " : "Faces: ") + facesIn.value
+    ];
+    if (val("where")) lines.push("Getting ready in: " + val("where"));
+    lines.push("Name: " + val("name"));
+    lines.push("Contact: " + val("contact"));
+    if (val("notes")) { lines.push(""); lines.push("Notes: " + val("notes")); }
+    lines.push("");
+    lines.push("Is this date free? Thanks!");
+    return lines.join("\n");
+  }
+  function fitSummary() {
+    summary.style.height = "auto";
+    summary.style.height = Math.max(230, summary.scrollHeight + 4) + "px";
+  }
+  function go(i, focus) {
+    if (i > reached) return;
+    current = i;
+    steps.forEach(function (st, k) { st.hidden = (k !== i); });
+    progressBtns.forEach(function (b, k) {
+      b.disabled = k > reached;
+      b.classList.toggle("done", k < reached && k !== i);
+      if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+    });
+    if (i === 3) { summary.value = buildText(); status.textContent = ""; fitSummary(); }
+    if (focus !== false) {
+      var t = $(".step-title", steps[i]);
+      if (t) t.focus({ preventScroll: true });
+      if (mqDesk.matches) panel.scrollTop = 0;
+    }
+    updateBar();
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!validate(current)) return;
+    var next = Math.min(current + 1, 3);
+    reached = Math.max(reached, next);
+    save();
+    go(next);
+  });
+  $$("[data-back]", form).forEach(function (b) {
+    b.addEventListener("click", function () { go(Math.max(0, current - 1)); });
+  });
+  progressBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = parseInt(b.getAttribute("data-go"), 10);
+      if (k === 3 && !(validate(0) && validate(1) && validate(2))) return;
+      go(k);
+    });
+  });
+  form.addEventListener("change", function (e) {
+    if (e.target.name === "service") {
+      syncFaces();
+      showErr(0, "");
+      reached = Math.max(reached, 1);
+      go(current, false);
+    }
+    save();
+    updateBar();
+  });
+  form.addEventListener("input", function () { save(); });
+
+  $("#start-over").addEventListener("click", function () {
+    form.reset();
+    facesIn.value = 1;
+    clearStore();
+    reached = 0;
+    syncFaces();
+    go(0);
+  });
+
+  /* ---------- copy + send ---------- */
+  function fallbackSelect(msg) {
+    summary.focus();
+    summary.select();
+    var ok = false;
+    try { ok = document.execCommand && document.execCommand("copy"); } catch (e) { ok = false; }
+    status.textContent = ok ? msg : "Your enquiry is selected. Press Ctrl+C, or long-press and choose Copy.";
+  }
+  function copyText(msg) {
+    var text = summary.value;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { status.textContent = msg; })
+        .catch(function () { fallbackSelect(msg); });
+    } else { fallbackSelect(msg); }
+  }
+  $("#copy-btn").addEventListener("click", function () { copyText("Copied. Now tap Send on Instagram and paste it in."); });
+  $("#ig-send").addEventListener("click", function () {
+    if (!summary.value) summary.value = buildText();
+    copyText("Copied for you. Paste it into the chat with Rob.");
+  });
+  $("#ig-send").href = IG;
+
+  /* ---------- mobile sheet ---------- */
+  var lastFocus = null;
+  function isOpen() { return panel.classList.contains("open"); }
+  function openSheet() {
+    if (mqDesk.matches) return;
+    lastFocus = document.activeElement;
+    panel.classList.add("open");
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-modal", "true");
+    scrim.hidden = false;
+    requestAnimationFrame(function () { scrim.classList.add("on"); });
+    work.inert = true; bar.inert = true;
+    document.documentElement.style.overflow = "hidden";
+    barOpen.setAttribute("aria-expanded", "true");
+    var t = $(".step-title", steps[current]);
+    setTimeout(function () { (t || panel).focus({ preventScroll: true }); }, 60);
+  }
+  function closeSheet() {
+    if (!isOpen()) return;
+    panel.classList.remove("open");
+    panel.removeAttribute("role");
+    panel.removeAttribute("aria-modal");
+    scrim.classList.remove("on");
+    setTimeout(function () { if (!isOpen()) scrim.hidden = true; }, 350);
+    work.inert = false; bar.inert = false;
+    document.documentElement.style.overflow = "";
+    barOpen.setAttribute("aria-expanded", "false");
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  barOpen.addEventListener("click", openSheet);
+  $("#sheet-close").addEventListener("click", closeSheet);
+  scrim.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) closeSheet(); });
+  function onMode() {
+    if (mqDesk.matches) {
+      panel.classList.remove("open"); panel.removeAttribute("role"); panel.removeAttribute("aria-modal");
+      scrim.hidden = true; scrim.classList.remove("on");
+      work.inert = false; bar.inert = false; document.documentElement.style.overflow = "";
+    }
+  }
+  if (mqDesk.addEventListener) mqDesk.addEventListener("change", onMode); else mqDesk.addListener(onMode);
+
+  function updateBar() {
+    var s = SERVICES[val("service")];
+    $("#bar-main").textContent = s ? s.label : "Book an appointment";
+    var d = val("date");
+    $("#bar-sub").textContent = s ? (d ? shortDate(d) + ", price on enquiry" : "Next: pick a date") : "Five services, price on enquiry";
+    barOpen.textContent = current === 3 ? "Send" : (s ? "Continue" : "Book");
+  }
+
+  /* ---------- page buttons pre-select the service ---------- */
+  function revealPanel() {
+    if (mqDesk.matches) {
+      panel.classList.remove("flash"); void panel.offsetWidth; panel.classList.add("flash");
+      var t = $(".step-title", steps[current]);
+      if (t) t.focus({ preventScroll: true });
+    } else { openSheet(); }
+  }
+  $$("[data-book]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var key = b.getAttribute("data-book");
+      setRadio("service", key);
+      syncFaces();
+      showErr(0, "");
+      reached = Math.max(reached, 1);
+      save();
+      go(1, false);
+      revealPanel();
+    });
+  });
+  $$("[data-open-book]").forEach(function (b) {
+    b.addEventListener("click", function () { go(current, false); revealPanel(); });
+  });
+
+  /* ---------- the shade you're scrolling through ---------- */
+  var nowOcc = $("#now-occ"), nowShade = $("#now-shade");
+  var blocks = $$(".occ");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target;
+        panel.style.setProperty("--now", el.getAttribute("data-color"));
+        nowOcc.textContent = el.getAttribute("data-occ");
+        nowShade.textContent = "in " + el.getAttribute("data-shade");
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    blocks.forEach(function (b) { io.observe(b); });
+    io.observe($("#top"));
+    $("#top").setAttribute("data-color", "#FBF7F4");
+    $("#top").setAttribute("data-occ", "Welcome");
+    $("#top").setAttribute("data-shade", "Paper");
+  }
+
+  /* ---------- video: reduced motion, offscreen pause, toggles ---------- */
+  var vids = $$(".media video");
+  vids.forEach(function (v) {
+    var btn = v.parentNode.querySelector(".vt");
+    v.dataset.user = "play";
+    function setBtn(playing) {
+      btn.setAttribute("aria-pressed", playing ? "true" : "false");
+      btn.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+    }
+    if (reduce.matches) {
+      v.removeAttribute("autoplay"); v.autoplay = false; v.pause(); v.dataset.user = "pause"; setBtn(false);
+    }
+    btn.addEventListener("click", function () {
+      if (v.paused) { v.dataset.user = "play"; var p = v.play(); if (p && p.catch) p.catch(function () {}); setBtn(true); }
+      else { v.dataset.user = "pause"; v.pause(); setBtn(false); }
+    });
+    v.addEventListener("play", function () { setBtn(true); });
+    v.addEventListener("pause", function () { if (v.dataset.user === "pause") setBtn(false); });
+  });
+  if ("IntersectionObserver" in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (v.dataset.user === "pause") return;
+        if (en.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.15 });
+    vids.forEach(function (v) { vio.observe(v); });
+  }
+
+  /* ---------- before / after ---------- */
+  var cmp = $("#compare"), range = $("#cmp-range");
+  function setPos() { cmp.style.setProperty("--pos", range.value + "%"); }
+  range.addEventListener("input", setPos);
+  setPos();
+
+  /* ---------- start ---------- */
+  restore();
+  syncFaces();
+  if (val("service")) reached = 1;
+  go(0, false);
+})();
+</script>
+
+</body>
+</html>
