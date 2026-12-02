@@ -20,3 +20,25 @@ Brief:
 - Images: no hard edges. Soft feathered or blended edges, gradient masks, gentle rounded shapes, so images melt into the background.
 - Keep it clean, minimalist and easy to navigate (Rob's original brief), with the foundation shades as the colour story.
 - Booking: same as now, an enquiry that goes to Instagram DMs (service, date, details), styled to match. Prices show "Price on enquiry". No phone number or email address on the site; no invented reviews or credentials.
+
+## 02 December 2026 05:16: job for folder e/
+Build a NEW version E of Rob Morley's makeup artist website. Rob is a freelance makeup artist in Cork. His Instagram is @makeupartist__robmorley (note the double underscore): https://www.instagram.com/makeupartist__robmorley. Use design D (https://souptar.github.io/rob-morley-makeup/d/) as the starting point. Leave D completely unchanged.
+
+Rob's feedback on D, in his words: "Can we redo version D and not use the colour white at all. It also looks like someone died so could we not do that." And: "funeral vibes coming from the burst fade that's coming from the edge of the photos and videos and the grey haze. You choose what to replace the white with it just looks basic and not luxury it lacks style."
+
+What E must do:
+1. NO WHITE AT ALL. That means no white, off-white, cream or very pale backgrounds, panels, cards or text anywhere. Use deep, warm foundation shades for the backgrounds and sections: caramel, honey, warm mocha and toffee, with rich espresso as the darkest shade. Text goes in espresso on the lighter shades, and in a warm light shade such as honey or a soft rose-gold tint (never pure white) on the darker ones. Accents are rose gold instead of champagne gold. The mood should be golden-hour glow: warm, rich and luxurious, not pale or washed out.
+2. REMOVE THE FEATHERED / VIGNETTE / BURST-FADE EDGES on every photo and video. Rob says these give a "funeral" feel. Give images and videos clean, softly rounded corners, a thin rose-gold outline and a soft warm drop shadow instead. They should still feel gentle (in round one Rob asked for less harshness), but with no fading out into the page.
+3. REMOVE THE GREY HAZE / DIM OVERLAY on the background videos. The videos should play bright, warm and full colour. Keep text readable by putting it on a solid or near-solid rich panel (mocha or espresso, rounded, with a rose-gold rule) or with a subtle warm text shadow. Do not use a grey wash over the video.
+4. MORE STYLE AND LUXURY: Rob says D "looks basic and not luxury it lacks style". Go for an editorial beauty-magazine feel: large, bolder and more lively italic serif display headings (still italic and a bit whimsical, as he asked in round one, but less thin and fragile), generous spacing, thin rose-gold divider lines, refined small caps for labels, and an asymmetric editorial layout where it helps. Optionally add a very subtle warm grain texture on the backgrounds.
+
+Keep from D:
+• The background video idea. It can use the same clips as D (hero DGBDgAyNLt5 and DFTM0o5ukl0), now bright and with no haze.
+• The five service sections, each in its own foundation shade: Bridal, Night-out glam, Wedding guests, 1-to-1 makeovers, 1-to-1 makeup lessons.
+• The before-and-after slider.
+• The About section with the Sobe Brown 2023 frame. This is still unconfirmed by Rob, so keep it as is.
+• Booking builds an enquiry for Instagram DMs.
+• Every price shows "Price on enquiry".
+• Easy, clean navigation. In round one Rob asked for "clean looking and minimalist. Easy to look at and to navigate."
+
+Do not put any phone number or email address on the site. Name it "Rob Morley Golden Hour" or similar.
