@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Rob Morley Blend</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300..500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{
+  --oat:#EFE7DD;
+  --oat-hi:#F5EFE8;
+  --porcelain:#F1E8DF;
+  --rose:#E4D0C5;
+  --sand:#E3D3BF;
+  --taupe:#D3C3B3;
+  --mocha-w:#CDBBAA;
+  --taupe-deep:#8C7A6B;
+  --ink:#2E221C;
+  --ink-2:#54433A;
+  --gold:#C2A878;
+  --gold-ink:#7A5F32;
+  --rule:rgba(46,34,28,.14);
+  --rule-strong:rgba(46,34,28,.32);
+  --serif:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --script:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;
+  --sans:"Jost","Futura","Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --gut:max(20px,env(safe-area-inset-left,0px));
+  --gut-r:max(20px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+body{margin:0;overflow-x:clip;background:var(--oat);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+::selection{background:var(--rose);color:var(--ink)}
+img,video{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--serif);font-weight:300;font-style:italic;line-height:1;letter-spacing:-.01em;margin:0;text-wrap:balance}
+p{margin:0}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wrap{width:100%;max-width:1240px;margin-inline:auto;padding-left:var(--gut);padding-right:var(--gut-r)}
+@media (min-width:760px){.wrap{padding-left:max(48px,env(safe-area-inset-left,0px));padding-right:max(48px,env(safe-area-inset-right,0px))}}
+section[id]{scroll-margin-top:72px}
+
+.eyebrow{display:flex;align-items:baseline;gap:14px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
+.eyebrow .script{font-family:var(--script);font-size:30px;letter-spacing:0;text-transform:none;color:var(--gold-ink);line-height:1}
+.eyebrow .line{display:inline-block;width:38px;height:1px;background:var(--gold);transform:translateY(-4px)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 28px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--oat-hi);font-family:var(--sans);font-weight:400;font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
+.btn:hover{background:#4A382E;border-color:#4A382E}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule-strong)}
+.btn.ghost:hover{border-color:var(--ink);background:rgba(245,239,232,.5)}
+.btn svg{flex:none}
+.textlink{font-size:14px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;background:linear-gradient(var(--gold),var(--gold)) left bottom/100% 1px no-repeat;padding-bottom:4px}
+.textlink:hover{background-size:100% 2px}
+.link-btn{all:unset;cursor:pointer;font-size:14px;color:var(--ink-2);text-decoration:underline;text-underline-offset:.25em}
+.link-btn:hover{color:var(--ink)}
+.link-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background-color .5s var(--ease),box-shadow .5s var(--ease)}
+.top.scrolled{background:rgba(239,231,221,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(46,34,28,.07)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.logo{display:grid;text-decoration:none;line-height:1}
+.logo b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:27px;letter-spacing:-.01em}
+.logo span{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-2);margin-top:4px}
+.nav{display:none;gap:30px;font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.nav a{text-decoration:none;padding:6px 0;background:linear-gradient(var(--gold),var(--gold)) left bottom/0 1px no-repeat;transition:background-size .4s var(--ease)}
+.nav a:hover{background-size:100% 1px}
+.top-r{display:flex;align-items:center;gap:8px}
+.ig-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;text-decoration:none}
+.ig-ico:hover{background:rgba(46,34,28,.06)}
+.top .btn{min-height:42px;padding:0 20px;font-size:12px}
+@media (min-width:900px){.nav{display:flex}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
+.hero-media{position:absolute;inset:0;z-index:-2;background:var(--taupe)}
+.hero-media video{width:100%;height:100%;object-fit:cover;object-position:50% 28%;filter:saturate(.6) sepia(.16) contrast(.94) blur(1.4px);transform:scale(1.05)}
+.hero-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(239,231,221,.5) 0%,rgba(239,231,221,.12) 22%,rgba(239,231,221,.2) 38%,rgba(239,231,221,.86) 56%,rgba(239,231,221,.96) 74%,var(--oat) 100%),
+    linear-gradient(0deg,rgba(176,146,124,.16),rgba(176,146,124,.16))}
+.hero-in{padding-top:120px;padding-bottom:max(56px,9vh);width:100%}
+.hero .eyebrow{margin-bottom:22px}
+.hero h1{font-size:clamp(54px,8vw,112px);line-height:.92;letter-spacing:-.025em;max-width:6em}
+.hero h1 .sc{font-family:var(--script);font-style:normal;font-weight:400;font-size:.62em;letter-spacing:0;color:var(--gold-ink);display:inline-block;transform:translateY(-.06em);padding:0 .06em}
+.hero .lede{margin-top:26px;max-width:34ch;font-size:clamp(17px,1.5vw,19px);font-weight:300;line-height:1.6}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:32px}
+.hero-creds{margin-top:40px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);max-width:640px}
+.hero-creds span{display:inline-flex;align-items:center;gap:10px}
+.hero-creds span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.film-toggle{position:absolute;right:var(--gut-r);bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:rgba(239,231,221,.78);font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);cursor:pointer}
+.film-toggle:hover{color:var(--ink)}
+.hero-in>*{animation:rise 1.4s var(--ease) both}
+.hero-in>*:nth-child(2){animation-delay:.08s}.hero-in>*:nth-child(3){animation-delay:.16s}.hero-in>*:nth-child(4){animation-delay:.24s}.hero-in>*:nth-child(5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:899.98px){
+  .film-toggle{bottom:auto;top:calc(80px + env(safe-area-inset-top,0px))}
+  .hero-media{bottom:auto;height:64vh;height:64svh;-webkit-mask-image:linear-gradient(180deg,#000 58%,transparent 100%);mask-image:linear-gradient(180deg,#000 58%,transparent 100%);background:transparent}
+  .hero-veil{background:
+    linear-gradient(180deg,rgba(239,231,221,.42) 0,rgba(239,231,221,.08) 14%,rgba(239,231,221,.3) 28%,rgba(239,231,221,.84) 38%,rgba(239,231,221,.95) 48%,var(--oat) 100%),
+    linear-gradient(0deg,rgba(176,146,124,.12),rgba(176,146,124,.12))}
+  .hero-in{padding-top:46vh;padding-top:46svh}
+}
+@media (min-width:900px){
+  .hero{align-items:center}
+  .hero-media{left:auto;width:60%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 42%);mask-image:linear-gradient(90deg,transparent 0,#000 42%);background:transparent}
+  .hero-media video{object-position:50% 30%}
+  .hero-veil{background:
+    linear-gradient(90deg,var(--oat) 0,var(--oat) 40%,rgba(239,231,221,.7) 55%,rgba(239,231,221,.12) 76%,rgba(239,231,221,.06) 100%),
+    linear-gradient(180deg,rgba(239,231,221,0) 66%,var(--oat) 100%),
+    linear-gradient(0deg,rgba(176,146,124,.14),rgba(176,146,124,.14))}
+  .hero-in{padding-top:110px;padding-bottom:110px}
+}
+
+/* soft media */
+.fig{margin:0;min-width:0;position:relative}
+.frame{position:relative;overflow:hidden;background:var(--taupe)}
+.frame img,.frame video{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:saturate(.82) sepia(.06)}
+.arch .frame{aspect-ratio:3/4.3;border-radius:999px 999px 0 0;
+  -webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 100%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,#000 66%,transparent 100%),linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  mask-composite:intersect}
+.oval .frame{aspect-ratio:4/5;background:transparent;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
+.fig figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:4px;font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.3;color:var(--ink-2)}
+.oval figcaption{justify-content:center;text-align:center;margin-top:-6%}
+.vt{all:unset;flex:none;box-sizing:border-box;cursor:pointer;font-family:var(--sans);font-style:normal;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2);padding:12px 0 12px 8px;min-height:44px;display:inline-flex;align-items:center}
+.vt:hover{color:var(--ink)}
+.vt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* services index */
+.index{padding:clamp(72px,10vw,140px) 0 clamp(40px,6vw,80px)}
+.index-grid{display:grid;gap:40px}
+@media (min-width:900px){.index-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}}
+.index h2{font-size:clamp(42px,6vw,76px);margin-top:18px}
+.index .intro{margin-top:22px;max-width:40ch;color:var(--ink-2);font-weight:300;font-size:18px}
+.svc-index{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.svc-index a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:6px 14px;padding:20px 4px;border-bottom:1px solid var(--rule);text-decoration:none;transition:padding .5s var(--ease),background-color .5s var(--ease)}
+.svc-index a:hover{padding-left:14px;background:linear-gradient(90deg,rgba(228,208,197,.45),transparent 80%)}
+.svc-index .n{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--gold-ink)}
+.svc-index .nm{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.1}
+.svc-index .nt{grid-column:2;font-size:14px;color:var(--ink-2)}
+.svc-index .sw{grid-column:3;grid-row:1/span 2;display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.svc-index .sw i,.dot{display:inline-block;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(46,34,28,.18)}
+.svc-index .sw b{font-weight:400}
+@media (max-width:559.98px){.svc-index .sw b{display:none}}
+
+/* occasion sections */
+.occ{position:relative;isolation:isolate;padding:clamp(64px,9vw,128px) 0}
+.occ::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 50% at var(--wx,72%) 50%,var(--wash) 0,rgba(239,231,221,0) 100%)}
+.occ.flip{--wx:28%}
+.w-porcelain{--wash:var(--porcelain)}.w-rose{--wash:var(--rose)}.w-sand{--wash:var(--sand)}.w-taupe{--wash:var(--taupe)}.w-mocha{--wash:var(--mocha-w)}
+.occ-grid{display:grid;gap:48px}
+@media (min-width:900px){
+  .occ-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(48px,7vw,110px);align-items:center}
+  .occ.flip .occ-text{order:2}
+}
+.occ h2{font-size:clamp(52px,7.4vw,104px);line-height:.95;margin-top:18px}
+.occ-text p.lead{margin-top:26px;font-size:clamp(17px,1.5vw,19px);font-weight:300;max-width:38ch}
+.occ-text p.aside{margin-top:14px;font-size:15px;color:var(--ink-2);max-width:42ch}
+.good{list-style:none;margin:26px 0 0;padding:0;font-size:15px;color:var(--ink-2);display:grid;gap:8px;max-width:42ch}
+.good li{display:grid;grid-template-columns:22px minmax(0,1fr)}
+.good li::before{content:"";width:9px;height:1px;background:var(--gold);margin-top:.85em}
+.price{display:flex;align-items:center;gap:14px;margin-top:30px;padding-top:18px;border-top:1px solid var(--rule);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.price .dot{width:12px;height:12px}
+.occ-text .btn{margin-top:22px}
+.media{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));max-width:620px;width:100%;margin-inline:auto}
+.media .arch{grid-column:1/span 8;grid-row:1}
+.media .oval{grid-column:7/span 6;grid-row:1;align-self:end;margin-bottom:22%;z-index:1}
+.flip .media .arch{grid-column:5/span 8}
+.flip .media .oval{grid-column:1/span 6}
+.media.solo .arch{grid-column:2/span 10}
+@media (min-width:900px){.media.solo .arch{grid-column:3/span 8}}
+.steps{margin:24px 0 0;padding:0;list-style:none;counter-reset:s;display:grid;gap:10px;font-size:15.5px;max-width:40ch}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);align-items:baseline}
+.steps li::before{content:counter(s,lower-roman) ".";font-family:var(--serif);font-style:italic;font-size:19px;color:var(--gold-ink)}
+.steps-h{margin-top:26px;font-family:var(--serif);font-style:italic;font-size:22px}
+
+/* film interlude */
+.film{position:relative;isolation:isolate;overflow:hidden;min-height:78vh;min-height:78svh;display:flex;align-items:center;padding:110px 0}
+.film-media{position:absolute;inset:0;z-index:-2;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 78%,transparent 100%)}
+.film-media video{width:100%;height:100%;object-fit:cover;object-position:50% 25%;filter:saturate(.38) sepia(.24) contrast(.9) blur(2.4px);transform:scale(1.08)}
+.film::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 50%,rgba(239,231,221,.88) 0,rgba(239,231,221,.74) 60%,rgba(239,231,221,.5) 100%),linear-gradient(0deg,rgba(176,146,124,.12),rgba(176,146,124,.12))}
+.film-in{text-align:center;max-width:760px;margin-inline:auto}
+.film .eyebrow{justify-content:center}
+.film h2{font-size:clamp(48px,7vw,96px);margin-top:16px}
+.film p{margin:24px auto 0;max-width:46ch;font-weight:300;font-size:18px}
+.film .vt{margin-top:18px}
+
+/* before / after */
+.ba-sec{position:relative;isolation:isolate;padding:clamp(72px,10vw,140px) 0}
+.ba-sec::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 50% at 30% 50%,var(--rose) 0,rgba(239,231,221,0) 100%)}
+.ba-grid{display:grid;gap:44px}
+@media (min-width:900px){.ba-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:96px;align-items:center}}
+.ba{--p:50%;position:relative;aspect-ratio:4/5;width:100%;max-width:480px;margin-inline:auto;overflow:hidden;border-radius:999px 999px 36px 36px;background:var(--taupe);touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize}
+.ba::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 46px 22px var(--oat);pointer-events:none}
+.ba__layer{position:absolute;inset:0;overflow:hidden}
+.ba__frame{position:absolute;width:112.5%;height:160%;left:-6.25%;top:-27.5%}
+.ba__frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none;filter:saturate(.85) sepia(.05)}
+.ba__before{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.ba__before img{transform-origin:0 0;transform:translate(-32.9%,-14.5%) scale(1.28)}
+.ba__handle{position:absolute;top:0;bottom:0;left:var(--p);width:1px;transform:translateX(-.5px);background:linear-gradient(180deg,transparent,var(--oat-hi) 18%,var(--oat-hi) 82%,transparent);pointer-events:none;z-index:1}
+.ba__grip{position:absolute;left:50%;top:54%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(245,239,232,.92);border:1px solid var(--gold);color:var(--ink);display:grid;place-items:center;box-shadow:0 10px 30px rgba(46,34,28,.18);transition:transform .3s var(--ease)}
+.ba.is-drag .ba__grip{transform:scale(1.08)}
+.ba:has(input:focus-visible) .ba__grip{outline:2px solid var(--ink);outline-offset:4px}
+.ba__tag{position:absolute;top:30%;z-index:1;font-family:var(--serif);font-style:italic;font-size:20px;color:var(--ink);background:rgba(245,239,232,.78);padding:2px 12px;border-radius:999px;pointer-events:none;transition:opacity .3s var(--ease)}
+.ba__tag--b{left:9%}.ba__tag--a{right:9%}
+.ba.hide-b .ba__tag--b,.ba.hide-a .ba__tag--a{opacity:0}
+.ba__range{position:absolute;left:0;right:0;bottom:0;width:100%;height:1px;opacity:0;margin:0;pointer-events:none}
+.ba-cap{text-align:center;margin-top:16px;font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink-2)}
+.ba-text h2{font-size:clamp(46px,6.4vw,88px);margin-top:18px}
+.ba-text p{margin-top:24px;max-width:40ch;font-weight:300;font-size:18px}
+.ba-text p+p{margin-top:14px;font-size:15.5px;color:var(--ink-2);font-weight:400}
+
+/* about */
+.about{position:relative;isolation:isolate;padding:clamp(64px,9vw,128px) 0}
+.about::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 50% at 70% 45%,var(--sand) 0,rgba(239,231,221,0) 100%)}
+.about-grid{display:grid;gap:48px}
+@media (min-width:900px){.about-grid{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:96px;align-items:center}.about .media-col{order:2}}
+.about .media-col .arch{max-width:420px;margin-inline:auto}
+.about h2{font-size:clamp(46px,6.4vw,88px);margin-top:18px}
+.about p.lead{margin-top:24px;max-width:42ch;font-weight:300;font-size:18px}
+.about p.lead+p{margin-top:14px;max-width:44ch;color:var(--ink-2);font-size:15.5px}
+.ledger{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--rule);max-width:560px}
+.ledger li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.ledger time{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);padding-top:5px}
+.ledger b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:21px;line-height:1.2}
+.ledger span{display:block;color:var(--ink-2);font-size:14.5px;margin-top:2px}
+
+/* enquiry */
+.enq{position:relative;isolation:isolate;padding:clamp(72px,10vw,140px) 0 clamp(80px,10vw,140px)}
+.enq::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 55% at 65% 40%,var(--porcelain) 0,rgba(239,231,221,0) 100%),linear-gradient(180deg,var(--oat) 0,#E9DFD3 100%)}
+.enq-grid{display:grid;gap:44px}
+@media (min-width:960px){.enq-grid{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:96px;align-items:start}.enq-side{position:sticky;top:110px}}
+.enq h2{font-size:clamp(46px,6.4vw,88px);margin-top:18px}
+.enq-side p{margin-top:22px;max-width:36ch;font-weight:300;font-size:18px}
+.enq-side .quiet{margin-top:28px;font-size:13.5px;font-weight:400;color:var(--ink-2);max-width:40ch;padding-top:16px;border-top:1px solid var(--rule)}
+.book{background:rgba(245,239,232,.62);border-radius:28px;padding:clamp(24px,4vw,48px);box-shadow:0 30px 80px -40px rgba(92,70,56,.35),0 0 0 1px rgba(194,168,120,.28) inset}
+.progress{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.progress button{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 0 0;border-top:1px solid var(--rule-strong);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:559.98px){.progress button{letter-spacing:.04em;font-size:10.5px}}
+.progress button:disabled{cursor:default;opacity:.5}
+.progress button[aria-current="step"]{border-top:2px solid var(--ink);color:var(--ink)}
+.progress button.done{border-top-color:var(--gold);color:var(--ink)}
+.progress button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.step{border:0;margin:0;padding:0;min-width:0}
+.step-title{float:left;width:100%;padding:0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(28px,3vw,36px);line-height:1.1;margin-bottom:18px}
+.step-title+*{clear:both}
+.step-title:focus{outline:none}
+.svc-list{display:grid;border-top:1px solid var(--rule)}
+.svc-radio,.chip-radio{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.svc{display:grid;grid-template-columns:20px minmax(0,1fr) auto;column-gap:16px;align-items:center;padding:16px 12px 16px 6px;border-bottom:1px solid var(--rule);cursor:pointer;transition:background-color .35s var(--ease)}
+.svc:hover{background:rgba(228,208,197,.35)}
+.svc .dot{width:20px;height:20px;transition:box-shadow .35s var(--ease)}
+.svc-name{font-family:var(--serif);font-style:italic;font-size:23px;line-height:1.15}
+.svc-note{grid-column:2;font-size:13.5px;color:var(--ink-2)}
+.svc-price{grid-column:3;grid-row:1/span 2;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);text-align:right;line-height:1.4}
+.svc-radio:checked+.svc{background:linear-gradient(90deg,rgba(228,208,197,.75),rgba(228,208,197,.15))}
+.svc-radio:checked+.svc .dot{box-shadow:inset 0 0 0 1px rgba(46,34,28,.2),0 0 0 3px var(--oat-hi),0 0 0 4px var(--gold-ink)}
+.svc-radio:focus-visible+.svc{outline:2px solid var(--ink);outline-offset:-2px}
+.field{margin-top:22px;display:grid;gap:8px;min-width:0}
+.field>label,.field>.label{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.field .opt{text-transform:none;letter-spacing:0;font-size:13px}
+.hint{font-size:13px;color:var(--ink-2)}
+input[type=date],input[type=text],input[type=number],textarea{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--rule-strong);border-radius:0;padding:10px 2px;font-size:17px;line-height:1.35;transition:border-color .3s var(--ease)}
+input:hover,textarea:hover{border-bottom-color:var(--ink-2)}
+input:focus-visible,textarea:focus-visible{outline:none;border-bottom:1px solid var(--ink);box-shadow:0 1px 0 0 var(--ink)}
+input[aria-invalid="true"]{border-bottom-color:#8A3A2E}
+textarea{resize:vertical;min-height:90px}
+::placeholder{color:#7D6B60;opacity:1}
+input[type=date]{accent-color:var(--gold-ink);min-height:46px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:560px){.chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.chip{display:block;padding:12px 14px;border:1px solid var(--rule-strong);border-radius:14px;cursor:pointer;font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.15;transition:background-color .3s var(--ease),border-color .3s var(--ease)}
+.chip small{display:block;font-family:var(--sans);font-style:normal;font-size:12px;color:var(--ink-2);margin-top:2px}
+.chip:hover{border-color:var(--ink-2)}
+.chip-radio:checked+.chip{background:var(--ink);border-color:var(--ink);color:var(--oat-hi)}
+.chip-radio:checked+.chip small{color:#D9CBBD}
+.chip-radio:focus-visible+.chip{outline:2px solid var(--ink);outline-offset:2px}
+.stepper{display:inline-grid;grid-template-columns:46px 64px 46px;align-items:center;width:max-content;border:1px solid var(--rule-strong);border-radius:999px;overflow:hidden}
+.stepper button{border:0;background:transparent;cursor:pointer;display:grid;place-items:center;height:46px}
+.stepper button:hover:not(:disabled){background:rgba(228,208,197,.5)}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper button:focus-visible{outline-offset:-3px}
+.stepper input{border:0;text-align:center;padding:0;height:46px;font-family:var(--serif);font-size:22px;-moz-appearance:textfield;appearance:textfield}
+.stepper input:focus-visible{box-shadow:none;outline:2px solid var(--ink);outline-offset:-2px}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper input:disabled{color:var(--ink-2)}
+.err{margin-top:16px;font-size:14px;color:#8A3A2E}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:28px;flex-wrap:wrap}
+.ticket{position:relative;border-radius:18px;background:var(--oat-hi);box-shadow:0 0 0 1px rgba(194,168,120,.45) inset}
+.ticket::before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--porcelain),var(--rose),var(--sand),var(--taupe),var(--taupe-deep),var(--ink))}
+.ticket textarea{border:0;background:transparent;min-height:240px;overflow:hidden;padding:24px 20px 18px;font-size:15px;line-height:1.65;resize:none}
+.ticket textarea:focus-visible{box-shadow:none;outline:2px solid var(--ink);outline-offset:-2px;border-radius:18px}
+.send-steps{margin:16px 0 0;padding:0 0 0 20px;font-size:14.5px;color:var(--ink-2)}
+.send-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.send-row .btn{flex:1 1 180px}
+.status{min-height:22px;margin-top:12px;font-size:14px}
+
+/* footer */
+.foot{background:linear-gradient(180deg,#E9DFD3 0,var(--taupe) 100%);padding:64px 0 calc(48px + env(safe-area-inset-bottom,0px))}
+.foot-grid{display:grid;gap:28px}
+@media (min-width:760px){.foot-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:end}}
+.foot .big{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(40px,5vw,64px);line-height:1}
+.foot .big .sc{font-family:var(--script);font-style:normal;color:var(--gold-ink);font-size:.7em}
+.foot p{font-size:14.5px;color:var(--ink-2);margin-top:8px}
+.foot a{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="top" id="topbar">
+  <div class="wrap">
+    <a class="logo" href="#top"><b>Rob Morley</b><span>Makeup artist, Cork</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#before-after">Before &amp; after</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="top-r">
+      <a class="ig-ico" href="https://www.instagram.com/makeupartist__robmorley" target="_blank" rel="noopener" aria-label="Rob on Instagram, @makeupartist__robmorley">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="btn" href="#enquire">Enquire</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- hero with background film -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-media" aria-hidden="true">
+      <video id="hero-video" muted playsinline loop autoplay preload="metadata" poster="../media/v/DGBDgAyNLt5_poster.jpg">
+        <source src="../media/v/DGBDgAyNLt5.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-veil" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <p class="eyebrow"><span class="script">Rob Morley</span><span class="line"></span><span>Cork, Ireland</span></p>
+      <h1 id="hero-h">Makeup that <span class="sc">melts</span> into you.</h1>
+      <p class="lede">Freelance makeup for brides, wedding guests and nights out, plus one-to-one makeovers and lessons. Skin first, always.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#enquire">Begin an enquiry</a>
+        <a class="textlink" href="#services">See the work</a>
+      </div>
+      <p class="hero-creds"><span>VTCT qualified</span><span>London Fashion Week, Bobbi Brown x Erdem</span><span>Brown Thomas Cork</span></p>
+    </div>
+    <button type="button" class="film-toggle" id="hero-toggle">
+      <span>Pause film</span>
+    </button>
+  </section>
+
+  <!-- services index -->
+  <section class="index" id="services" aria-labelledby="services-h">
+    <div class="wrap index-grid">
+      <div>
+        <p class="eyebrow"><span class="line"></span><span>The services</span></p>
+        <h2 id="services-h">Five ways to sit in my chair</h2>
+        <p class="intro">Each one is its own shade, from porcelain to mocha. Tap one to see the work, then send me your date.</p>
+      </div>
+      <ol class="svc-index">
+        <li><a href="#bridal"><span class="n">i.</span><span class="nm">Bridal</span><span class="sw"><b>Porcelain</b><i style="background:var(--porcelain)"></i></span><span class="nt">You, and your party if you like</span></a></li>
+        <li><a href="#night"><span class="n">ii.</span><span class="nm">Night-out glam</span><span class="sw"><b>Rose beige</b><i style="background:var(--rose)"></i></span><span class="nt">Birthdays, debs, date night</span></a></li>
+        <li><a href="#guest"><span class="n">iii.</span><span class="nm">Wedding guests</span><span class="sw"><b>Sand</b><i style="background:var(--sand)"></i></span><span class="nt">Polished glam that lasts the day</span></a></li>
+        <li><a href="#makeover"><span class="n">iv.</span><span class="nm">1-to-1 makeovers</span><span class="sw"><b>Taupe</b><i style="background:var(--taupe)"></i></span><span class="nt">Time in the chair, just you</span></a></li>
+        <li><a href="#lessons"><span class="n">v.</span><span class="nm">1-to-1 makeup lessons</span><span class="sw"><b>Mocha</b><i style="background:var(--mocha-w)"></i></span><span class="nt">Learn to do it yourself</span></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- i. Bridal -->
+  <section class="occ w-porcelain" id="bridal" aria-labelledby="h-bridal">
+    <div class="wrap occ-grid">
+      <div class="occ-text">
+        <p class="eyebrow"><span>i.</span><span class="script">for your day</span></p>
+        <h2 id="h-bridal">Bridal</h2>
+        <p class="lead">Fresh, glowing skin that lasts from the first photo to the last dance. Soft glam that still looks like you.</p>
+        <p class="aside">To be honest with you: the faces here are soft glam and debs clients, not brides. It's the same skin you'll get on the day.</p>
+        <ul class="good">
+          <li>Booking the whole party? Add everyone to the faces count.</li>
+          <li>Tell me where you're getting ready and I'll plan around it.</li>
+        </ul>
+        <p class="price"><span class="dot" style="background:var(--porcelain)" aria-hidden="true"></span>Price on enquiry</p>
+        <button type="button" class="btn" data-book="bridal">Enquire for bridal</button>
+      </div>
+      <div class="media">
+        <figure class="fig arch">
+          <div class="frame">
+            <video muted playsinline loop autoplay preload="metadata" poster="../media/v/DEzVLJjN81l_poster.jpg" aria-label="Process video: bare skin to soft bronzed glam">
+              <source src="../media/v/DEzVLJjN81l.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span>Bare skin to soft bronze</span><button type="button" class="vt">Pause</button></figcaption>
+        </figure>
+        <figure class="fig oval">
+          <div class="frame"><img src="../media/img/CyRgQA5sAfF_1.jpg" alt="Soft shimmer eye, rosy cheek and a berry lip, in a white lace top" loading="lazy" width="1100" height="1376"></div>
+          <figcaption>Rosy and luminous</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ii. Night-out glam -->
+  <section class="occ w-rose flip" id="night" aria-labelledby="h-night">
+    <div class="wrap occ-grid">
+      <div class="occ-text">
+        <p class="eyebrow"><span>ii.</span><span class="script">for the night</span></p>
+        <h2 id="h-night">Night-out glam</h2>
+        <p class="lead">Lashes, liner, a sculpted eye and a lip that lasts the night. Tell me the mood and I'll match it.</p>
+        <p class="aside">The film is sunset eyes: warm shimmer, a sharp wing and a glossy lip.</p>
+        <p class="price"><span class="dot" style="background:var(--rose)" aria-hidden="true"></span>Price on enquiry</p>
+        <button type="button" class="btn" data-book="night">Enquire for a night out</button>
+      </div>
+      <div class="media">
+        <figure class="fig arch">
+          <div class="frame">
+            <video muted playsinline loop autoplay preload="metadata" poster="../media/v/DFtFnPqONaI_poster.jpg" aria-label="Video: sunset eyes with a glossy brown lip">
+              <source src="../media/v/DFtFnPqONaI.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span>Sunset eyes</span><button type="button" class="vt">Pause</button></figcaption>
+        </figure>
+        <figure class="fig oval">
+          <div class="frame"><img src="../media/img/DEmkMZSuYaN_1.jpg" alt="Smoky neutral eyes, flushed cheeks and a soft nude lip, with fairy lights behind" loading="lazy" width="1100" height="1376"></div>
+          <figcaption>Smoky neutrals</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- iii. Wedding guests -->
+  <section class="occ w-sand" id="guest" aria-labelledby="h-guest">
+    <div class="wrap occ-grid">
+      <div class="occ-text">
+        <p class="eyebrow"><span>iii.</span><span class="script">for the guest list</span></p>
+        <h2 id="h-guest">Wedding guests</h2>
+        <p class="lead">Polished glam that holds through the speeches, the meal and the dancing. Fresh enough for a daytime ceremony.</p>
+        <p class="aside">The film is a full face, from bare skin to lunch glam, in one sitting.</p>
+        <p class="price"><span class="dot" style="background:var(--sand)" aria-hidden="true"></span>Price on enquiry</p>
+        <button type="button" class="btn" data-book="guest">Enquire as a guest</button>
+      </div>
+      <div class="media">
+        <figure class="fig arch">
+          <div class="frame">
+            <video muted playsinline loop autoplay preload="metadata" poster="../media/v/DP8wm8EDC3Z_poster.jpg" aria-label="Process video: bare skin to lunch glam">
+              <source src="../media/v/DP8wm8EDC3Z.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span>Bare skin to lunch glam</span><button type="button" class="vt">Pause</button></figcaption>
+        </figure>
+        <figure class="fig oval">
+          <div class="frame"><img src="../media/img/C8uooJtN4tC_1.jpg" alt="Party-ready glam with a defined brow, soft lashes and a nude lip" loading="lazy" width="1100" height="1376"></div>
+          <figcaption>Party ready, all Bobbi Brown</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- iv. 1-to-1 makeovers -->
+  <section class="occ w-taupe flip" id="makeover" aria-labelledby="h-makeover">
+    <div class="wrap occ-grid">
+      <div class="occ-text">
+        <p class="eyebrow"><span>iv.</span><span class="script">just for you</span></p>
+        <h2 id="h-makeover">1-to-1 makeovers</h2>
+        <p class="lead">Time in the chair, just you. Try a look you'd never do yourself, or have the one you love done properly.</p>
+        <p class="price"><span class="dot" style="background:var(--taupe)" aria-hidden="true"></span>Price on enquiry</p>
+        <button type="button" class="btn" data-book="makeover">Enquire for a makeover</button>
+      </div>
+      <div class="media">
+        <figure class="fig arch">
+          <div class="frame">
+            <video muted playsinline loop autoplay preload="metadata" poster="../media/v/DH5vynMNmAS_poster.jpg" aria-label="Video: a smoky grunge look with a glossy berry lip">
+              <source src="../media/v/DH5vynMNmAS.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span>Smoky grunge</span><button type="button" class="vt">Pause</button></figcaption>
+        </figure>
+        <figure class="fig oval">
+          <div class="frame"><img src="../media/img/DGLKYOSNtJR.jpg" alt="Golden shimmer eyes, glowing skin and a glossy nude lip" loading="lazy" width="640" height="1136"></div>
+          <figcaption>Golden goddess eyes</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- film interlude: background video behind the section -->
+  <section class="film" aria-labelledby="film-h">
+    <div class="film-media" aria-hidden="true">
+      <video muted playsinline loop autoplay preload="metadata" poster="../media/v/DFTM0o5ukl0_poster.jpg">
+        <source src="../media/v/DFTM0o5ukl0.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="wrap film-in">
+      <p class="eyebrow"><span class="line"></span><span>The way I work</span><span class="line"></span></p>
+      <h2 id="film-h">Skin first, then the glam</h2>
+      <p>Prep, a weightless base blended right into the skin, then the eyes and lips you came for. Behind this line: a date night glam, built on Bobbi Brown Weightless Skin Foundation.</p>
+      <button type="button" class="vt" id="film-toggle">Pause film</button>
+    </div>
+  </section>
+
+  <!-- v. 1-to-1 makeup lessons -->
+  <section class="occ w-mocha" id="lessons" aria-labelledby="h-lessons">
+    <div class="wrap occ-grid">
+      <div class="occ-text">
+        <p class="eyebrow"><span>v.</span><span class="script">learn the blend</span></p>
+        <h2 id="h-lessons">1-to-1 makeup lessons</h2>
+        <p class="lead">A lesson on your own face. Bring your makeup bag and we'll work out what suits you, and how to do it fast.</p>
+        <p class="aside">In May 2026 I hosted the Bobbi Brown masterclass "Feel Put Together In 5" at Brown Thomas Cork. A lesson is that, just for you.</p>
+        <p class="steps-h">Cherry cola lips, in four steps</p>
+        <ol class="steps">
+          <li>Line and define.</li>
+          <li>Blend the inner edge of the pencil with your finger.</li>
+          <li>Clean up the edges with a flat brush and concealer.</li>
+          <li>Finish with a hydrating, plumping tinted gloss.</li>
+        </ol>
+        <p class="price"><span class="dot" style="background:var(--mocha-w)" aria-hidden="true"></span>Price on enquiry</p>
+        <button type="button" class="btn" data-book="lesson">Enquire for a lesson</button>
+      </div>
+      <div class="media solo">
+        <figure class="fig arch">
+          <div class="frame">
+            <video muted playsinline loop autoplay preload="metadata" poster="../media/v/DFXsEIhtjC7_poster.jpg" aria-label="Tutorial video: how to do cherry cola lips">
+              <source src="../media/v/DFXsEIhtjC7.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span>Tutorial: cherry cola lips</span><button type="button" class="vt">Pause</button></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- before / after -->
+  <section class="ba-sec" id="before-after" aria-labelledby="ba-h">
+    <div class="wrap ba-grid">
+      <div>
+        <div class="ba" id="ba">
+          <div class="ba__layer ba__after"><div class="ba__frame"><img src="../media/ba/DP8wm8EDC3Z_after.jpg" alt="After: the same client with luminous skin, soft bronzed eyes and a glossy rose lip" width="720" height="1280" draggable="false" loading="lazy"></div></div>
+          <div class="ba__layer ba__before"><div class="ba__frame"><img src="../media/ba/DP8wm8EDC3Z_before.jpg" alt="Before: the client with bare skin, no makeup" width="720" height="1280" draggable="false" loading="lazy"></div></div>
+          <span class="ba__tag ba__tag--b" aria-hidden="true">Before</span>
+          <span class="ba__tag ba__tag--a" aria-hidden="true">After</span>
+          <div class="ba__handle" aria-hidden="true"><span class="ba__grip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></div>
+          <label class="vh" for="ba-range">Compare before and after. Before is on the left, after on the right.</label>
+          <input class="ba__range" id="ba-range" type="range" min="0" max="100" step="1" value="50" aria-valuetext="50% before, 50% after">
+        </div>
+        <p class="ba-cap">Drag the line, or use your arrow keys</p>
+      </div>
+      <div class="ba-text">
+        <p class="eyebrow"><span class="line"></span><span class="script">the blend</span></p>
+        <h2 id="ba-h">Same face, same afternoon</h2>
+        <p>Bare skin on one side, lady's lunch glam on the other. The skin still looks like skin, just the most rested version of it.</p>
+        <p>One sitting, in Cork. This is the full face you can watch in the wedding guest film above.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- about -->
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="wrap about-grid">
+      <div class="media-col">
+        <figure class="fig arch">
+          <div class="frame">
+            <video muted playsinline loop autoplay preload="metadata" poster="../media/v/CyRiSlEsUkj_poster.jpg" aria-label="Video: Rob at work on the Sobe Brown shoot, from rollers to the finished look">
+              <source src="../media/v/CyRiSlEsUkj.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span>At work for Sobe Brown, 2023</span><button type="button" class="vt">Pause</button></figcaption>
+        </figure>
+      </div>
+      <div>
+        <p class="eyebrow"><span class="line"></span><span class="script">hello, I'm Rob</span></p>
+        <h2 id="about-h">The same hands, backstage</h2>
+        <p class="lead">I'm a VTCT qualified freelance makeup artist in Cork. I work skin first, mostly with Bobbi Brown, so the makeup sits on your face rather than on top of it.</p>
+        <p>The look that got me to London Fashion Week was a reimagined Veronica Beard AW look, to the brief "each model's perfect nude".</p>
+        <ol class="ledger" aria-label="Credits">
+          <li><time datetime="2023-09">Sep 2023</time><div><b>London Fashion Week</b><span>Bobbi Brown x Erdem SS24, on the makeup team</span></div></li>
+          <li><time datetime="2023-10">Oct 2023</time><div><b>Sobe Brown</b><span>Shoot, two looks</span></div></li>
+          <li><time datetime="2023-11">Nov 2023</time><div><b>Brown Thomas Cork A/W show</b><span>Brief: clean skin, dramatic liner</span></div></li>
+          <li><time datetime="2026-05">May 2026</time><div><b>Kaltblut Magazine</b><span>"Alienation" editorial</span></div></li>
+          <li><time datetime="2026-05-30">May 2026</time><div><b>Bobbi Brown masterclass</b><span>"Feel Put Together In 5", Brown Thomas Cork</span></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- enquiry -->
+  <section class="enq" id="enquire" aria-labelledby="enq-h">
+    <div class="wrap enq-grid">
+      <div class="enq-side">
+        <p class="eyebrow"><span class="line"></span><span class="script">your enquiry</span></p>
+        <h2 id="enq-h">Tell me about your day</h2>
+        <p>Four short steps. Your enquiry comes together at the end, ready to send to me on Instagram, and I'll reply to confirm.</p>
+        <p class="quiet">Nothing is booked until I confirm on Instagram. Live online booking, with real-time availability, can be switched on here later.</p>
+      </div>
+
+      <div class="book">
+        <ol class="progress" aria-label="Enquiry steps">
+          <li><button type="button" data-go="0" aria-current="step">1 Occasion</button></li>
+          <li><button type="button" data-go="1" disabled>2 When</button></li>
+          <li><button type="button" data-go="2" disabled>3 You</button></li>
+          <li><button type="button" data-go="3" disabled>4 Send</button></li>
+        </ol>
+
+        <form id="bk" novalidate>
+          <fieldset class="step" data-step="0">
+            <legend class="step-title" tabindex="-1">What's the occasion?</legend>
+            <div class="svc-list">
+              <input class="svc-radio" type="radio" name="service" id="svc-bridal" value="bridal">
+              <label class="svc" for="svc-bridal"><span class="dot" style="background:var(--porcelain)" aria-hidden="true"></span><span class="svc-name">Bridal</span><span class="svc-price">Price on<br>enquiry</span><span class="svc-note">You, and your party if you like</span></label>
+              <input class="svc-radio" type="radio" name="service" id="svc-night" value="night">
+              <label class="svc" for="svc-night"><span class="dot" style="background:var(--rose)" aria-hidden="true"></span><span class="svc-name">Night-out glam</span><span class="svc-price">Price on<br>enquiry</span><span class="svc-note">Birthdays, debs, date night</span></label>
+              <input class="svc-radio" type="radio" name="service" id="svc-guest" value="guest">
+              <label class="svc" for="svc-guest"><span class="dot" style="background:var(--sand)" aria-hidden="true"></span><span class="svc-name">Wedding guest</span><span class="svc-price">Price on<br>enquiry</span><span class="svc-note">Polished glam for the big day</span></label>
+              <input class="svc-radio" type="radio" name="service" id="svc-makeover" value="makeover">
+              <label class="svc" for="svc-makeover"><span class="dot" style="background:var(--taupe)" aria-hidden="true"></span><span class="svc-name">1-to-1 makeover</span><span class="svc-price">Price on<br>enquiry</span><span class="svc-note">Time in the chair, just you</span></label>
+              <input class="svc-radio" type="radio" name="service" id="svc-lesson" value="lesson">
+              <label class="svc" for="svc-lesson"><span class="dot" style="background:var(--mocha-w)" aria-hidden="true"></span><span class="svc-name">1-to-1 makeup lesson</span><span class="svc-price">Price on<br>enquiry</span><span class="svc-note">Learn to do it yourself</span></label>
+            </div>
+            <p class="err" id="err-0" role="alert" hidden></p>
+            <div class="actions">
+              <span></span>
+              <button type="submit" class="btn">Choose a date <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="1" hidden>
+            <legend class="step-title" tabindex="-1">When, and for how many?</legend>
+            <div class="field">
+              <label for="bk-date">Date</label>
+              <input type="date" id="bk-date" name="date" required>
+            </div>
+            <div class="field" role="radiogroup" aria-labelledby="win-label">
+              <span class="label" id="win-label">Time of day</span>
+              <div class="chips">
+                <input class="chip-radio" type="radio" name="window" id="win-early" value="Early, before 9am"><label class="chip" for="win-early">Early<small>before 9am</small></label>
+                <input class="chip-radio" type="radio" name="window" id="win-morning" value="Morning, 9am to 12pm"><label class="chip" for="win-morning">Morning<small>9am to 12pm</small></label>
+                <input class="chip-radio" type="radio" name="window" id="win-afternoon" value="Afternoon, 12pm to 5pm"><label class="chip" for="win-afternoon">Afternoon<small>12pm to 5pm</small></label>
+                <input class="chip-radio" type="radio" name="window" id="win-evening" value="Evening, after 5pm"><label class="chip" for="win-evening">Evening<small>after 5pm</small></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bk-faces" id="faces-label">Number of faces</label>
+              <div class="stepper">
+                <button type="button" id="faces-minus" aria-label="One fewer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <input type="number" id="bk-faces" name="faces" inputmode="numeric" min="1" max="15" value="1">
+                <button type="button" id="faces-plus" aria-label="One more"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+              </div>
+              <p class="hint" id="faces-hint">Including yourself.</p>
+            </div>
+            <p class="err" id="err-1" role="alert" hidden></p>
+            <div class="actions">
+              <button type="button" class="link-btn" data-back>Back</button>
+              <button type="submit" class="btn">Your details <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="2" hidden>
+            <legend class="step-title" tabindex="-1">A little about you</legend>
+            <div class="field">
+              <label for="bk-name">Your name</label>
+              <input type="text" id="bk-name" name="name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="bk-contact">Best way to reach you</label>
+              <input type="text" id="bk-contact" name="contact" autocomplete="off" placeholder="Your Instagram handle, phone or email" required>
+            </div>
+            <div class="field">
+              <label for="bk-where">Where you'll be getting ready <span class="opt">(optional)</span></label>
+              <input type="text" id="bk-where" name="where" placeholder="Town, venue or hotel">
+            </div>
+            <div class="field">
+              <label for="bk-notes">Anything else <span class="opt">(optional)</span></label>
+              <textarea id="bk-notes" name="notes" rows="3" placeholder="The look you're after, your skin, allergies, inspiration"></textarea>
+            </div>
+            <p class="err" id="err-2" role="alert" hidden></p>
+            <div class="actions">
+              <button type="button" class="link-btn" data-back>Back</button>
+              <button type="submit" class="btn">Build my enquiry <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="3" hidden>
+            <legend class="step-title" tabindex="-1">Your enquiry is ready</legend>
+            <div class="field" style="margin-top:0">
+              <label for="bk-summary" class="vh">Enquiry text</label>
+              <div class="ticket"><textarea id="bk-summary" readonly></textarea></div>
+            </div>
+            <ol class="send-steps">
+              <li>Copy your enquiry.</li>
+              <li>Open Instagram and paste it into a message to Rob.</li>
+            </ol>
+            <div class="send-row">
+              <button type="button" class="btn ghost" id="copy-btn">Copy enquiry</button>
+              <a class="btn" id="ig-send" href="https://ig.me/m/makeupartist__robmorley" target="_blank" rel="noopener">Send on Instagram</a>
+            </div>
+            <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+            <div class="actions" style="margin-top:10px">
+              <button type="button" class="link-btn" data-back>Edit details</button>
+              <button type="button" class="link-btn" id="start-over">Start a new enquiry</button>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="big">Got a date <span class="sc">in mind?</span></p>
+      <p>Send an enquiry above, or message me directly on Instagram. Based in Cork.</p>
+    </div>
+    <div>
+      <p><a href="https://www.instagram.com/makeupartist__robmorley" target="_blank" rel="noopener">Instagram: @makeupartist__robmorley</a></p>
+      <p>Rob Morley, freelance makeup artist, Cork, Ireland. VTCT qualified.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var reduce = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
+
+  /* ---------- header ---------- */
+  var topbar = $("#topbar");
+  function onScroll() { topbar.classList.toggle("scrolled", window.scrollY > 40); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- videos: reduced motion, offscreen pause, toggles ---------- */
+  var vids = $$("video");
+  var heroVideo = $("#hero-video");
+  function tryPlay(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  vids.forEach(function (v) {
+    v.dataset.user = "play";
+    if (v === heroVideo) v.playbackRate = 0.8;
+    v.addEventListener("loadedmetadata", function () { if (v === heroVideo) v.playbackRate = 0.8; });
+    if (reduce) {
+      v.removeAttribute("autoplay");
+      v.autoplay = false;
+      v.dataset.user = "pause";
+      v.pause();
+      try { v.load(); } catch (e) { /* show poster */ }
+    }
+  });
+
+  function bindToggle(btn, v, playTxt, pauseTxt) {
+    if (!btn || !v) return;
+    var label = btn.querySelector("span") || btn;
+    function sync() {
+      var playing = !v.paused && v.dataset.user !== "pause";
+      label.textContent = playing ? pauseTxt : playTxt;
+      if (btn.hasAttribute("aria-pressed")) btn.setAttribute("aria-pressed", playing ? "false" : "true");
+    }
+    btn.addEventListener("click", function () {
+      if (v.paused) { v.dataset.user = "play"; tryPlay(v); }
+      else { v.dataset.user = "pause"; v.pause(); }
+      sync();
+    });
+    v.addEventListener("play", sync);
+    v.addEventListener("pause", sync);
+    sync();
+  }
+  bindToggle($("#hero-toggle"), heroVideo, "Play film", "Pause film");
+  bindToggle($("#film-toggle"), $(".film video"), "Play film", "Pause film");
+  $$(".fig .vt").forEach(function (b) {
+    var v = b.closest(".fig").querySelector("video");
+    bindToggle(b, v, "Play", "Pause");
+  });
+
+  if ("IntersectionObserver" in window) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        var v = en.target;
+        if (v.dataset.user === "pause") return;
+        if (en.isIntersecting) tryPlay(v); else v.pause();
+      });
+    }, { threshold: 0.1 });
+    vids.forEach(function (v) { vio.observe(v); });
+  }
+
+  /* ---------- before / after ---------- */
+  var ba = $("#ba"), range = $("#ba-range");
+  function setP(v, fromRange) {
+    v = Math.max(0, Math.min(100, v));
+    ba.style.setProperty("--p", v + "%");
+    var r = Math.round(v);
+    if (!fromRange) range.value = r;
+    range.setAttribute("aria-valuetext", r + "% before, " + (100 - r) + "% after");
+    ba.classList.toggle("hide-b", v < 18);
+    ba.classList.toggle("hide-a", v > 82);
+  }
+  function fromX(x) { var b = ba.getBoundingClientRect(); if (b.width) setP((x - b.left) / b.width * 100); }
+  var dragging = false;
+  ba.addEventListener("pointerdown", function (e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    dragging = true;
+    ba.classList.add("is-drag");
+    try { ba.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+    fromX(e.clientX);
+    range.focus({ preventScroll: true });
+  });
+  ba.addEventListener("pointermove", function (e) { if (dragging) fromX(e.clientX); });
+  function endDrag() { dragging = false; ba.classList.remove("is-drag"); }
+  ba.addEventListener("pointerup", endDrag);
+  ba.addEventListener("pointercancel", endDrag);
+  ba.addEventListener("lostpointercapture", endDrag);
+  range.addEventListener("input", function () { setP(parseFloat(range.value), true); });
+  setP(50);
+
+  /* ---------- booking ---------- */
+  var SERVICES = {
+    bridal:   { label: "Bridal", facesLabel: "Number of faces", hint: "You plus anyone in your party.", fixed: false },
+    night:    { label: "Night-out glam", facesLabel: "Number of faces", hint: "Including yourself.", fixed: false },
+    guest:    { label: "Wedding guest", facesLabel: "Number of faces", hint: "Including yourself.", fixed: false },
+    makeover: { label: "1-to-1 makeover", facesLabel: "Number of faces", hint: "One-to-one, so just you.", fixed: true },
+    lesson:   { label: "1-to-1 makeup lesson", facesLabel: "Number of people", hint: "One-to-one, so just you.", fixed: true }
+  };
+  var STORE = "rm-blend-booking-v1";
+  var IG = "https://ig.me/m/makeupartist__robmorley";
+
+  var form = $("#bk");
+  var steps = $$(".step", form);
+  var progressBtns = $$(".progress button");
+  var dateIn = $("#bk-date");
+  var facesIn = $("#bk-faces");
+  var minus = $("#faces-minus");
+  var plus = $("#faces-plus");
+  var summary = $("#bk-summary");
+  var status = $("#copy-status");
+  var enquire = $("#enquire");
+  var current = 0, reached = 0;
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function niceDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso + "T12:00:00");
+    if (isNaN(d)) return iso;
+    return d.toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+  function val(name) {
+    var el = form.elements[name];
+    if (!el) return "";
+    if (typeof RadioNodeList !== "undefined" && el instanceof RadioNodeList) return el.value || "";
+    return (el.value || "").trim();
+  }
+  function setRadio(name, v) { $$('input[name="' + name + '"]', form).forEach(function (r) { r.checked = (r.value === v); }); }
+  dateIn.min = todayISO();
+
+  function save() {
+    try {
+      localStorage.setItem(STORE, JSON.stringify({
+        service: val("service"), date: val("date"), window: val("window"), faces: facesIn.value,
+        name: val("name"), contact: val("contact"), where: val("where"), notes: val("notes")
+      }));
+    } catch (e) { /* storage unavailable */ }
+  }
+  function restore() {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { d = null; }
+    if (!d) return;
+    if (d.service && SERVICES[d.service]) setRadio("service", d.service);
+    if (d.date && d.date >= dateIn.min) dateIn.value = d.date;
+    if (d.window) setRadio("window", d.window);
+    if (d.faces) facesIn.value = d.faces;
+    ["name", "contact", "where", "notes"].forEach(function (k) { if (d[k]) form.elements[k].value = d[k]; });
+  }
+  function clearStore() { try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ } }
+
+  function clampFaces() {
+    var n = parseInt(facesIn.value, 10);
+    if (isNaN(n) || n < 1) n = 1;
+    if (n > 15) n = 15;
+    facesIn.value = n;
+    return n;
+  }
+  function syncFaces() {
+    var s = SERVICES[val("service")];
+    var fixed = !!(s && s.fixed);
+    $("#faces-label").textContent = s ? s.facesLabel : "Number of faces";
+    $("#faces-hint").textContent = s ? s.hint : "Including yourself.";
+    if (fixed) facesIn.value = 1;
+    facesIn.disabled = fixed;
+    var n = clampFaces();
+    minus.disabled = fixed || n <= 1;
+    plus.disabled = fixed || n >= 15;
+  }
+  minus.addEventListener("click", function () { facesIn.value = clampFaces() - 1; syncFaces(); save(); });
+  plus.addEventListener("click", function () { facesIn.value = clampFaces() + 1; syncFaces(); save(); });
+  facesIn.addEventListener("change", function () { syncFaces(); save(); });
+
+  function showErr(i, msg, field) {
+    var e = $("#err-" + i);
+    if (!e) return;
+    $$("[aria-invalid]", steps[i]).forEach(function (f) { f.removeAttribute("aria-invalid"); });
+    if (msg) {
+      e.textContent = msg; e.hidden = false;
+      if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); }
+    } else { e.textContent = ""; e.hidden = true; }
+  }
+  function validate(i) {
+    if (i === 0) {
+      if (!val("service")) { showErr(0, "Choose an occasion to continue.", $("#svc-bridal")); return false; }
+    } else if (i === 1) {
+      var d = val("date");
+      if (!d) { showErr(1, "Pick the date you need makeup.", dateIn); return false; }
+      if (d < dateIn.min) { showErr(1, "That date has passed. Pick today or later.", dateIn); return false; }
+      if (!val("window")) { showErr(1, "Pick a time of day. Rob will confirm the exact time.", $("#win-early")); return false; }
+      clampFaces();
+    } else if (i === 2) {
+      if (!val("name")) { showErr(2, "Add your name so Rob knows who's asking.", $("#bk-name")); return false; }
+      if (!val("contact")) { showErr(2, "Add an Instagram handle, phone or email so Rob can reply.", $("#bk-contact")); return false; }
+    }
+    showErr(i, "");
+    return true;
+  }
+  function buildText() {
+    var s = SERVICES[val("service")];
+    var lines = [
+      "Hi Rob, I'd like to book makeup.",
+      "",
+      "Occasion: " + (s ? s.label : ""),
+      "Date: " + niceDate(val("date")),
+      "Time of day: " + val("window"),
+      (s && s.facesLabel === "Number of people" ? "People: " : "Faces: ") + facesIn.value
+    ];
+    if (val("where")) lines.push("Getting ready in: " + val("where"));
+    lines.push("Name: " + val("name"));
+    lines.push("Contact: " + val("contact"));
+    if (val("notes")) { lines.push(""); lines.push("Notes: " + val("notes")); }
+    lines.push("");
+    lines.push("Is this date free? Thanks!");
+    return lines.join("\n");
+  }
+  function fitSummary() {
+    summary.style.height = "auto";
+    summary.style.height = Math.max(240, summary.scrollHeight + 4) + "px";
+  }
+  function go(i, focus) {
+    if (i > reached) return;
+    current = i;
+    steps.forEach(function (st, k) { st.hidden = (k !== i); });
+    progressBtns.forEach(function (b, k) {
+      b.disabled = k > reached;
+      b.classList.toggle("done", k < reached && k !== i);
+      if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+    });
+    if (i === 3) { summary.value = buildText(); status.textContent = ""; fitSummary(); }
+    if (focus !== false) {
+      var t = $(".step-title", steps[i]);
+      if (t) t.focus({ preventScroll: true });
+    }
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!validate(current)) return;
+    var next = Math.min(current + 1, 3);
+    reached = Math.max(reached, next);
+    save();
+    go(next);
+    var top = form.getBoundingClientRect().top;
+    if (top < 80) window.scrollBy({ top: top - 120, behavior: reduce ? "auto" : "smooth" });
+  });
+  $$("[data-back]", form).forEach(function (b) {
+    b.addEventListener("click", function () { go(Math.max(0, current - 1)); });
+  });
+  progressBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = parseInt(b.getAttribute("data-go"), 10);
+      if (k === 3 && !(validate(0) && validate(1) && validate(2))) return;
+      go(k);
+    });
+  });
+  form.addEventListener("change", function (e) {
+    if (e.target.name === "service") {
+      syncFaces();
+      showErr(0, "");
+      reached = Math.max(reached, 1);
+      go(current, false);
+    }
+    save();
+  });
+  form.addEventListener("input", function () { save(); });
+
+  $("#start-over").addEventListener("click", function () {
+    form.reset();
+    facesIn.value = 1;
+    clearStore();
+    reached = 0;
+    syncFaces();
+    go(0);
+  });
+
+  function fallbackSelect(msg) {
+    summary.focus();
+    summary.select();
+    var ok = false;
+    try { ok = document.execCommand && document.execCommand("copy"); } catch (e) { ok = false; }
+    status.textContent = ok ? msg : "Your enquiry is selected. Press Ctrl+C, or long-press and choose Copy.";
+  }
+  function copyText(msg) {
+    var text = summary.value;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { status.textContent = msg; })
+        .catch(function () { fallbackSelect(msg); });
+    } else { fallbackSelect(msg); }
+  }
+  $("#copy-btn").addEventListener("click", function () { copyText("Copied. Now tap Send on Instagram and paste it in."); });
+  $("#ig-send").addEventListener("click", function () {
+    if (!summary.value) summary.value = buildText();
+    copyText("Copied for you. Paste it into the chat with Rob.");
+  });
+  $("#ig-send").href = IG;
+
+  /* page buttons pre-select the service and bring you to the enquiry */
+  function toEnquiry() {
+    enquire.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    var t = $(".step-title", steps[current]);
+    if (t) setTimeout(function () { t.focus({ preventScroll: true }); }, reduce ? 0 : 450);
+  }
+  $$("[data-book]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setRadio("service", b.getAttribute("data-book"));
+      syncFaces();
+      showErr(0, "");
+      reached = Math.max(reached, 1);
+      save();
+      go(1, false);
+      toEnquiry();
+    });
+  });
+
+  restore();
+  syncFaces();
+  if (val("service")) reached = 1;
+  go(0, false);
+})();
+</script>
+</body>
+</html>
