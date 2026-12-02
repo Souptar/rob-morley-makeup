@@ -42,3 +42,24 @@ Keep from D:
 • Easy, clean navigation. In round one Rob asked for "clean looking and minimalist. Easy to look at and to navigate."
 
 Do not put any phone number or email address on the site. Name it "Rob Morley Golden Hour" or similar.
+
+## 02 December 2026 05:27: job for folder f/
+Build a NEW version F of Rob Morley's makeup artist website. Rob is a freelance makeup artist in Cork, Ireland. His Instagram is @makeupartist__robmorley (note the double underscore): https://www.instagram.com/makeupartist__robmorley. Leave designs A to E completely unchanged.
+
+Rob's request, in his words: "Version f can we scrap all my ideas and you show me what you think the most successful Makeup artist website would look like." So this is a fresh design that does NOT have to build on A to E or follow his earlier palette and lettering ideas. Use Monty's picks below.
+
+Lessons from his earlier feedback that still apply (things he disliked): D looked "like someone died" because of the feathered/burst-fade edges on photos and videos and the grey haze. Do not use feathered or faded edges or any grey haze or dimming overlay. Do not use white as a background colour (he asked for no white on D/E and said it "looks basic and not luxury, it lacks style"). He wanted luxury, not "semi cheap".
+
+Concept: "portfolio-first, editorial luxury". Model it on the sites of top booked-out makeup artists, where the work itself is the design.
+- Hero: full-screen (full-bleed) transformation video, ideally his strongest before-and-after or process clip from his Instagram, playing bright and in full colour, no haze. Overlay: "Rob Morley", a short line such as "Makeup Artist · Cork", and one primary "Enquire" button. If the clips are low-res, frame them so they stay sharp (for example a large framed panel or split layout) rather than stretching them blurry.
+- Palette: deep, rich, dark background (espresso / near-black warm brown), warm ivory-free light text (use a soft warm stone or champagne tone, not pure white), and one restrained accent (muted gold or deep rose). Let the skin tones in the work bring the colour.
+- Lettering: a sharp high-contrast elegant serif for headings (editorial/magazine feel), with italic used sparingly for accents only, plus a clean sans for body text. No heavy script.
+- Images: clean edges or subtle rounded corners, generous spacing, no feathering.
+- Portfolio sorted by service, with filter tabs or sections: Bridal, Night-out Glam, Wedding Guests, 1-to-1 Makeovers, 1-to-1 Makeup Lessons. Prefer process and before-and-after videos over finished-look-only shots (Rob's earlier preference).
+- Include a before-and-after slider.
+- Services section: short description per service, every price shows "Price on enquiry" (Rob has given no prices).
+- About section: short and personal. No headshot has been provided yet (check media/from-rob/). If none, use the Sobe Brown 2023 frame as in D/E (still unconfirmed that it's Rob) or a tasteful text-only About.
+- Enquiry: bridal-first flow asking for service, date, venue/location and party size, which builds a message and hands over to Rob's Instagram DMs (no real online booking).
+- An Instagram strip/link near the bottom.
+- Mobile-first: most visitors arrive from Instagram on phones. Sticky "Enquire" button on mobile.
+- Do NOT invent reviews, testimonials, credentials, prices or FAQ answers. Rob's phone number and any email address must never appear on the site.
