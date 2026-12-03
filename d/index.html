@@ -697,13 +697,14 @@ input[type=date]{accent-color:var(--gold-ink);min-height:46px}
             </div>
             <ol class="send-steps">
               <li>Copy your enquiry.</li>
-              <li>Open Instagram and paste it into a message to Rob.</li>
+              <li>Open the Instagram chat and paste your enquiry there.</li>
             </ol>
             <div class="send-row">
               <button type="button" class="btn ghost" id="copy-btn">Copy enquiry</button>
-              <a class="btn" id="ig-send" href="https://ig.me/m/makeupartist__robmorley" target="_blank" rel="noopener">Send on Instagram</a>
+              <a class="btn" id="ig-send" href="https://ig.me/m/makeupartist__robmorley" target="_blank" rel="noopener">Open Instagram chat</a>
             </div>
             <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+            <p class="hint">Using Instagram in a browser? Open <a href="https://www.instagram.com/makeupartist__robmorley/" target="_blank" rel="noopener">Rob’s Instagram profile</a> and choose Message.</p>
             <div class="actions" style="margin-top:10px">
               <button type="button" class="link-btn" data-back>Edit details</button>
               <button type="button" class="link-btn" id="start-over">Start a new enquiry</button>
@@ -831,7 +832,6 @@ input[type=date]{accent-color:var(--gold-ink);min-height:46px}
     lesson:   { label: "1-to-1 makeup lesson", facesLabel: "Number of people", hint: "One-to-one, so just you.", fixed: true }
   };
   var STORE = "rm-blend-booking-v1";
-  var IG = "https://ig.me/m/makeupartist__robmorley";
 
   var form = $("#bk");
   var steps = $$(".step", form);
@@ -1022,12 +1022,7 @@ input[type=date]{accent-color:var(--gold-ink);min-height:46px}
         .catch(function () { fallbackSelect(msg); });
     } else { fallbackSelect(msg); }
   }
-  $("#copy-btn").addEventListener("click", function () { copyText("Copied. Now tap Send on Instagram and paste it in."); });
-  $("#ig-send").addEventListener("click", function () {
-    if (!summary.value) summary.value = buildText();
-    copyText("Copied for you. Paste it into the chat with Rob.");
-  });
-  $("#ig-send").href = IG;
+  $("#copy-btn").addEventListener("click", function () { copyText("Copied. Open the Instagram chat and paste your enquiry there."); });
 
   /* page buttons pre-select the service and bring you to the enquiry */
   function toEnquiry() {
