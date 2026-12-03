@@ -302,9 +302,11 @@ input[type=date]{accent-color:var(--gold-ink);min-height:46px}
 .ticket::before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--porcelain),var(--rose),var(--sand),var(--taupe),var(--taupe-deep),var(--ink))}
 .ticket textarea{border:0;background:transparent;min-height:240px;overflow:hidden;padding:24px 20px 18px;font-size:15px;line-height:1.65;resize:none}
 .ticket textarea:focus-visible{box-shadow:none;outline:2px solid var(--ink);outline-offset:-2px;border-radius:18px}
-.send-steps{margin:16px 0 0;padding:0 0 0 20px;font-size:14.5px;color:var(--ink-2)}
-.send-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.send-row .btn{flex:1 1 180px}
+.send-instructions{margin:16px 0 0;font-size:14.5px;color:var(--ink-2)}
+.send-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:14px}
+.send-row .btn{flex:1 1 180px;padding-inline:14px;text-align:center}
+.send-row :is(a,button){touch-action:manipulation}
+.send-row .link-btn{min-height:44px;padding-inline:8px}
 .status{min-height:22px;margin-top:12px;font-size:14px}
 
 /* footer */
@@ -695,13 +697,10 @@ input[type=date]{accent-color:var(--gold-ink);min-height:46px}
               <label for="bk-summary" class="vh">Enquiry text</label>
               <div class="ticket"><textarea id="bk-summary" readonly></textarea></div>
             </div>
-            <ol class="send-steps">
-              <li>Copy your enquiry.</li>
-              <li>Open the Instagram chat and paste your enquiry there.</li>
-            </ol>
+            <p class="send-instructions">Paste your enquiry in Rob’s Instagram chat and tap Send.</p>
             <div class="send-row">
-              <button type="button" class="btn ghost" id="copy-btn">Copy enquiry</button>
-              <a class="btn" id="ig-send" href="https://ig.me/m/makeupartist__robmorley" target="_blank" rel="noopener">Open Instagram chat</a>
+              <a class="btn" id="ig-send" href="https://ig.me/m/makeupartist__robmorley" target="_blank" rel="noopener">Copy &amp; open chat</a>
+              <button type="button" class="link-btn" id="copy-btn">Copy only</button>
             </div>
             <p class="status" id="copy-status" role="status" aria-live="polite"></p>
             <p class="hint">Using Instagram in a browser? Open <a href="https://www.instagram.com/makeupartist__robmorley/" target="_blank" rel="noopener">Rob’s Instagram profile</a> and choose Message.</p>
@@ -1013,16 +1012,18 @@ input[type=date]{accent-color:var(--gold-ink);min-height:46px}
     summary.select();
     var ok = false;
     try { ok = document.execCommand && document.execCommand("copy"); } catch (e) { ok = false; }
-    status.textContent = ok ? msg : "Your enquiry is selected. Press Ctrl+C, or long-press and choose Copy.";
+    status.textContent = ok ? msg : "Couldn’t copy automatically. Select Copy, or press Ctrl+C or ⌘C.";
   }
-  function copyText(msg) {
+  function copyEnquiry() {
     var text = summary.value;
+    var msg = "Copied. Paste your enquiry in Rob’s Instagram chat.";
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { status.textContent = msg; })
         .catch(function () { fallbackSelect(msg); });
     } else { fallbackSelect(msg); }
   }
-  $("#copy-btn").addEventListener("click", function () { copyText("Copied. Open the Instagram chat and paste your enquiry there."); });
+  $("#copy-btn").addEventListener("click", copyEnquiry);
+  $("#ig-send").addEventListener("click", copyEnquiry);
 
   /* page buttons pre-select the service and bring you to the enquiry */
   function toEnquiry() {
