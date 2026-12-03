@@ -1007,20 +1007,24 @@ input[type=date]{accent-color:var(--gold-ink);min-height:46px}
     go(0);
   });
 
-  function fallbackSelect(msg) {
-    summary.focus();
-    summary.select();
-    var ok = false;
-    try { ok = document.execCommand && document.execCommand("copy"); } catch (e) { ok = false; }
-    status.textContent = ok ? msg : "Couldn’t copy automatically. Select Copy, or press Ctrl+C or ⌘C.";
-  }
   function copyEnquiry() {
-    var text = summary.value;
-    var msg = "Copied. Paste your enquiry in Rob’s Instagram chat.";
+    var trigger = document.activeElement;
+    summary.focus({ preventScroll: true });
+    summary.select();
+    function copied() {
+      if (trigger) trigger.focus({ preventScroll: true });
+      status.textContent = "Copied. Paste your enquiry in Rob’s Instagram chat.";
+    }
+    function manualCopy() {
+      status.textContent = "Couldn’t copy automatically. Select Copy, or press Ctrl+C or ⌘C.";
+    }
+    // Copy within the click before the Instagram tab can take focus.
+    try {
+      if (document.execCommand("copy")) { copied(); return; }
+    } catch (e) { /* Try the Clipboard API if the synchronous command is unavailable. */ }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { status.textContent = msg; })
-        .catch(function () { fallbackSelect(msg); });
-    } else { fallbackSelect(msg); }
+      navigator.clipboard.writeText(summary.value).then(copied, manualCopy);
+    } else { manualCopy(); }
   }
   $("#copy-btn").addEventListener("click", copyEnquiry);
   $("#ig-send").addEventListener("click", copyEnquiry);
