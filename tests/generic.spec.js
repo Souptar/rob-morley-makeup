@@ -91,18 +91,20 @@ for (const design of designs) {
       expect(bad, "controls without a label").toEqual([]);
     });
 
-    test("Instagram links use makeupartist__robmorley, never the single-underscore spelling", async ({ page, rig }) => {
+    // 5 Dec 2026: Rob changed his handle to ONE underscore. The two-underscore profile is gone
+    // ("Profile isn't available", checked 6 Dec 2026), so any link to it is a dead end for a client.
+    test("Instagram links use makeupartist_robmorley (one underscore), never the old two-underscore handle", async ({ page, rig }) => {
       expectFailure(design, "instagram");
       await open(page, `/${design}/`, rig);
       const links = await page.evaluate(() =>
         [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href"))
           .filter((h) => /instagram\.com|ig\.me/i.test(h))
       );
-      for (const href of links) expect(href, href).toContain("makeupartist__robmorley");
+      for (const href of links) expect(href, href).toMatch(/makeupartist_robmorley(?![a-z0-9_])/);
       const rendered = await page.evaluate(() => document.documentElement.outerHTML + "\n" + document.body.innerText);
-      expect(rendered).not.toMatch(/makeupartist_robmorley/);
+      expect(rendered).not.toMatch(/makeupartist__robmorley/);
       const source = fs.readFileSync(path.join(SITE, design, "index.html"), "utf8");
-      expect(source).not.toMatch(/makeupartist_robmorley/);
+      expect(source).not.toMatch(/makeupartist__robmorley/);
     });
 
     test("visible text has no email addresses", async ({ page, rig }) => {

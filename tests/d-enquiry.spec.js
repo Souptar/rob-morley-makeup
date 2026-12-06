@@ -1,8 +1,8 @@
 // Design D: enquiry form, Instagram handle, Send to Rob, Copy & open Instagram.
 const { test, expect } = require("./fixtures");
 
-const IG_URL = "https://ig.me/m/makeupartist__robmorley";
-const IG_TAB = "makeupartist__robmorley";
+const IG_URL = "https://ig.me/m/makeupartist_robmorley"; // one underscore since 5 Dec 2026
+const IG_TAB = "makeupartist_robmorley";
 
 function isoDaysAhead(n) {
   const d = new Date(Date.now() + n * 86400000);
@@ -178,7 +178,7 @@ test.describe("Send to Rob", () => {
     await page.locator("#wa-send").click();
     const status = page.locator("#send-status");
     await expect(status).toContainText("Sent.");
-    await expect(status).toContainText("@makeupartist__robmorley");
+    await expect(status).toContainText("@makeupartist_robmorley");
     await expect(status).toContainText(/message requests/i);
     await expect(status).toContainText(/Instagram/);
     await expect(page.locator("#wa-send")).toBeDisabled();

@@ -15,7 +15,7 @@ The site is plain static HTML on GitHub Pages. Each design lives in its own fold
 ## Content rules
 - Never invent prices, reviews, testimonials, client names, phone numbers, email addresses or credentials. Prices say "Price on enquiry" until Rob gives real ones. Only use credits in BRIEF.md or that Rob states himself (FEEDBACK.md).
 - Never publish Rob's phone number or any email address.
-- Booking: service, date, time of day, number of faces, name, contact, notes. The last step builds the enquiry text with a Copy button and a link to https://ig.me/m/makeupartist__robmorley. A quiet note says live online booking can be switched on later.
+- Booking: service, date, time of day, number of faces, name, contact, notes. The last step builds the enquiry text with a Copy button and a link to https://ig.me/m/makeupartist_robmorley. A quiet note says live online booking can be switched on later.
 - Copy: warm, short sentences, Irish/UK spelling (colour, enquiry), written for a woman in Cork booking her wedding or a night out. No em-dash asides.
 
 ## Taste

@@ -7,7 +7,7 @@ Rob's answers are in BRIEF.md. Designs A, B and C were the first round.
 "I like what you have done with the website I want the tones to be a bit more muted and to make it look a little bit more luxury currently it looks semi cheap to me. I would also love for there to be a video used as background imagery instead of just basic block colours make the text look more italic and whimsical. I like the [sections] for the different categories in the website and reduce harshness around images more blend please make one more website with these prompts"
 
 ## 02 December 2026 02:29: job for folder d/
-New version (D) of Rob Morley's makeup artist website (freelance makeup artist, Cork; Instagram @makeupartist__robmorley, note the double underscore: https://www.instagram.com/makeupartist__robmorley). Rob asked for it to be built now, so it uses Monty's recommended picks.
+New version (D) of Rob Morley's makeup artist website (freelance makeup artist, Cork; Instagram @makeupartist_robmorley, one underscore since 5 December 2026: https://www.instagram.com/makeupartist_robmorley). Rob asked for it to be built now, so it uses Monty's recommended picks.
 
 Rob's feedback on round one, in his words: "I want the tones to be a bit more muted and to make it look a little bit more luxury, currently it looks semi cheap to me. I would also love for there to be a video used as background imagery instead of just basic block colours, make the text look more italic and whimsical. I like the [sections] for the different categories in the website and reduce harshness around images, more blend."
 
@@ -22,7 +22,7 @@ Brief:
 - Booking: same as now, an enquiry that goes to Instagram DMs (service, date, details), styled to match. Prices show "Price on enquiry". No phone number or email address on the site; no invented reviews or credentials.
 
 ## 02 December 2026 05:16: job for folder e/
-Build a NEW version E of Rob Morley's makeup artist website. Rob is a freelance makeup artist in Cork. His Instagram is @makeupartist__robmorley (note the double underscore): https://www.instagram.com/makeupartist__robmorley. Use design D (https://souptar.github.io/rob-morley-makeup/d/) as the starting point. Leave D completely unchanged.
+Build a NEW version E of Rob Morley's makeup artist website. Rob is a freelance makeup artist in Cork. His Instagram is @makeupartist_robmorley (one underscore since 5 December 2026): https://www.instagram.com/makeupartist_robmorley. Use design D (https://souptar.github.io/rob-morley-makeup/d/) as the starting point. Leave D completely unchanged.
 
 Rob's feedback on D, in his words: "Can we redo version D and not use the colour white at all. It also looks like someone died so could we not do that." And: "funeral vibes coming from the burst fade that's coming from the edge of the photos and videos and the grey haze. You choose what to replace the white with it just looks basic and not luxury it lacks style."
 
@@ -44,7 +44,7 @@ Keep from D:
 Do not put any phone number or email address on the site. Name it "Rob Morley Golden Hour" or similar.
 
 ## 02 December 2026 05:27: job for folder f/
-Build a NEW version F of Rob Morley's makeup artist website. Rob is a freelance makeup artist in Cork, Ireland. His Instagram is @makeupartist__robmorley (note the double underscore): https://www.instagram.com/makeupartist__robmorley. Leave designs A to E completely unchanged.
+Build a NEW version F of Rob Morley's makeup artist website. Rob is a freelance makeup artist in Cork, Ireland. His Instagram is @makeupartist_robmorley (one underscore since 5 December 2026): https://www.instagram.com/makeupartist_robmorley. Leave designs A to E completely unchanged.
 
 Rob's request, in his words: "Version f can we scrap all my ideas and you show me what you think the most successful Makeup artist website would look like." So this is a fresh design that does NOT have to build on A to E or follow his earlier palette and lettering ideas. Use Monty's picks below.
 

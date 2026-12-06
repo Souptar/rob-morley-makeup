@@ -1,4 +1,4 @@
-# Media library (Rob's own Instagram, @makeupartist__robmorley)
+# Media library (Rob's own Instagram, @makeupartist_robmorley)
 
 Paths are relative to the site root. A page inside a design folder (for example `d/index.html`) refers to them as `../media/...`.
 Videos: `media/v/<code>.mp4` (540px wide, first 15 seconds, no sound) with `media/v/<code>_poster.jpg`. Images: `media/img/<code>.jpg` or `<code>_<n>.jpg`, up to 1100px. Before/after stills: `media/ba/<code>_before.jpg` and `_after.jpg` (only DP8wm8EDC3Z is a confirmed bare-skin-to-finished pair).

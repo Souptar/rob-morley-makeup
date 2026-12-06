@@ -1,7 +1,7 @@
 # Rob Morley: website brief
 
 ## The client
-- Robert Morley, freelance makeup artist, Cork, Ireland. Instagram: @makeupartist__robmorley (two underscores), https://www.instagram.com/makeupartist__robmorley/
+- Robert Morley, freelance makeup artist, Cork, Ireland. Instagram: @makeupartist_robmorley (ONE underscore since 5 December 2026; the old two-underscore profile is gone), https://www.instagram.com/makeupartist_robmorley/
 - Instagram bio: "Freelance makeup artist / Dm for booking enquiries / Vctc qualified makeup artist / Cork, Ireland". 536 followers.
 - Real credentials (from his own captions, OK to use):
   - Bobbi Brown x Erdem SS24 show, London Fashion Week, September 2023 (on the makeup team). He was picked for it with a look that reimagined one from the Veronica Beard AW show ("The look that got me to London Fashion Week").
@@ -22,7 +22,7 @@ So: the site's job is to get someone in Cork to book Rob. Every design must:
 - Be clean and minimal, easy to navigate, with a palette built from foundation shades (porcelain, ivory, sand, honey, caramel, toffee, mocha, espresso; the range across skin tones is part of the point).
 - Feature process / before-and-after video prominently.
 - List his five services: Bridal, Wedding guest, Night-out glam, 1-to-1 makeover, 1-to-1 makeup lesson.
-- Include a booking flow on the site (pick service, date, time window, number of faces, name, contact, notes). A static page cannot store bookings, so the final step builds the enquiry text, shows it, offers a Copy button, and links to Rob's Instagram DMs (https://ig.me/m/makeupartist__robmorley) to paste it. Make it feel like a real booking system. Add a small, quiet note that live online booking can be switched on later.
+- Include a booking flow on the site (pick service, date, time window, number of faces, name, contact, notes). A static page cannot store bookings, so the final step builds the enquiry text, shows it, offers a Copy button, and links to Rob's Instagram DMs (https://ig.me/m/makeupartist_robmorley) to paste it. Make it feel like a real booking system. Add a small, quiet note that live online booking can be switched on later.
 - Link to his Instagram.
 - Never invent prices, reviews, testimonials, client names, phone numbers or email addresses. Where a price would go, write "Price on enquiry" or "From €— (to confirm)". No fake quotes. Captions and credits listed above are real and can be used.
 - Do not publish Rob's phone number.
