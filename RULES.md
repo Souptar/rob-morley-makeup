@@ -15,7 +15,7 @@ The site is plain static HTML on GitHub Pages. Each design lives in its own fold
 ## Content rules
 - Never invent prices, reviews, testimonials, client names, phone numbers, email addresses or credentials. Prices say "Price on enquiry" until Rob gives real ones. Only use credits in BRIEF.md or that Rob states himself (FEEDBACK.md).
 - Never publish Rob's phone number or any email address.
-- Booking: service, date, time of day, number of faces, name, contact, notes. The last step builds the enquiry text with a Copy button and a link to https://ig.me/m/makeupartist_robmorley. A quiet note says live online booking can be switched on later.
+- Booking: use design D's booking section (#enquire) as the contract: same steps, ids, names, classes, button labels and status messages, restyled to the design. Fields: service, date, time of day, number of faces, name, Instagram handle (optional), phone or email, where, notes. The last step builds the enquiry text and offers "Send to Rob" (the main button: POSTs to https://tunes.jamesjoy.ie/rob-enquiry, which reaches Rob straight away) and "Copy & open Instagram" (secondary, https://ig.me/m/makeupartist_robmorley). Never mention WhatsApp on the page. tests/d-enquiry.spec.js checks every design that has a #wa-send button.
 - Copy: warm, short sentences, Irish/UK spelling (colour, enquiry), written for a woman in Cork booking her wedding or a night out. No em-dash asides.
 
 ## Taste

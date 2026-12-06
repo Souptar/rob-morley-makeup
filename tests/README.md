@@ -11,7 +11,8 @@ It starts a local server on a free port, runs the tests, stops the server and ex
 non-zero if anything fails. Run it from any directory. Playwright is installed once
 into `rob-lane/.test-env` (outside `site/`, so it is never published).
 
-- `d-enquiry.spec.js`: design D's enquiry form, Send to Rob, Copy & open Instagram.
+- `d-enquiry.spec.js`: the enquiry form, Send to Rob, Copy & open Instagram. Runs for design D and
+  every other design with a `#wa-send` button, which must follow D's markup contract.
 - `generic.spec.js`: every design at 390px and 1280px (no console errors, no overflow,
   labels, Instagram spelling, no emails). Known failures in other designs are listed in
   `EXPECTED_FAILURES` with the reason.
