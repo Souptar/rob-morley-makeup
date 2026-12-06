@@ -143,8 +143,8 @@ h2 em,h1 em{font-style:italic;font-weight:400;color:var(--gold2)}
   .grid[data-filter="all"] .feat .frame{flex:1;aspect-ratio:auto;min-height:0}
   .grid[data-filter="all"] .feat .frame img{position:absolute;inset:0}
 }
-.chip{position:absolute;left:8px;top:8px;background:var(--bg);color:var(--fg);font-size:9.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:5px 7px;border-radius:2px;line-height:1.3}
-.chip.ba{color:var(--gold2)}
+.frame .chip{position:absolute;left:8px;top:8px;background:var(--bg);color:var(--fg);font-size:9.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;padding:5px 7px;border-radius:2px;line-height:1.3}
+.frame .chip.ba{color:var(--gold2)}
 .tile figcaption{padding-top:12px;font-family:var(--serif);font-size:clamp(15px,1.5vw,18px);line-height:1.3}
 .tile figcaption .cat{display:block;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -167,7 +167,7 @@ h2 em,h1 em{font-style:italic;font-weight:400;color:var(--gold2)}
 .ba-cap{text-align:center;margin:14px 0 0;font-size:13px;color:var(--fg2)}
 
 /* services */
-.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+ul.svc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .svc li{display:grid;gap:12px;padding:30px 0;border-bottom:1px solid var(--line)}
 .svc .n{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px}
 .svc h3{font-size:clamp(30px,3.6vw,46px);line-height:1.05}
@@ -199,38 +199,82 @@ h2 em,h1 em{font-style:italic;font-weight:400;color:var(--gold2)}
 @media (min-width:960px){.enq .wrap{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:90px;align-items:start}}
 .enq h2{margin:22px 0 24px}
 .enq-side p{margin:0 0 16px;color:var(--fg2);max-width:40ch}
-.panel{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,4vw,44px)}
-.prog{list-style:none;margin:0 0 30px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.prog li{font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--fg2);padding-top:10px;border-top:2px solid var(--line)}
-.prog li.on{color:var(--fg);border-top-color:var(--gold)}
-.prog li.done{border-top-color:var(--gold);opacity:.7}
-fieldset{border:0;margin:0;padding:0;min-width:0}
-legend{font-family:var(--serif);font-size:clamp(26px,3vw,34px);line-height:1.15;margin-bottom:8px;padding:0}
-.step-sub{margin:0 0 24px;color:var(--fg2);font-size:15px}
-.opts{display:grid;gap:10px}
-@media (min-width:600px){.opts{grid-template-columns:1fr 1fr}}
-.opt{position:relative}
-.opt input{position:absolute;opacity:0;width:1px;height:1px}
-.opt label{display:block;height:100%;padding:16px 18px;border:1px solid var(--line);border-radius:2px;cursor:pointer;transition:border-color .25s,background .25s}
-.opt label b{display:block;font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.2}
-.opt label span{display:block;font-size:13px;color:var(--fg2);margin-top:3px}
-.opt input:checked+label{border-color:var(--gold);background:var(--bg3)}
-.opt input:focus-visible+label{outline:2px solid var(--gold2);outline-offset:2px}
-.opt.first{grid-column:1/-1}
-.fields{display:grid;gap:18px}
-@media (min-width:600px){.fields.two{grid-template-columns:1fr 1fr}}
-.f label{display:block;font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--fg2);margin-bottom:8px}
-.f input,.f select,.f textarea{width:100%;min-height:50px;background:var(--bg2);border:1px solid var(--line2);border-radius:2px;padding:12px 14px;font-size:16px;color:var(--fg);color-scheme:dark}
-.f textarea{min-height:110px;resize:vertical;line-height:1.5}
-.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 1px var(--gold2)}
-.f .hint{font-size:12.5px;color:var(--fg2);margin-top:6px}
-.f.wide{grid-column:1/-1}
-.step-nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:30px}
-.err{color:#e2a98f;font-size:14px;margin:16px 0 0;min-height:1em}
-#enq-msg{min-height:250px;font-size:14.5px;background:var(--bg2)}
-.done-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
-.copied{font-size:13px;color:var(--gold2);margin:12px 0 0;min-height:1.4em}
-.quiet{margin:26px 0 0;font-size:12.5px;color:var(--fg2);border-top:1px solid var(--line);padding-top:16px}
+.vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.book{--porcelain:#ecd9c6;--rose:#d9a99a;--sand:#c9a27c;--taupe:#a07a5c;--mocha-w:#6e4a35;position:relative;background:var(--bg);border:1px solid var(--line);border-top:1px solid var(--gold);border-radius:var(--r);padding:clamp(22px,4vw,48px);min-width:0}
+.book .link-btn{all:unset;cursor:pointer;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--fg2);border-bottom:1px solid var(--line2);padding-bottom:3px;transition:color .25s,border-color .25s}
+.book .link-btn:hover{color:var(--gold2);border-bottom-color:var(--gold)}
+.book .link-btn:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.progress{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.progress button{all:unset;box-sizing:border-box;display:block;width:100%;padding:10px 0 0;border-top:2px solid var(--line);font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--fg2);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s,border-color .3s}
+@media (max-width:559.98px){.progress button{letter-spacing:.06em;font-size:10px}}
+.progress button:disabled{cursor:default;opacity:.45}
+.progress button[aria-current="step"]{border-top-color:var(--gold2);color:var(--fg)}
+.progress button.done{border-top-color:var(--gold);color:var(--fg2)}
+.progress button:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.step{border:0;margin:0;padding:0;min-width:0}
+.step:not([hidden]){animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+.step-title{float:left;width:100%;padding:0;font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.2vw,38px);line-height:1.1;letter-spacing:-.01em;margin-bottom:22px}
+.step-title+*{clear:both}
+.step-title:focus{outline:none}
+.svc-list{display:grid;border-top:1px solid var(--line)}
+.svc-radio,.chip-radio{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.svc-list .svc{display:grid;grid-template-columns:18px minmax(0,1fr) auto;column-gap:16px;row-gap:2px;align-items:center;padding:18px 10px 18px 4px;border-bottom:1px solid var(--line);cursor:pointer;transition:background-color .3s}
+.svc-list .svc:hover{background:var(--bg2)}
+.dot{display:inline-block;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(20,14,11,.25)}
+.svc-list .svc .dot{width:18px;height:18px;transition:box-shadow .3s}
+.svc-name{font-family:var(--serif);font-size:clamp(20px,2vw,24px);line-height:1.15}
+.svc-note{grid-column:2;font-size:13.5px;color:var(--fg2)}
+.svc-price{grid-column:3;grid-row:1/span 2;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);text-align:right;line-height:1.5}
+.svc-radio:checked+.svc,.svc-radio:checked+.svc:hover{background:var(--bg3);box-shadow:inset 2px 0 0 var(--gold)}
+.svc-radio:checked+.svc .svc-name{font-style:italic;color:var(--gold2)}
+.svc-radio:checked+.svc .dot{box-shadow:inset 0 0 0 1px rgba(20,14,11,.25),0 0 0 3px var(--bg3),0 0 0 4px var(--gold2)}
+.svc-radio:focus-visible+.svc{outline:2px solid var(--gold2);outline-offset:-2px}
+.field{margin-top:24px;display:grid;gap:8px;min-width:0}
+.field>label,.field>.label{display:block;font-family:var(--sans);font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--fg2)}
+.field>.label::before{content:none}
+.field .opt{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:300;color:var(--fg2);opacity:.85}
+.book .hint{margin:0;font-size:13px;color:var(--fg2)}
+.book input[type=date],.book input[type=text],.book input[type=number],.book textarea{width:100%;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line2);border-radius:0;padding:10px 2px;font-size:17px;line-height:1.35;color:var(--fg);color-scheme:dark;transition:border-color .3s}
+.book input:hover,.book textarea:hover{border-bottom-color:var(--gold)}
+.book input:focus-visible,.book textarea:focus-visible{outline:none;border-bottom:1px solid var(--gold2);box-shadow:0 1px 0 0 var(--gold2)}
+.book input[aria-invalid="true"]{border-bottom-color:#e2a98f}
+.book textarea{resize:vertical;min-height:90px}
+.book ::placeholder{color:#8c7c69;opacity:1}
+.book input[type=date]{accent-color:var(--gold);min-height:46px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:560px){.chips{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.chip{display:block;padding:12px 14px;border:1px solid var(--line2);border-radius:2px;cursor:pointer;font-family:var(--serif);font-size:19px;line-height:1.15;transition:background-color .3s,border-color .3s,color .3s}
+.chip small{display:block;font-family:var(--sans);font-size:11.5px;letter-spacing:.04em;color:var(--fg2);margin-top:3px}
+.chip:hover{border-color:var(--gold)}
+.chip-radio:checked+.chip{background:var(--gold);border-color:var(--gold);color:#1a120d}
+.chip-radio:checked+.chip small{color:#3a2a1e}
+.chip-radio:focus-visible+.chip{outline:2px solid var(--gold2);outline-offset:2px}
+.stepper{display:inline-grid;grid-template-columns:46px 64px 46px;align-items:center;width:max-content;border:1px solid var(--line2);border-radius:2px;overflow:hidden}
+.stepper button{border:0;background:transparent;color:var(--fg);cursor:pointer;display:grid;place-items:center;height:46px}
+.stepper button:hover:not(:disabled){background:var(--bg3);color:var(--gold2)}
+.stepper button:disabled{opacity:.35;cursor:default}
+.stepper button:focus-visible{outline-offset:-3px}
+.book .stepper input{border:0;border-inline:1px solid var(--line);text-align:center;padding:0;height:46px;font-family:var(--serif);font-size:22px;-moz-appearance:textfield;appearance:textfield}
+.book .stepper input:focus-visible{box-shadow:none;outline:2px solid var(--gold2);outline-offset:-2px}
+.stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.stepper input:disabled{color:var(--fg2)}
+.err{margin:16px 0 0;font-size:14px;color:#e2a98f}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:30px;flex-wrap:wrap}
+.ticket{position:relative;border-radius:var(--r);background:var(--bg2);border:1px solid var(--line)}
+.ticket::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:linear-gradient(90deg,var(--porcelain),var(--rose),var(--sand),var(--taupe),var(--mocha-w))}
+.book .ticket textarea{border:0;background:transparent;min-height:240px;overflow:hidden;padding:24px 20px 18px;font-size:15px;line-height:1.7;resize:none}
+.book .ticket textarea:focus-visible{box-shadow:none;outline:2px solid var(--gold2);outline-offset:-2px}
+.send-instructions{margin:18px 0 0;font-size:14.5px;color:var(--fg2)}
+.send-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.send-row .btn{flex:1 1 190px;padding-inline:14px;text-align:center}
+.send-row :is(a,button){touch-action:manipulation}
+.send-row .btn:disabled{opacity:.55;cursor:default}
+.send-row .btn:disabled:hover{background:var(--gold);border-color:var(--gold)}
+.status{min-height:22px;margin:14px 0 0;font-size:14px;color:var(--gold2)}
+.book .send-help{margin:12px 0 0}
+.send-help a{color:var(--fg)}
+.book .send-help .link-btn{text-transform:none;letter-spacing:0;font-size:13px;font-weight:400;color:var(--fg);border-bottom-color:var(--gold)}
+.quiet{margin:30px 0 0;font-size:12.5px;color:var(--fg2);border-top:1px solid var(--line);padding-top:16px}
 
 /* instagram */
 .ig{padding:clamp(80px,10vw,130px) 0 clamp(70px,8vw,110px)}
@@ -496,31 +540,31 @@ legend{font-family:var(--serif);font-size:clamp(26px,3vw,34px);line-height:1.15;
           <span class="n">01</span>
           <h3>Bridal</h3>
           <p>Skin that looks like you on your best day, and lasts from the first look to the last dance. We talk it through properly first, so the morning itself feels calm. Your bridal party can be added.</p>
-          <div class="meta"><span class="price">Price on enquiry</span><button class="btn ghost" type="button" data-service="Bridal">Enquire</button></div>
+          <div class="meta"><span class="price">Price on enquiry</span><button class="btn ghost" type="button" data-book="bridal">Enquire</button></div>
         </li>
         <li>
           <span class="n">02</span>
           <h3>Night-out Glam</h3>
           <p>Full glam for birthdays, debs, date nights and nights out. Sunset eyes, soft smoke or bronzed and glowing, built to hold up all night.</p>
-          <div class="meta"><span class="price">Price on enquiry</span><button class="btn ghost" type="button" data-service="Night-out Glam">Enquire</button></div>
+          <div class="meta"><span class="price">Price on enquiry</span><button class="btn ghost" type="button" data-book="night">Enquire</button></div>
         </li>
         <li>
           <span class="n">03</span>
           <h3>Wedding Guests</h3>
           <p>Polished, photo-ready makeup that sits beautifully beside the bride and lasts through the speeches. Come on your own or bring the family.</p>
-          <div class="meta"><span class="price">Price on enquiry</span><button class="btn ghost" type="button" data-service="Wedding Guest">Enquire</button></div>
+          <div class="meta"><span class="price">Price on enquiry</span><button class="btn ghost" type="button" data-book="guest">Enquire</button></div>
         </li>
         <li>
           <span class="n">04</span>
           <h3>1-to-1 Makeover</h3>
           <p>A full new look on you, with a chat about what was used and why. Lovely before a big event, or when you simply fancy a change.</p>
-          <div class="meta"><span class="price">Price on enquiry</span><button class="btn ghost" type="button" data-service="1-to-1 Makeover">Enquire</button></div>
+          <div class="meta"><span class="price">Price on enquiry</span><button class="btn ghost" type="button" data-book="makeover">Enquire</button></div>
         </li>
         <li>
           <span class="n">05</span>
           <h3>1-to-1 Makeup Lesson</h3>
           <p>One-to-one time with your own makeup bag. Learn skin prep, a base that suits you, and the few steps that make the biggest difference.</p>
-          <div class="meta"><span class="price">Price on enquiry</span><button class="btn ghost" type="button" data-service="1-to-1 Makeup Lesson">Enquire</button></div>
+          <div class="meta"><span class="price">Price on enquiry</span><button class="btn ghost" type="button" data-book="lesson">Enquire</button></div>
         </li>
       </ul>
     </div>
@@ -560,80 +604,122 @@ legend{font-family:var(--serif);font-size:clamp(26px,3vw,34px);line-height:1.15;
       <div class="enq-side">
         <p class="label">05 · Enquire</p>
         <h2 id="enq-h">Tell me about <em>your day</em></h2>
-        <p>Four quick steps. At the end your message is written for you, ready to send to me on Instagram.</p>
+        <p>Four quick steps. At the end your message is written for you, ready to send straight to me or on Instagram.</p>
         <p>Brides, it helps to enquire early, especially for summer Saturdays.</p>
       </div>
 
-      <div class="panel">
-        <ol class="prog" id="prog" aria-label="Enquiry progress">
-          <li class="on">Service</li>
-          <li>The day</li>
-          <li>You</li>
-          <li>Send</li>
+      <div class="book">
+        <ol class="progress" aria-label="Enquiry steps">
+          <li><button type="button" data-go="0" aria-current="step">1 Occasion</button></li>
+          <li><button type="button" data-go="1" disabled>2 When</button></li>
+          <li><button type="button" data-go="2" disabled>3 You</button></li>
+          <li><button type="button" data-go="3" disabled>4 Send</button></li>
         </ol>
 
-        <form id="enq-form" novalidate>
-          <fieldset class="step" data-step="1">
-            <legend tabindex="-1">What are you booking?</legend>
-            <p class="step-sub">Choose one. You can mention anything else in your notes.</p>
-            <div class="opts">
-              <div class="opt first"><input type="radio" name="service" id="s-bridal" value="Bridal" checked><label for="s-bridal"><b>Bridal</b><span>You, and your bridal party if you like</span></label></div>
-              <div class="opt"><input type="radio" name="service" id="s-glam" value="Night-out Glam"><label for="s-glam"><b>Night-out Glam</b><span>Birthdays, debs, nights out</span></label></div>
-              <div class="opt"><input type="radio" name="service" id="s-guest" value="Wedding Guest"><label for="s-guest"><b>Wedding Guest</b><span>Polished and photo-ready</span></label></div>
-              <div class="opt"><input type="radio" name="service" id="s-makeover" value="1-to-1 Makeover"><label for="s-makeover"><b>1-to-1 Makeover</b><span>A full new look</span></label></div>
-              <div class="opt"><input type="radio" name="service" id="s-lesson" value="1-to-1 Makeup Lesson"><label for="s-lesson"><b>1-to-1 Lesson</b><span>Learn it on your own face</span></label></div>
+        <form id="bk" novalidate>
+          <fieldset class="step" data-step="0">
+            <legend class="step-title" tabindex="-1">What's the occasion?</legend>
+            <div class="svc-list">
+              <input class="svc-radio" type="radio" name="service" id="svc-bridal" value="bridal">
+              <label class="svc" for="svc-bridal"><span class="dot" style="background:var(--porcelain)" aria-hidden="true"></span><span class="svc-name">Bridal</span><span class="svc-price">Price on<br>enquiry</span><span class="svc-note">You, and your party if you like</span></label>
+              <input class="svc-radio" type="radio" name="service" id="svc-night" value="night">
+              <label class="svc" for="svc-night"><span class="dot" style="background:var(--rose)" aria-hidden="true"></span><span class="svc-name">Night-out glam</span><span class="svc-price">Price on<br>enquiry</span><span class="svc-note">Birthdays, debs, date night</span></label>
+              <input class="svc-radio" type="radio" name="service" id="svc-guest" value="guest">
+              <label class="svc" for="svc-guest"><span class="dot" style="background:var(--sand)" aria-hidden="true"></span><span class="svc-name">Wedding guest</span><span class="svc-price">Price on<br>enquiry</span><span class="svc-note">Polished glam for the big day</span></label>
+              <input class="svc-radio" type="radio" name="service" id="svc-makeover" value="makeover">
+              <label class="svc" for="svc-makeover"><span class="dot" style="background:var(--taupe)" aria-hidden="true"></span><span class="svc-name">1-to-1 makeover</span><span class="svc-price">Price on<br>enquiry</span><span class="svc-note">Time in the chair, just you</span></label>
+              <input class="svc-radio" type="radio" name="service" id="svc-lesson" value="lesson">
+              <label class="svc" for="svc-lesson"><span class="dot" style="background:var(--mocha-w)" aria-hidden="true"></span><span class="svc-name">1-to-1 makeup lesson</span><span class="svc-price">Price on<br>enquiry</span><span class="svc-note">Learn to do it yourself</span></label>
             </div>
-            <div class="step-nav"><span></span><button class="btn" type="button" data-next>Continue</button></div>
+            <p class="err" id="err-0" role="alert" hidden></p>
+            <div class="actions">
+              <span></span>
+              <button type="submit" class="btn">Choose a date <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="1" hidden>
+            <legend class="step-title" tabindex="-1">When, and for how many?</legend>
+            <div class="field">
+              <label for="bk-date">Date</label>
+              <input type="date" id="bk-date" name="date" required>
+            </div>
+            <div class="field" role="radiogroup" aria-labelledby="win-label">
+              <span class="label" id="win-label">Time of day</span>
+              <div class="chips">
+                <input class="chip-radio" type="radio" name="window" id="win-early" value="Early, before 9am"><label class="chip" for="win-early">Early<small>before 9am</small></label>
+                <input class="chip-radio" type="radio" name="window" id="win-morning" value="Morning, 9am to 12pm"><label class="chip" for="win-morning">Morning<small>9am to 12pm</small></label>
+                <input class="chip-radio" type="radio" name="window" id="win-afternoon" value="Afternoon, 12pm to 5pm"><label class="chip" for="win-afternoon">Afternoon<small>12pm to 5pm</small></label>
+                <input class="chip-radio" type="radio" name="window" id="win-evening" value="Evening, after 5pm"><label class="chip" for="win-evening">Evening<small>after 5pm</small></label>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bk-faces" id="faces-label">Number of faces</label>
+              <div class="stepper">
+                <button type="button" id="faces-minus" aria-label="One fewer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <input type="number" id="bk-faces" name="faces" inputmode="numeric" min="1" max="15" value="1">
+                <button type="button" id="faces-plus" aria-label="One more"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+              </div>
+              <p class="hint" id="faces-hint">Including yourself.</p>
+            </div>
+            <p class="err" id="err-1" role="alert" hidden></p>
+            <div class="actions">
+              <button type="button" class="link-btn" data-back>Back</button>
+              <button type="submit" class="btn">Your details <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
           </fieldset>
 
           <fieldset class="step" data-step="2" hidden>
-            <legend tabindex="-1" id="day-legend">Your wedding day</legend>
-            <p class="step-sub">Rough details are fine. Rob will confirm everything with you.</p>
-            <div class="fields two">
-              <div class="f"><label for="f-date">Date</label><input type="date" id="f-date" name="date"><p class="hint">Leave blank if it isn't fixed yet.</p></div>
-              <div class="f"><label for="f-time">Time of day</label>
-                <select id="f-time" name="time">
-                  <option value="">Choose a time</option>
-                  <option>Early morning (before 9am)</option>
-                  <option>Morning</option>
-                  <option>Afternoon</option>
-                  <option>Evening</option>
-                  <option>Not sure yet</option>
-                </select>
-              </div>
-              <div class="f"><label for="f-venue">Venue or location</label><input type="text" id="f-venue" name="venue" autocomplete="off" placeholder="e.g. Kinsale, or the hotel name"></div>
-              <div class="f"><label for="f-faces" id="faces-label">Bridal party size (faces)</label><input type="number" id="f-faces" name="faces" min="1" max="30" value="1" inputmode="numeric"><p class="hint" id="faces-hint">Including you.</p></div>
+            <legend class="step-title" tabindex="-1">A little about you</legend>
+            <div class="field">
+              <label for="bk-name">Your name</label>
+              <input type="text" id="bk-name" name="name" autocomplete="name" maxlength="80" required>
             </div>
-            <p class="err" id="err-2" aria-live="polite"></p>
-            <div class="step-nav"><button class="btn ghost" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
+            <div class="field">
+              <label for="bk-instagram">Your Instagram handle <span class="opt">(optional)</span></label>
+              <input type="text" id="bk-instagram" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="@yourname" aria-describedby="reach-hint">
+            </div>
+            <div class="field">
+              <label for="bk-contact">Phone or email <span class="opt">(optional)</span></label>
+              <input type="text" id="bk-contact" name="contact" autocomplete="off" maxlength="120" placeholder="So Rob can reply" aria-describedby="reach-hint">
+              <p class="hint" id="reach-hint">Add your Instagram handle, or a phone or email. Either is enough.</p>
+            </div>
+            <div class="field">
+              <label for="bk-where">Where you'll be getting ready <span class="opt">(optional)</span></label>
+              <input type="text" id="bk-where" name="where" maxlength="140" placeholder="Town, venue or hotel">
+            </div>
+            <div class="field">
+              <label for="bk-notes">Anything else <span class="opt">(optional)</span></label>
+              <textarea id="bk-notes" name="notes" rows="3" maxlength="600" placeholder="The look you’re after"></textarea>
+            </div>
+            <p class="err" id="err-2" role="alert" hidden></p>
+            <div class="actions">
+              <button type="button" class="link-btn" data-back>Back</button>
+              <button type="submit" class="btn">Build my enquiry <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            </div>
           </fieldset>
 
           <fieldset class="step" data-step="3" hidden>
-            <legend tabindex="-1">A little about you</legend>
-            <p class="step-sub">So Rob knows who he's chatting to.</p>
-            <div class="fields two">
-              <div class="f"><label for="f-name">Your name</label><input type="text" id="f-name" name="name" autocomplete="name" required></div>
-              <div class="f"><label for="f-contact">Your Instagram handle</label><input type="text" id="f-contact" name="contact" autocomplete="off" placeholder="@yourname"><p class="hint">Or another way you'd like Rob to reply.</p></div>
-              <div class="f wide"><label for="f-notes">Notes</label><textarea id="f-notes" name="notes" placeholder="The look you love, skin type, ceremony time, anything at all"></textarea></div>
+            <legend class="step-title" tabindex="-1">Your enquiry is ready</legend>
+            <div class="field" style="margin-top:0">
+              <label for="bk-summary" class="vh">Enquiry text</label>
+              <div class="ticket"><textarea id="bk-summary" readonly></textarea></div>
             </div>
-            <p class="err" id="err-3" aria-live="polite"></p>
-            <div class="step-nav"><button class="btn ghost" type="button" data-back>Back</button><button class="btn" type="button" data-next>Write my message</button></div>
-          </fieldset>
-
-          <fieldset class="step" data-step="4" hidden>
-            <legend tabindex="-1">Your message is ready</legend>
-            <p class="step-sub">Copy it, open Instagram, and paste it into a message to Rob. You can edit it here first.</p>
-            <div class="f"><label for="enq-msg">Your enquiry</label><textarea id="enq-msg" name="message"></textarea></div>
-            <div class="done-actions">
-              <button class="btn" type="button" id="copy-btn">Copy message</button>
-              <a class="btn ghost" id="dm-link" href="https://ig.me/m/makeupartist_robmorley" target="_blank" rel="noopener">Open Instagram DMs</a>
+            <p class="send-instructions">Send to Rob delivers it straight to him. Or copy it and message Rob on Instagram.</p>
+            <div class="send-row">
+              <button type="button" class="btn" id="wa-send">Send to Rob</button>
+              <a class="btn ghost" id="ig-send" href="https://ig.me/m/makeupartist_robmorley" target="_blank" rel="noopener">Copy &amp; open Instagram</a>
             </div>
-            <p class="copied" id="copied" aria-live="polite"></p>
-            <div class="step-nav"><button class="btn ghost" type="button" data-back>Back</button><button class="tlink" type="button" id="restart" style="background:none;border-top:0;border-left:0;border-right:0;cursor:pointer">Start again</button></div>
+            <p class="status" id="send-status" role="status" aria-live="polite"></p>
+            <p class="hint send-help"><button type="button" class="link-btn" id="copy-btn">Copy only</button>. On Instagram Web, open <a href="https://www.instagram.com/makeupartist_robmorley/" target="_blank" rel="noopener">Rob’s Instagram profile</a> and choose Message.</p>
+            <div class="actions" style="margin-top:10px">
+              <button type="button" class="link-btn" data-back>Edit details</button>
+              <button type="button" class="link-btn" id="start-over">Start a new enquiry</button>
+            </div>
           </fieldset>
         </form>
 
-        <p class="quiet">Enquiries go through Instagram for now. Live online booking can be switched on later.</p>
+        <p class="quiet">Rob will reply to confirm availability. Live online booking can be switched on later.</p>
       </div>
     </div>
   </section>
@@ -759,141 +845,336 @@ legend{font-family:var(--serif);font-size:clamp(26px,3vw,34px);line-height:1.15;
     setBA(range.value);
   }
 
-  /* enquiry */
-  var form = $('#enq-form');
+  /* booking (same contract as design D) */
+  var form = $("#bk");
   if (!form) return;
-  var steps = $$('.step', form), progItems = $$('#prog li'), current = 1;
-  var KEY = 'rm-f-enquiry';
-  var dateEl = $('#f-date'), timeEl = $('#f-time'), venueEl = $('#f-venue'), facesEl = $('#f-faces');
-  var nameEl = $('#f-name'), contactEl = $('#f-contact'), notesEl = $('#f-notes'), msgEl = $('#enq-msg');
+  var SERVICES = {
+    bridal:   { label: "Bridal", facesLabel: "Number of faces", hint: "You plus anyone in your party.", fixed: false },
+    night:    { label: "Night-out glam", facesLabel: "Number of faces", hint: "Including yourself.", fixed: false },
+    guest:    { label: "Wedding guest", facesLabel: "Number of faces", hint: "Including yourself.", fixed: false },
+    makeover: { label: "1-to-1 makeover", facesLabel: "Number of faces", hint: "One-to-one, so just you.", fixed: true },
+    lesson:   { label: "1-to-1 makeup lesson", facesLabel: "Number of people", hint: "One-to-one, so just you.", fixed: true }
+  };
+  var STORE = "rm-f-booking-v1";
 
-  try { var t = new Date(); t.setMinutes(t.getMinutes() - t.getTimezoneOffset()); dateEl.min = t.toISOString().slice(0,10); } catch(e){}
+  var steps = $$(".step", form);
+  var progressBtns = $$(".progress button");
+  var dateIn = $("#bk-date");
+  var facesIn = $("#bk-faces");
+  var minus = $("#faces-minus");
+  var plus = $("#faces-plus");
+  var summary = $("#bk-summary");
+  var status = $("#send-status");
+  var directSend = $("#wa-send");
+  var enquire = $("#enquire");
+  var current = 0, reached = 0;
+  var submissionId = "", sending = false, sent = false, sentMsg = "";
 
-  function service(){ var c = $('input[name="service"]:checked', form); return c ? c.value : 'Bridal'; }
-
-  function updateDayCopy(){
-    var s = service();
-    var legend = $('#day-legend'), fl = $('#faces-label'), fh = $('#faces-hint');
-    if (s === 'Bridal'){ legend.textContent = 'Your wedding day'; fl.textContent = 'Bridal party size (faces)'; fh.textContent = 'Including you.'; }
-    else if (s === 'Wedding Guest'){ legend.textContent = 'The wedding'; fl.textContent = 'Number of faces'; fh.textContent = 'Just you, or bring the family.'; }
-    else if (s === '1-to-1 Makeup Lesson'){ legend.textContent = 'Your lesson'; fl.textContent = 'Number of people'; fh.textContent = 'Lessons are usually just you.'; }
-    else { legend.textContent = 'The occasion'; fl.textContent = 'Number of faces'; fh.textContent = 'Just you, or friends too.'; }
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
+  function niceDate(iso) {
+    if (!iso) return "";
+    var d = new Date(iso + "T12:00:00");
+    if (isNaN(d)) return iso;
+    return d.toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+  function val(name) {
+    var el = form.elements[name];
+    if (!el) return "";
+    if (typeof RadioNodeList !== "undefined" && el instanceof RadioNodeList) return el.value || "";
+    return (el.value || "").trim();
+  }
+  function setRadio(name, v) { $$('input[name="' + name + '"]', form).forEach(function (r) { r.checked = (r.value === v); }); }
+  dateIn.min = todayISO();
 
-  function save(){
+  function bookingDetails() {
+    return {
+      service: val("service"), date: val("date"), window: val("window"), faces: clampFaces(),
+      name: val("name"), instagram: val("instagram"), contact: val("contact"), where: val("where"), notes: val("notes")
+    };
+  }
+  function save() {
     try {
-      localStorage.setItem(KEY, JSON.stringify({
-        service: service(), date: dateEl.value, time: timeEl.value, venue: venueEl.value,
-        faces: facesEl.value, name: nameEl.value, contact: contactEl.value, notes: notesEl.value
-      }));
-    } catch(e){}
+      localStorage.setItem(STORE, JSON.stringify({ ...bookingDetails(), submissionId: submissionId }));
+    } catch (e) { /* storage unavailable */ }
   }
-  function load(){
-    try {
-      var d = JSON.parse(localStorage.getItem(KEY) || 'null');
-      if (!d) return;
-      var r = $$('input[name="service"]', form).filter(function(i){ return i.value === d.service; })[0];
-      if (r) r.checked = true;
-      if (d.date && (!dateEl.min || d.date >= dateEl.min)) dateEl.value = d.date;
-      timeEl.value = d.time || ''; venueEl.value = d.venue || ''; facesEl.value = d.faces || '1';
-      nameEl.value = d.name || ''; contactEl.value = d.contact || ''; notesEl.value = d.notes || '';
-    } catch(e){}
+  function edited() {
+    submissionId = "";
+    sent = false;
+    sentMsg = "";
+    directSend.disabled = false;
+    save();
   }
-  load(); updateDayCopy();
-  form.addEventListener('input', save);
-  form.addEventListener('change', function(e){ if (e.target.name === 'service') updateDayCopy(); save(); });
-  form.addEventListener('submit', function(e){ e.preventDefault(); });
+  function restore() {
+    var d = null;
+    try { d = JSON.parse(localStorage.getItem(STORE) || "null"); } catch (e) { d = null; }
+    if (!d) return;
+    if (d.service && SERVICES[d.service]) setRadio("service", d.service);
+    if (d.date && d.date >= dateIn.min) dateIn.value = d.date;
+    if (d.window) setRadio("window", d.window);
+    if (d.faces) facesIn.value = d.faces;
+    ["name", "instagram", "contact", "where", "notes"].forEach(function (k) { if (d[k]) form.elements[k].value = d[k]; });
+    if (typeof d.submissionId === "string") submissionId = d.submissionId;
+  }
+  function clearStore() { try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ } }
 
-  function fmtDate(v){
-    if (!v) return 'Not fixed yet';
-    try { return new Date(v + 'T12:00:00').toLocaleDateString('en-IE', {weekday:'long', day:'numeric', month:'long', year:'numeric'}); }
-    catch(e){ return v; }
+  function clampFaces() {
+    var n = parseInt(facesIn.value, 10);
+    if (isNaN(n) || n < 1) n = 1;
+    if (n > 15) n = 15;
+    facesIn.value = n;
+    return n;
   }
-
-  function buildMsg(){
-    var s = service();
-    var faces = parseInt(facesEl.value, 10); if (!faces || faces < 1) faces = 1;
-    var lines = [
-      'Hi Rob, I would love to enquire about booking you.',
-      '',
-      'Service: ' + s,
-      'Date: ' + fmtDate(dateEl.value),
-      'Time of day: ' + (timeEl.value || 'Not sure yet'),
-      'Venue / location: ' + (venueEl.value.trim() || 'To confirm'),
-      (s === 'Bridal' ? 'Bridal party size: ' : 'Number of faces: ') + faces,
-      'Name: ' + nameEl.value.trim(),
-      'Best way to reply: ' + (contactEl.value.trim() || 'Here on Instagram')
-    ];
-    if (notesEl.value.trim()) lines.push('Notes: ' + notesEl.value.trim());
-    lines.push('', 'Sent from your website');
-    return lines.join('\n');
+  function syncFaces() {
+    var s = SERVICES[val("service")];
+    var fixed = !!(s && s.fixed);
+    $("#faces-label").textContent = s ? s.facesLabel : "Number of faces";
+    $("#faces-hint").textContent = s ? s.hint : "Including yourself.";
+    if (fixed) facesIn.value = 1;
+    facesIn.disabled = fixed;
+    var n = clampFaces();
+    minus.disabled = fixed || n <= 1;
+    plus.disabled = fixed || n >= 15;
   }
+  minus.addEventListener("click", function () { facesIn.value = clampFaces() - 1; syncFaces(); edited(); });
+  plus.addEventListener("click", function () { facesIn.value = clampFaces() + 1; syncFaces(); edited(); });
+  facesIn.addEventListener("change", function () { syncFaces(); });
 
-  function show(n, focus){
-    current = n;
-    steps.forEach(function(st){ st.hidden = Number(st.getAttribute('data-step')) !== n; });
-    progItems.forEach(function(li, i){
-      li.classList.toggle('on', i + 1 === n);
-      li.classList.toggle('done', i + 1 < n);
-      if (i + 1 === n) li.setAttribute('aria-current','step'); else li.removeAttribute('aria-current');
-    });
-    if (n === 4) msgEl.value = buildMsg();
-    if (focus){ var lg = $('.step[data-step="' + n + '"] legend', form); if (lg) lg.focus({preventScroll:true}); }
+  function showErr(i, msg, field) {
+    var e = $("#err-" + i);
+    if (!e) return;
+    $$("[aria-invalid]", steps[i]).forEach(function (f) { f.removeAttribute("aria-invalid"); });
+    if (msg) {
+      e.textContent = msg; e.hidden = false;
+      if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); }
+    } else { e.textContent = ""; e.hidden = true; }
   }
-
-  function validate(n){
-    if (n === 2){
-      var e2 = $('#err-2'); e2.textContent = '';
-      var f = parseInt(facesEl.value, 10);
-      if (facesEl.value && (!f || f < 1 || f > 30)){ e2.textContent = 'Please enter a number of faces between 1 and 30.'; facesEl.focus(); return false; }
-      if (dateEl.value && dateEl.min && dateEl.value < dateEl.min){ e2.textContent = 'That date has passed. Please pick a future date, or leave it blank.'; dateEl.focus(); return false; }
+  var IG_SKIP = ["p", "reel", "reels", "stories", "explore", "direct", "accounts", "tv"];
+  /* "@Name", "name" or an instagram.com link become a bare lower-case handle.
+     "" when empty, null when it is not a valid handle. */
+  function normaliseHandle(raw) {
+    var s = String(raw || "").replace(/\s+/g, "");
+    if (!s) return "";
+    var m = s.match(/^(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com\/([^\/?#]+)/i);
+    if (m) s = m[1];
+    else if (/[\/:]/.test(s)) return null;
+    s = s.replace(/^@+/, "").toLowerCase();
+    if (!/^[a-z0-9._]{1,30}$/.test(s) || IG_SKIP.indexOf(s) !== -1 || !s.replace(/\./g, "")) return null;
+    return s;
+  }
+  function validate(i) {
+    if (i === 0) {
+      if (!val("service")) { showErr(0, "Choose an occasion to continue.", $("#svc-bridal")); return false; }
+    } else if (i === 1) {
+      var d = val("date");
+      if (!d) { showErr(1, "Pick the date you need makeup.", dateIn); return false; }
+      if (d < dateIn.min) { showErr(1, "That date has passed. Pick today or later.", dateIn); return false; }
+      if (!val("window")) { showErr(1, "Pick a time of day. Rob will confirm the exact time.", $("#win-early")); return false; }
+      clampFaces();
+    } else if (i === 2) {
+      if (!val("name")) { showErr(2, "Add your name so Rob knows who's asking.", $("#bk-name")); return false; }
+      var handle = normaliseHandle(val("instagram"));
+      if (handle === null) { showErr(2, "That doesn’t look like an Instagram handle. Try @yourname.", $("#bk-instagram")); return false; }
+      if (!handle && !val("contact")) { showErr(2, "Add your Instagram handle, or a phone or email, so Rob can reply.", $("#bk-instagram")); return false; }
+      var tooLong = ["name", "instagram", "contact", "where", "notes"].map(function (name) {
+        return form.elements[name];
+      }).find(function (field) { return field.value.length > field.maxLength; });
+      if (tooLong) { showErr(2, "Shorten this field to " + tooLong.maxLength + " characters.", tooLong); return false; }
     }
-    if (n === 3){
-      var e3 = $('#err-3'); e3.textContent = '';
-      if (!nameEl.value.trim()){ e3.textContent = 'Please add your name so Rob knows who is asking.'; nameEl.focus(); return false; }
-    }
+    showErr(i, "");
     return true;
   }
-
-  $$('[data-next]', form).forEach(function(b){
-    b.addEventListener('click', function(){ if (validate(current) && current < 4) show(current + 1, true); });
-  });
-  $$('[data-back]', form).forEach(function(b){
-    b.addEventListener('click', function(){ if (current > 1) show(current - 1, true); });
-  });
-
-  var copied = $('#copied');
-  function copyMsg(){
-    var text = msgEl.value;
-    function fallback(){
-      try { msgEl.focus(); msgEl.select(); var ok = document.execCommand('copy'); copied.textContent = ok ? 'Copied. Now paste it into your DM to Rob.' : 'Select the text above and copy it.'; }
-      catch(e){ copied.textContent = 'Select the text above and copy it.'; }
-    }
-    if (navigator.clipboard && window.isSecureContext){
-      navigator.clipboard.writeText(text).then(function(){ copied.textContent = 'Copied. Now paste it into your DM to Rob.'; }, fallback);
-    } else { fallback(); }
+  function buildText() {
+    var s = SERVICES[val("service")];
+    var lines = [
+      "Hi Rob, I'd like to book makeup.",
+      "",
+      "Occasion: " + (s ? s.label : ""),
+      "Date: " + niceDate(val("date")),
+      "Time of day: " + val("window"),
+      (s && s.facesLabel === "Number of people" ? "People: " : "Faces: ") + facesIn.value
+    ];
+    if (val("where")) lines.push("Getting ready in: " + val("where"));
+    lines.push("Name: " + val("name"));
+    var handle = normaliseHandle(val("instagram"));
+    if (handle) lines.push("Instagram: @" + handle);
+    if (val("contact")) lines.push("Phone or email: " + val("contact"));
+    if (val("notes")) { lines.push(""); lines.push("Notes: " + val("notes")); }
+    lines.push("");
+    lines.push("Is this date free? Thanks!");
+    return lines.join("\n");
   }
-  $('#copy-btn').addEventListener('click', copyMsg);
-  $('#dm-link').addEventListener('click', function(){ copyMsg(); });
-
-  $('#restart').addEventListener('click', function(){
-    form.reset(); facesEl.value = '1'; copied.textContent = '';
-    try { localStorage.removeItem(KEY); } catch(e){}
-    updateDayCopy(); show(1, true);
+  function fitSummary() {
+    summary.style.height = "auto";
+    summary.style.height = Math.max(240, summary.scrollHeight + 4) + "px";
+  }
+  function go(i, focus) {
+    if (i > reached || sending) return;
+    current = i;
+    steps.forEach(function (st, k) { st.hidden = (k !== i); });
+    progressBtns.forEach(function (b, k) {
+      b.disabled = k > reached;
+      b.classList.toggle("done", k < reached && k !== i);
+      if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
+    });
+    if (i === 3) {
+      summary.value = buildText();
+      status.textContent = sent ? sentMsg : "";
+      fitSummary();
+    }
+    if (focus !== false) {
+      var t = $(".step-title", steps[i]);
+      if (t) t.focus({ preventScroll: true });
+    }
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (sending || current === 3) return;
+    if (!validate(current)) return;
+    var next = Math.min(current + 1, 3);
+    reached = Math.max(reached, next);
+    if (!sent) save();
+    go(next);
+    var top = form.getBoundingClientRect().top;
+    if (top < 80) window.scrollBy({ top: top - 120, behavior: reduce ? "auto" : "smooth" });
   });
-
-  /* service buttons jump into the flow */
-  $$('[data-service]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var val = b.getAttribute('data-service');
-      var r = $$('input[name="service"]', form).filter(function(i){ return i.value === val; })[0];
-      if (r) r.checked = true;
-      updateDayCopy(); save(); show(2, false);
-      var sec = $('#enquire');
-      sec.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block:'start'});
-      setTimeout(function(){ var lg = $('#day-legend'); if (lg) lg.focus({preventScroll:true}); }, reduce ? 0 : 500);
+  $$("[data-back]", form).forEach(function (b) {
+    b.addEventListener("click", function () { go(Math.max(0, current - 1)); });
+  });
+  progressBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      var k = parseInt(b.getAttribute("data-go"), 10);
+      if (k === 3 && !(validate(0) && validate(1) && validate(2))) return;
+      go(k);
     });
   });
+  form.addEventListener("change", function (e) {
+    if (e.target.name === "service") {
+      syncFaces();
+      showErr(0, "");
+      reached = Math.max(reached, 1);
+      go(current, false);
+    }
+    save();
+  });
+  form.addEventListener("input", edited);
+
+  $("#start-over").addEventListener("click", function () {
+    if (sending) return;
+    form.reset();
+    facesIn.value = 1;
+    submissionId = "";
+    sent = false;
+    sentMsg = "";
+    directSend.disabled = false;
+    clearStore();
+    reached = 0;
+    syncFaces();
+    go(0);
+  });
+
+  function copyEnquiry() {
+    var trigger = document.activeElement;
+    var text = summary.value;
+    var done = false, execOk = false;
+    function copied() {
+      if (done) return;
+      done = true;
+      status.textContent = "Copied. Paste your enquiry in Rob’s Instagram chat.";
+    }
+    function manualCopy() {
+      if (done || execOk) return;
+      status.textContent = "Couldn’t copy automatically. Select the text, then copy it.";
+    }
+    // Everything below runs inside the click, before the Instagram tab can take focus.
+    // iPhone Safari only copies from a selectable field, so lift readonly for a moment.
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try { navigator.clipboard.writeText(text).then(copied, manualCopy); } catch (e) { /* use the selection copy */ }
+    }
+    summary.readOnly = false;
+    try {
+      summary.focus({ preventScroll: true });
+      summary.select();
+      summary.setSelectionRange(0, text.length);
+      execOk = !!document.execCommand("copy");
+    } catch (e) { execOk = false; }
+    summary.readOnly = true;
+    if (trigger && trigger.focus) trigger.focus({ preventScroll: true });
+    if (execOk) copied();
+    else if (!(navigator.clipboard && navigator.clipboard.writeText)) manualCopy();
+  }
+  $("#copy-btn").addEventListener("click", copyEnquiry);
+  $("#ig-send").addEventListener("click", copyEnquiry);
+
+  directSend.addEventListener("click", async function () {
+    if (sending || sent) return;
+    submissionId = submissionId || crypto.randomUUID();
+    save();
+    sending = true;
+    directSend.disabled = true;
+    directSend.setAttribute("aria-busy", "true");
+    status.textContent = "Sending your enquiry to Rob…";
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, 25000);
+    try {
+      var response = await fetch("https://tunes.jamesjoy.ie/rob-enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: submissionId, ...bookingDetails(), instagram: normaliseHandle(val("instagram")) || "" }),
+        signal: controller.signal
+      });
+      var result = await response.json();
+      if (response.ok && result.status === "sent") {
+        sent = true;
+        clearStore();
+        sentMsg = normaliseHandle(val("instagram"))
+          ? "Sent. Rob will message you on Instagram from @makeupartist_robmorley. Check your message requests."
+          : "Sent to Rob. He'll reply using the details you gave.";
+        status.textContent = sentMsg;
+      } else if (response.status === 429 || result.status === "busy") {
+        status.textContent = "Too many enquiries right now. Try again later, or use Instagram.";
+      } else if (response.status === 400 || result.status === "invalid") {
+        status.textContent = "Check your details, then try sending again.";
+      } else if (result.status === "changed") {
+        submissionId = "";
+        status.textContent = "Your details changed since the last try. Press Send to Rob again.";
+      } else {
+        status.textContent = "We couldn’t confirm delivery. Try again to check its status, or contact Rob on Instagram.";
+      }
+    } catch (error) {
+      status.textContent = "We couldn’t confirm delivery. Try again to check its status, or contact Rob on Instagram.";
+    } finally {
+      clearTimeout(timeout);
+      sending = false;
+      directSend.disabled = sent;
+      directSend.removeAttribute("aria-busy");
+    }
+  });
+
+  /* service buttons pre-select the service and bring you to the enquiry */
+  function toEnquiry() {
+    enquire.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    var t = $(".step-title", steps[current]);
+    if (t) setTimeout(function () { t.focus({ preventScroll: true }); }, reduce ? 0 : 450);
+  }
+  $$("[data-book]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      setRadio("service", b.getAttribute("data-book"));
+      syncFaces();
+      edited();
+      showErr(0, "");
+      reached = Math.max(reached, 1);
+      go(1, false);
+      toEnquiry();
+    });
+  });
+
+  restore();
+  syncFaces();
+  if (val("service")) reached = 1;
+  go(0, false);
 
   /* hide sticky bar while the enquiry form is on screen */
   var mbar = $('#mbar'), enqSec = $('#enquire');
