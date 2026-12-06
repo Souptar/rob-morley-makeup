@@ -311,10 +311,19 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
 .ticket::before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--tan),var(--honey),var(--caramel),var(--toffee),var(--mocha),var(--rose))}
 .ticket textarea{border:0;background:transparent;min-height:240px;overflow:hidden;padding:24px 20px 18px;font-size:15px;line-height:1.65;resize:none}
 .ticket textarea:focus-visible{box-shadow:none;outline:2px solid var(--rose-hi);outline-offset:-2px;border-radius:18px}
-.send-steps{margin:16px 0 0;padding:0 0 0 20px;font-size:14.5px;color:var(--fg2)}
-.send-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.send-row .btn{flex:1 1 180px}
-.status{min-height:22px;margin-top:12px;font-size:14px}
+.send-instructions{display:flex;align-items:baseline;gap:12px;margin:20px 0 0;font-family:var(--serif);font-style:italic;font-weight:400;font-size:17px;line-height:1.45;color:var(--fg2)}
+.send-instructions::before{content:"";flex:none;width:28px;height:1px;background:var(--line);transform:translateY(-.3em)}
+.send-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.send-row .btn{flex:1 1 190px;padding-inline:16px;text-align:center}
+.send-row :is(a,button){touch-action:manipulation}
+.send-row .btn:disabled{opacity:.55;cursor:default}
+.send-row .btn:disabled:hover{background:var(--btn-bg,var(--rose));border-color:var(--btn-bg,var(--rose))}
+.send-row .btn[aria-busy="true"]{cursor:progress}
+.send-help{margin-top:6px}
+.send-help .link-btn{min-height:44px;font-size:13px;color:var(--fg)}
+.send-help a{color:var(--fg)}
+.status{min-height:22px;margin-top:14px;padding-left:14px;border-left:1px solid var(--line);font-size:14px;color:var(--fg)}
+.status:empty{border-left-color:transparent}
 
 /* footer */
 .foot{padding:72px 0 calc(52px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(217,160,138,.3)}
@@ -614,8 +623,8 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
       <div class="enq-side">
         <p class="label-sc"><span class="rule"></span><span>Your enquiry</span></p>
         <h2 id="enq-h">Tell me about your day</h2>
-        <p>Four short steps. Your enquiry comes together at the end, ready to send to me on Instagram, and I'll reply to confirm.</p>
-        <p class="quiet">Nothing is booked until I confirm on Instagram. Live online booking, with real-time availability, can be switched on here later.</p>
+        <p>Four short steps. Your enquiry comes together at the end, then send it straight to me or by Instagram, and I'll reply to confirm.</p>
+        <p class="quiet">Nothing is booked until I confirm. Live online booking, with real-time availability, can be switched on here later.</p>
       </div>
 
       <div class="book">
@@ -683,19 +692,24 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
             <legend class="step-title" tabindex="-1">A little about you</legend>
             <div class="field">
               <label for="bk-name">Your name</label>
-              <input type="text" id="bk-name" name="name" autocomplete="name" required>
+              <input type="text" id="bk-name" name="name" autocomplete="name" maxlength="80" required>
             </div>
             <div class="field">
-              <label for="bk-contact">Best way to reach you</label>
-              <input type="text" id="bk-contact" name="contact" autocomplete="off" placeholder="Your Instagram handle, phone or email" required>
+              <label for="bk-instagram">Your Instagram handle <span class="opt">(optional)</span></label>
+              <input type="text" id="bk-instagram" name="instagram" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="120" placeholder="@yourname" aria-describedby="reach-hint">
+            </div>
+            <div class="field">
+              <label for="bk-contact">Phone or email <span class="opt">(optional)</span></label>
+              <input type="text" id="bk-contact" name="contact" autocomplete="off" maxlength="120" placeholder="So Rob can reply" aria-describedby="reach-hint">
+              <p class="hint" id="reach-hint">Add your Instagram handle, or a phone or email. Either is enough.</p>
             </div>
             <div class="field">
               <label for="bk-where">Where you'll be getting ready <span class="opt">(optional)</span></label>
-              <input type="text" id="bk-where" name="where" placeholder="Town, venue or hotel">
+              <input type="text" id="bk-where" name="where" maxlength="140" placeholder="Town, venue or hotel">
             </div>
             <div class="field">
               <label for="bk-notes">Anything else <span class="opt">(optional)</span></label>
-              <textarea id="bk-notes" name="notes" rows="3" placeholder="The look you're after, your skin, allergies, inspiration"></textarea>
+              <textarea id="bk-notes" name="notes" rows="3" maxlength="600" placeholder="The look you’re after"></textarea>
             </div>
             <p class="err" id="err-2" role="alert" hidden></p>
             <div class="actions">
@@ -710,15 +724,13 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
               <label for="bk-summary" class="vh">Enquiry text</label>
               <div class="ticket"><textarea id="bk-summary" readonly></textarea></div>
             </div>
-            <ol class="send-steps">
-              <li>Copy your enquiry.</li>
-              <li>Open Instagram and paste it into a message to Rob.</li>
-            </ol>
+            <p class="send-instructions">Send to Rob delivers it straight to him. Or copy it and message Rob on Instagram.</p>
             <div class="send-row">
-              <button type="button" class="btn ghost" id="copy-btn">Copy enquiry</button>
-              <a class="btn" id="ig-send" href="https://ig.me/m/makeupartist_robmorley" target="_blank" rel="noopener">Send on Instagram</a>
+              <button type="button" class="btn" id="wa-send">Send to Rob</button>
+              <a class="btn ghost" id="ig-send" href="https://ig.me/m/makeupartist_robmorley" target="_blank" rel="noopener">Copy &amp; open Instagram</a>
             </div>
-            <p class="status" id="copy-status" role="status" aria-live="polite"></p>
+            <p class="status" id="send-status" role="status" aria-live="polite"></p>
+            <p class="hint send-help"><button type="button" class="link-btn" id="copy-btn">Copy only</button>. On Instagram Web, open <a href="https://www.instagram.com/makeupartist_robmorley/" target="_blank" rel="noopener">Rob’s Instagram profile</a> and choose Message.</p>
             <div class="actions" style="margin-top:10px">
               <button type="button" class="link-btn" data-back>Edit details</button>
               <button type="button" class="link-btn" id="start-over">Start a new enquiry</button>
@@ -837,7 +849,6 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
     lesson:   { label: "1-to-1 makeup lesson", facesLabel: "Number of people", hint: "One-to-one, so just you.", fixed: true }
   };
   var STORE = "rm-golden-booking-v1";
-  var IG = "https://ig.me/m/makeupartist_robmorley";
 
   var form = $("#bk");
   var steps = $$(".step", form);
@@ -847,9 +858,11 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
   var minus = $("#faces-minus");
   var plus = $("#faces-plus");
   var summary = $("#bk-summary");
-  var status = $("#copy-status");
+  var status = $("#send-status");
+  var directSend = $("#wa-send");
   var enquire = $("#enquire");
   var current = 0, reached = 0;
+  var submissionId = "", sending = false, sent = false, sentMsg = "";
 
   function todayISO() {
     var d = new Date();
@@ -870,13 +883,23 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
   function setRadio(name, v) { $$('input[name="' + name + '"]', form).forEach(function (r) { r.checked = (r.value === v); }); }
   dateIn.min = todayISO();
 
+  function bookingDetails() {
+    return {
+      service: val("service"), date: val("date"), window: val("window"), faces: clampFaces(),
+      name: val("name"), instagram: val("instagram"), contact: val("contact"), where: val("where"), notes: val("notes")
+    };
+  }
   function save() {
     try {
-      localStorage.setItem(STORE, JSON.stringify({
-        service: val("service"), date: val("date"), window: val("window"), faces: facesIn.value,
-        name: val("name"), contact: val("contact"), where: val("where"), notes: val("notes")
-      }));
+      localStorage.setItem(STORE, JSON.stringify({ ...bookingDetails(), submissionId: submissionId }));
     } catch (e) { /* storage unavailable */ }
+  }
+  function edited() {
+    submissionId = "";
+    sent = false;
+    sentMsg = "";
+    directSend.disabled = false;
+    save();
   }
   function restore() {
     var d = null;
@@ -886,7 +909,8 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
     if (d.date && d.date >= dateIn.min) dateIn.value = d.date;
     if (d.window) setRadio("window", d.window);
     if (d.faces) facesIn.value = d.faces;
-    ["name", "contact", "where", "notes"].forEach(function (k) { if (d[k]) form.elements[k].value = d[k]; });
+    ["name", "instagram", "contact", "where", "notes"].forEach(function (k) { if (d[k]) form.elements[k].value = d[k]; });
+    if (typeof d.submissionId === "string") submissionId = d.submissionId;
   }
   function clearStore() { try { localStorage.removeItem(STORE); } catch (e) { /* ignore */ } }
 
@@ -908,9 +932,9 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
     minus.disabled = fixed || n <= 1;
     plus.disabled = fixed || n >= 15;
   }
-  minus.addEventListener("click", function () { facesIn.value = clampFaces() - 1; syncFaces(); save(); });
-  plus.addEventListener("click", function () { facesIn.value = clampFaces() + 1; syncFaces(); save(); });
-  facesIn.addEventListener("change", function () { syncFaces(); save(); });
+  minus.addEventListener("click", function () { facesIn.value = clampFaces() - 1; syncFaces(); edited(); });
+  plus.addEventListener("click", function () { facesIn.value = clampFaces() + 1; syncFaces(); edited(); });
+  facesIn.addEventListener("change", function () { syncFaces(); });
 
   function showErr(i, msg, field) {
     var e = $("#err-" + i);
@@ -920,6 +944,19 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
       e.textContent = msg; e.hidden = false;
       if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); }
     } else { e.textContent = ""; e.hidden = true; }
+  }
+  var IG_SKIP = ["p", "reel", "reels", "stories", "explore", "direct", "accounts", "tv"];
+  /* "@Name", "name" or an instagram.com link become a bare lower-case handle.
+     "" when empty, null when it is not a valid handle. */
+  function normaliseHandle(raw) {
+    var s = String(raw || "").replace(/\s+/g, "");
+    if (!s) return "";
+    var m = s.match(/^(?:https?:\/\/)?(?:www\.|m\.)?instagram\.com\/([^\/?#]+)/i);
+    if (m) s = m[1];
+    else if (/[\/:]/.test(s)) return null;
+    s = s.replace(/^@+/, "").toLowerCase();
+    if (!/^[a-z0-9._]{1,30}$/.test(s) || IG_SKIP.indexOf(s) !== -1 || !s.replace(/\./g, "")) return null;
+    return s;
   }
   function validate(i) {
     if (i === 0) {
@@ -932,7 +969,13 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
       clampFaces();
     } else if (i === 2) {
       if (!val("name")) { showErr(2, "Add your name so Rob knows who's asking.", $("#bk-name")); return false; }
-      if (!val("contact")) { showErr(2, "Add an Instagram handle, phone or email so Rob can reply.", $("#bk-contact")); return false; }
+      var handle = normaliseHandle(val("instagram"));
+      if (handle === null) { showErr(2, "That doesn’t look like an Instagram handle. Try @yourname.", $("#bk-instagram")); return false; }
+      if (!handle && !val("contact")) { showErr(2, "Add your Instagram handle, or a phone or email, so Rob can reply.", $("#bk-instagram")); return false; }
+      var tooLong = ["name", "instagram", "contact", "where", "notes"].map(function (name) {
+        return form.elements[name];
+      }).find(function (field) { return field.value.length > field.maxLength; });
+      if (tooLong) { showErr(2, "Shorten this field to " + tooLong.maxLength + " characters.", tooLong); return false; }
     }
     showErr(i, "");
     return true;
@@ -949,7 +992,9 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
     ];
     if (val("where")) lines.push("Getting ready in: " + val("where"));
     lines.push("Name: " + val("name"));
-    lines.push("Contact: " + val("contact"));
+    var handle = normaliseHandle(val("instagram"));
+    if (handle) lines.push("Instagram: @" + handle);
+    if (val("contact")) lines.push("Phone or email: " + val("contact"));
     if (val("notes")) { lines.push(""); lines.push("Notes: " + val("notes")); }
     lines.push("");
     lines.push("Is this date free? Thanks!");
@@ -960,7 +1005,7 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
     summary.style.height = Math.max(240, summary.scrollHeight + 4) + "px";
   }
   function go(i, focus) {
-    if (i > reached) return;
+    if (i > reached || sending) return;
     current = i;
     steps.forEach(function (st, k) { st.hidden = (k !== i); });
     progressBtns.forEach(function (b, k) {
@@ -968,7 +1013,11 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
       b.classList.toggle("done", k < reached && k !== i);
       if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current");
     });
-    if (i === 3) { summary.value = buildText(); status.textContent = ""; fitSummary(); }
+    if (i === 3) {
+      summary.value = buildText();
+      status.textContent = sent ? sentMsg : "";
+      fitSummary();
+    }
     if (focus !== false) {
       var t = $(".step-title", steps[i]);
       if (t) t.focus({ preventScroll: true });
@@ -976,10 +1025,11 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
   }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (sending || current === 3) return;
     if (!validate(current)) return;
     var next = Math.min(current + 1, 3);
     reached = Math.max(reached, next);
-    save();
+    if (!sent) save();
     go(next);
     var top = form.getBoundingClientRect().top;
     if (top < 80) window.scrollBy({ top: top - 120, behavior: reduce ? "auto" : "smooth" });
@@ -1003,37 +1053,99 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
     }
     save();
   });
-  form.addEventListener("input", function () { save(); });
+  form.addEventListener("input", edited);
 
   $("#start-over").addEventListener("click", function () {
+    if (sending) return;
     form.reset();
     facesIn.value = 1;
+    submissionId = "";
+    sent = false;
+    sentMsg = "";
+    directSend.disabled = false;
     clearStore();
     reached = 0;
     syncFaces();
     go(0);
   });
 
-  function fallbackSelect(msg) {
-    summary.focus();
-    summary.select();
-    var ok = false;
-    try { ok = document.execCommand && document.execCommand("copy"); } catch (e) { ok = false; }
-    status.textContent = ok ? msg : "Your enquiry is selected. Press Ctrl+C, or long-press and choose Copy.";
-  }
-  function copyText(msg) {
+  function copyEnquiry() {
+    var trigger = document.activeElement;
     var text = summary.value;
+    var done = false, execOk = false;
+    function copied() {
+      if (done) return;
+      done = true;
+      status.textContent = "Copied. Paste your enquiry in Rob’s Instagram chat.";
+    }
+    function manualCopy() {
+      if (done || execOk) return;
+      status.textContent = "Couldn’t copy automatically. Select the text, then copy it.";
+    }
+    // Everything below runs inside the click, before the Instagram tab can take focus.
+    // iPhone Safari only copies from a selectable field, so lift readonly for a moment.
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { status.textContent = msg; })
-        .catch(function () { fallbackSelect(msg); });
-    } else { fallbackSelect(msg); }
+      try { navigator.clipboard.writeText(text).then(copied, manualCopy); } catch (e) { /* use the selection copy */ }
+    }
+    summary.readOnly = false;
+    try {
+      summary.focus({ preventScroll: true });
+      summary.select();
+      summary.setSelectionRange(0, text.length);
+      execOk = !!document.execCommand("copy");
+    } catch (e) { execOk = false; }
+    summary.readOnly = true;
+    if (trigger && trigger.focus) trigger.focus({ preventScroll: true });
+    if (execOk) copied();
+    else if (!(navigator.clipboard && navigator.clipboard.writeText)) manualCopy();
   }
-  $("#copy-btn").addEventListener("click", function () { copyText("Copied. Now tap Send on Instagram and paste it in."); });
-  $("#ig-send").addEventListener("click", function () {
-    if (!summary.value) summary.value = buildText();
-    copyText("Copied for you. Paste it into the chat with Rob.");
+  $("#copy-btn").addEventListener("click", copyEnquiry);
+  $("#ig-send").addEventListener("click", copyEnquiry);
+
+  directSend.addEventListener("click", async function () {
+    if (sending || sent) return;
+    submissionId = submissionId || crypto.randomUUID();
+    save();
+    sending = true;
+    directSend.disabled = true;
+    directSend.setAttribute("aria-busy", "true");
+    status.textContent = "Sending your enquiry to Rob…";
+    var controller = new AbortController();
+    var timeout = setTimeout(function () { controller.abort(); }, 25000);
+    try {
+      var response = await fetch("https://tunes.jamesjoy.ie/rob-enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: submissionId, ...bookingDetails(), instagram: normaliseHandle(val("instagram")) || "" }),
+        signal: controller.signal
+      });
+      var result = await response.json();
+      if (response.ok && result.status === "sent") {
+        sent = true;
+        clearStore();
+        sentMsg = normaliseHandle(val("instagram"))
+          ? "Sent. Rob will message you on Instagram from @makeupartist_robmorley. Check your message requests."
+          : "Sent to Rob. He'll reply using the details you gave.";
+        status.textContent = sentMsg;
+      } else if (response.status === 429 || result.status === "busy") {
+        status.textContent = "Too many enquiries right now. Try again later, or use Instagram.";
+      } else if (response.status === 400 || result.status === "invalid") {
+        status.textContent = "Check your details, then try sending again.";
+      } else if (result.status === "changed") {
+        submissionId = "";
+        status.textContent = "Your details changed since the last try. Press Send to Rob again.";
+      } else {
+        status.textContent = "We couldn’t confirm delivery. Try again to check its status, or contact Rob on Instagram.";
+      }
+    } catch (error) {
+      status.textContent = "We couldn’t confirm delivery. Try again to check its status, or contact Rob on Instagram.";
+    } finally {
+      clearTimeout(timeout);
+      sending = false;
+      directSend.disabled = sent;
+      directSend.removeAttribute("aria-busy");
+    }
   });
-  $("#ig-send").href = IG;
 
   /* page buttons pre-select the service and bring you to the enquiry */
   function toEnquiry() {
@@ -1045,9 +1157,9 @@ input[type=date]{accent-color:var(--rose);min-height:46px}
     b.addEventListener("click", function () {
       setRadio("service", b.getAttribute("data-book"));
       syncFaces();
+      edited();
       showErr(0, "");
       reached = Math.max(reached, 1);
-      save();
       go(1, false);
       toEnquiry();
     });
